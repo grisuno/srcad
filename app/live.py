@@ -134,6 +134,8 @@ def run_live(args):
     notify = ""
     notify_until = 0
     out_dir = Path(args.out)
+    snapshot_path = Path(args.snapshot) if getattr(args, "snapshot", None) else None
+    snapshot_frame = int(getattr(args, "snapshot_frame", 60))
     frames = 0
     running = True
 
@@ -299,6 +301,10 @@ def run_live(args):
 
         pygame.display.flip()
         frames += 1
+        if snapshot_path and frames >= snapshot_frame:
+            snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+            pygame.image.save(screen, snapshot_path)
+            running = False
         if args.frames and frames >= args.frames:
             running = False
         clock.tick(60)

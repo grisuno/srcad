@@ -20,6 +20,8 @@ def main(argv=None):
     ap.add_argument("--height", type=int, default=860)
     ap.add_argument("--speed", type=int, default=1)
     ap.add_argument("--frames", type=int, default=0, help="stop after N frames (0 = infinite)")
+    ap.add_argument("--snapshot", default=None, help="save a PNG of the live view and exit")
+    ap.add_argument("--snapshot-frame", type=int, default=60)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--out", default="dataset/candidates")
     ap.add_argument("--no-verify", action="store_true")

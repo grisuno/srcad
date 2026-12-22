@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help run run-big train train-big play ls demo verify test test-lean test-all lean-build clean
+.PHONY: help run run-big train train-big play ls demo verify test test-lean test-all lean-build snapshot clean
 
 PY ?= python3
 VPY ?= .venv/bin/python
@@ -24,6 +24,7 @@ help:
 	@echo "  make test-lean   pytest + kernel de Lean (requiere .venv)"
 	@echo "  make test-all    ambas suites"
 	@echo "  make lean-build  compila el proyecto formal Lean/"
+	@echo "  make snapshot    regenera docs/images/universes.png"
 	@echo "  make clean       borra cachés (no toca dataset/ ni demo/)"
 	@echo ""
 	@echo "  Variables: U TU GRID HORIZON EVALS ARGS"
@@ -68,6 +69,9 @@ test-all: test test-lean
 
 lean-build:
 	cd Lean && lake build
+
+snapshot:
+	SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy $(PY) play.py --live --universes 256 --grid 32 --speed 8 --snapshot docs/images/universes.png --snapshot-frame 90 --seed 4 --width 1600 --height 1100 $(ARGS)
 
 clean:
 	rm -rf __pycache__ srcad/__pycache__ app/__pycache__ tests/__pycache__ .pytest_cache
