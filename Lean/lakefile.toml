@@ -1,0 +1,7 @@
+name = "srcad_formal"
+version = "0.1.0"
+defaultTargets = ["SrcadFormal"]
+
+[[lean_lib]]
+name = "SrcadFormal"
+roots = ["SrcadFormal", "Testme"]
