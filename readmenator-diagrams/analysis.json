@@ -1,0 +1,3216 @@
+{
+ "metadata": {
+  "generated_at": "2026-12-22T04:13:56.405141+00:00",
+  "source_tree_hash": "28a66a76216562e446268b0d22229b6a850c22b435020e322708e567028dc328",
+  "repo_name": "conway",
+  "depth_level": 2,
+  "depth_cap": 3,
+  "file_coverage_summary": {
+   "total_files": 27,
+   "analyzed": 27,
+   "not_analyzed": 0,
+   "not_analyzed_by_reason": {}
+  },
+  "tree_spec": {}
+ },
+ "description": "Static architecture map of 27 files (py, sh) in 4 components: app, srcad: formal, srcad: rom, srcad: discovery. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "files": {
+  "app/__init__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "app/live.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "app/main.py": {
+   "language": "py",
+   "symbols": 1
+  },
+  "app/player.py": {
+   "language": "py",
+   "symbols": 7
+  },
+  "app/renderer.py": {
+   "language": "py",
+   "symbols": 9
+  },
+  "discover.py": {
+   "language": "py",
+   "symbols": 1
+  },
+  "install.sh": {
+   "language": "sh",
+   "symbols": 0
+  },
+  "play.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "srcad/__init__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "srcad/conway.py": {
+   "language": "py",
+   "symbols": 6
+  },
+  "srcad/discovery.py": {
+   "language": "py",
+   "symbols": 19
+  },
+  "srcad/formal.py": {
+   "language": "py",
+   "symbols": 7
+  },
+  "srcad/functional.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "srcad/metrics.py": {
+   "language": "py",
+   "symbols": 7
+  },
+  "srcad/recorder.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "srcad/replay.py": {
+   "language": "py",
+   "symbols": 8
+  },
+  "srcad/rom.py": {
+   "language": "py",
+   "symbols": 26
+  },
+  "srcad/verifier.py": {
+   "language": "py",
+   "symbols": 11
+  },
+  "tests/test_conway.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "tests/test_discovery.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "tests/test_formal.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "tests/test_found.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "tests/test_functional.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "tests/test_laws.py": {
+   "language": "py",
+   "symbols": 9
+  },
+  "tests/test_rom.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "tests/test_verifier.py": {
+   "language": "py",
+   "symbols": 3
+  },
+  "verify.py": {
+   "language": "py",
+   "symbols": 1
+  }
+ },
+ "methods_index": {
+  "app/live.py|app/live.py::cycle_preset": {
+   "file_path": "app/live.py",
+   "qualified_name": "app/live.py::cycle_preset",
+   "start_line": 30,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "01150d1c2336c73a"
+  },
+  "app/live.py|app/live.py::_save_best": {
+   "file_path": "app/live.py",
+   "qualified_name": "app/live.py::_save_best",
+   "start_line": 42,
+   "end_line": 71,
+   "type": "FUNCTION",
+   "content_hash": "6252288a218da6a9"
+  },
+  "app/live.py|app/live.py::_save_finding": {
+   "file_path": "app/live.py",
+   "qualified_name": "app/live.py::_save_finding",
+   "start_line": 72,
+   "end_line": 103,
+   "type": "FUNCTION",
+   "content_hash": "799daaa2e3bd525e"
+  },
+  "app/live.py|app/live.py::run_live": {
+   "file_path": "app/live.py",
+   "qualified_name": "app/live.py::run_live",
+   "start_line": 104,
+   "end_line": 312,
+   "type": "FUNCTION",
+   "content_hash": "bf9a3981e53d94ca"
+  },
+  "app/main.py|app/main.py::main": {
+   "file_path": "app/main.py",
+   "qualified_name": "app/main.py::main",
+   "start_line": 7,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "0b8273355230d236"
+  },
+  "app/player.py|app/player.py::_port_color": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::_port_color",
+   "start_line": 34,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "686f6df1ff84a8bd"
+  },
+  "app/player.py|app/player.py::_validation_badge": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::_validation_badge",
+   "start_line": 42,
+   "end_line": 56,
+   "type": "FUNCTION",
+   "content_hash": "e048a8edaf14923d"
+  },
+  "app/player.py|app/player.py::run_player": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::run_player",
+   "start_line": 57,
+   "end_line": 93,
+   "type": "FUNCTION",
+   "content_hash": "f0a1b16c3796a6cd"
+  },
+  "app/player.py|app/player.py::fit_zoom": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::fit_zoom",
+   "start_line": 94,
+   "end_line": 102,
+   "type": "FUNCTION",
+   "content_hash": "6e66d83333e43732"
+  },
+  "app/player.py|app/player.py::center": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::center",
+   "start_line": 103,
+   "end_line": 111,
+   "type": "FUNCTION",
+   "content_hash": "1e3fb43436ca9795"
+  },
+  "app/player.py|app/player.py::gen_to_x": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::gen_to_x",
+   "start_line": 112,
+   "end_line": 116,
+   "type": "FUNCTION",
+   "content_hash": "10430cd8609bf6ff"
+  },
+  "app/player.py|app/player.py::x_to_gen": {
+   "file_path": "app/player.py",
+   "qualified_name": "app/player.py::x_to_gen",
+   "start_line": 117,
+   "end_line": 322,
+   "type": "FUNCTION",
+   "content_hash": "2bf9d3c169ee0ba6"
+  },
+  "app/renderer.py|app/renderer.py::layout": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::layout",
+   "start_line": 27,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "2bdb314d297f127f"
+  },
+  "app/renderer.py|app/renderer.py::score_color": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::score_color",
+   "start_line": 34,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "bbf208d5e995d3af"
+  },
+  "app/renderer.py|app/renderer.py::fingerprint_color": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::fingerprint_color",
+   "start_line": 45,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "5ecbe4e59d066008"
+  },
+  "app/renderer.py|app/renderer.py::_rgb": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::_rgb",
+   "start_line": 54,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "b085848b3a982f83"
+  },
+  "app/renderer.py|app/renderer.py::grid_surface": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::grid_surface",
+   "start_line": 66,
+   "end_line": 70,
+   "type": "FUNCTION",
+   "content_hash": "e98e3cf914a779f8"
+  },
+  "app/renderer.py|app/renderer.py::UniverseView": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::UniverseView",
+   "start_line": 71,
+   "end_line": 71,
+   "type": "CLASS",
+   "content_hash": "2d094c33fc677ac9"
+  },
+  "app/renderer.py|app/renderer.py::compose": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::compose",
+   "start_line": 72,
+   "end_line": 104,
+   "type": "FUNCTION",
+   "content_hash": "1e35b0143450c47a"
+  },
+  "app/renderer.py|app/renderer.py::draw_text": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::draw_text",
+   "start_line": 105,
+   "end_line": 110,
+   "type": "FUNCTION",
+   "content_hash": "84a1f78eb695af3c"
+  },
+  "app/renderer.py|app/renderer.py::draw_panel": {
+   "file_path": "app/renderer.py",
+   "qualified_name": "app/renderer.py::draw_panel",
+   "start_line": 111,
+   "end_line": 126,
+   "type": "FUNCTION",
+   "content_hash": "ea62f2f09f1e7d44"
+  },
+  "discover.py|discover.py::main": {
+   "file_path": "discover.py",
+   "qualified_name": "discover.py::main",
+   "start_line": 10,
+   "end_line": 96,
+   "type": "FUNCTION",
+   "content_hash": "421b64185e23a86a"
+  },
+  "srcad/conway.py|srcad/conway.py::step": {
+   "file_path": "srcad/conway.py",
+   "qualified_name": "srcad/conway.py::step",
+   "start_line": 8,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "5e00fca487620e3a"
+  },
+  "srcad/conway.py|srcad/conway.py::evolve": {
+   "file_path": "srcad/conway.py",
+   "qualified_name": "srcad/conway.py::evolve",
+   "start_line": 25,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "31cb6bfcedc3ced3"
+  },
+  "srcad/conway.py|srcad/conway.py::random_seed": {
+   "file_path": "srcad/conway.py",
+   "qualified_name": "srcad/conway.py::random_seed",
+   "start_line": 32,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "632906b1bf56425a"
+  },
+  "srcad/conway.py|srcad/conway.py::batch_random": {
+   "file_path": "srcad/conway.py",
+   "qualified_name": "srcad/conway.py::batch_random",
+   "start_line": 37,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "4908fdb06c3d0b99"
+  },
+  "srcad/conway.py|srcad/conway.py::stamp": {
+   "file_path": "srcad/conway.py",
+   "qualified_name": "srcad/conway.py::stamp",
+   "start_line": 42,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "880cc64abf852df5"
+  },
+  "srcad/conway.py|srcad/conway.py::extract": {
+   "file_path": "srcad/conway.py",
+   "qualified_name": "srcad/conway.py::extract",
+   "start_line": 56,
+   "end_line": 63,
+   "type": "FUNCTION",
+   "content_hash": "7df80dc588410f48"
+  },
+  "srcad/discovery.py|srcad/discovery.py::EpisodicArchive": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::EpisodicArchive",
+   "start_line": 13,
+   "end_line": 13,
+   "type": "CLASS",
+   "content_hash": "683c704a069b2339"
+  },
+  "srcad/discovery.py|srcad/discovery.py::__init__": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::__init__",
+   "start_line": 61,
+   "end_line": 107,
+   "type": "FUNCTION",
+   "content_hash": "5f7282cc5bbf1ef6"
+  },
+  "srcad/discovery.py|srcad/discovery.py::key": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::key",
+   "start_line": 22,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "ceae392f86610401"
+  },
+  "srcad/discovery.py|srcad/discovery.py::offer": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::offer",
+   "start_line": 28,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "5ab3124c2d5e7ec9"
+  },
+  "srcad/discovery.py|srcad/discovery.py::sample": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::sample",
+   "start_line": 41,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "5a9d3f2615bf944b"
+  },
+  "srcad/discovery.py|srcad/discovery.py::best": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::best",
+   "start_line": 48,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "ec1457561f12208f"
+  },
+  "srcad/discovery.py|srcad/discovery.py::top": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::top",
+   "start_line": 53,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "598f83c9b8047729"
+  },
+  "srcad/discovery.py|srcad/discovery.py::__len__": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::__len__",
+   "start_line": 56,
+   "end_line": 59,
+   "type": "FUNCTION",
+   "content_hash": "d33fc6391f1c15e9"
+  },
+  "srcad/discovery.py|srcad/discovery.py::DiscoveryEngine": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::DiscoveryEngine",
+   "start_line": 60,
+   "end_line": 60,
+   "type": "CLASS",
+   "content_hash": "2d6c9a34bb39e4e0"
+  },
+  "srcad/discovery.py|srcad/discovery.py::_fingerprints": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::_fingerprints",
+   "start_line": 108,
+   "end_line": 117,
+   "type": "FUNCTION",
+   "content_hash": "7641a0bf5272122e"
+  },
+  "srcad/discovery.py|srcad/discovery.py::species_count": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::species_count",
+   "start_line": 118,
+   "end_line": 120,
+   "type": "FUNCTION",
+   "content_hash": "55150f9d39572e82"
+  },
+  "srcad/discovery.py|srcad/discovery.py::step": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::step",
+   "start_line": 121,
+   "end_line": 135,
+   "type": "FUNCTION",
+   "content_hash": "3a72359e22ba4b69"
+  },
+  "srcad/discovery.py|srcad/discovery.py::_complete": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::_complete",
+   "start_line": 136,
+   "end_line": 160,
+   "type": "FUNCTION",
+   "content_hash": "f1238c9513cd3435"
+  },
+  "srcad/discovery.py|srcad/discovery.py::_elite_pool": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::_elite_pool",
+   "start_line": 161,
+   "end_line": 170,
+   "type": "FUNCTION",
+   "content_hash": "0682758775f3a93b"
+  },
+  "srcad/discovery.py|srcad/discovery.py::_breed": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::_breed",
+   "start_line": 171,
+   "end_line": 199,
+   "type": "FUNCTION",
+   "content_hash": "7cbf12dfb885efa1"
+  },
+  "srcad/discovery.py|srcad/discovery.py::_mutate": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::_mutate",
+   "start_line": 200,
+   "end_line": 227,
+   "type": "FUNCTION",
+   "content_hash": "381ad2b8fef021a6"
+  },
+  "srcad/discovery.py|srcad/discovery.py::resize": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::resize",
+   "start_line": 228,
+   "end_line": 264,
+   "type": "FUNCTION",
+   "content_hash": "d83e0e5aa1a91fb2"
+  },
+  "srcad/discovery.py|srcad/discovery.py::snapshot": {
+   "file_path": "srcad/discovery.py",
+   "qualified_name": "srcad/discovery.py::snapshot",
+   "start_line": 265,
+   "end_line": 276,
+   "type": "FUNCTION",
+   "content_hash": "4630b78ede149542"
+  },
+  "srcad/formal.py|srcad/formal.py::gate_nand": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::gate_nand",
+   "start_line": 6,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "ed0f6dd381593ef5"
+  },
+  "srcad/formal.py|srcad/formal.py::gate_xor": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::gate_xor",
+   "start_line": 12,
+   "end_line": 15,
+   "type": "FUNCTION",
+   "content_hash": "1c43b02d30e3c138"
+  },
+  "srcad/formal.py|srcad/formal.py::parity3": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::parity3",
+   "start_line": 16,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "c39f80a5680e6547"
+  },
+  "srcad/formal.py|srcad/formal.py::cell5": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::cell5",
+   "start_line": 20,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "81dc2e80df1b3749"
+  },
+  "srcad/formal.py|srcad/formal.py::next_cell5": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::next_cell5",
+   "start_line": 26,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "83416d3019bd07d9"
+  },
+  "srcad/formal.py|srcad/formal.py::life_step_5x5": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::life_step_5x5",
+   "start_line": 37,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "22ca70995622c0f3"
+  },
+  "srcad/formal.py|srcad/formal.py::life_step2_5x5": {
+   "file_path": "srcad/formal.py",
+   "qualified_name": "srcad/formal.py::life_step2_5x5",
+   "start_line": 47,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "8da3bd18dcf63f19"
+  },
+  "srcad/functional.py|srcad/functional.py::FunctionalProbe": {
+   "file_path": "srcad/functional.py",
+   "qualified_name": "srcad/functional.py::FunctionalProbe",
+   "start_line": 10,
+   "end_line": 10,
+   "type": "CLASS",
+   "content_hash": "0bbffabc57d49123"
+  },
+  "srcad/functional.py|srcad/functional.py::__init__": {
+   "file_path": "srcad/functional.py",
+   "qualified_name": "srcad/functional.py::__init__",
+   "start_line": 11,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "17441f551e79933a"
+  },
+  "srcad/functional.py|srcad/functional.py::architecture": {
+   "file_path": "srcad/functional.py",
+   "qualified_name": "srcad/functional.py::architecture",
+   "start_line": 29,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "0e4e111daba8202d"
+  },
+  "srcad/functional.py|srcad/functional.py::evaluate": {
+   "file_path": "srcad/functional.py",
+   "qualified_name": "srcad/functional.py::evaluate",
+   "start_line": 48,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "1bf6556a0da04df5"
+  },
+  "srcad/functional.py|srcad/functional.py::matches": {
+   "file_path": "srcad/functional.py",
+   "qualified_name": "srcad/functional.py::matches",
+   "start_line": 66,
+   "end_line": 91,
+   "type": "FUNCTION",
+   "content_hash": "4f62033d13f17e31"
+  },
+  "srcad/metrics.py|srcad/metrics.py::_as_batch": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::_as_batch",
+   "start_line": 8,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "06df81240d06a6c7"
+  },
+  "srcad/metrics.py|srcad/metrics.py::alive_fraction": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::alive_fraction",
+   "start_line": 13,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "0ad43ba3c778338c"
+  },
+  "srcad/metrics.py|srcad/metrics.py::change_fraction": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::change_fraction",
+   "start_line": 17,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "1ce3dd5a3244af5b"
+  },
+  "srcad/metrics.py|srcad/metrics.py::block_entropy": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::block_entropy",
+   "start_line": 23,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "57755aa6cac31201"
+  },
+  "srcad/metrics.py|srcad/metrics.py::spatial_coherence": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::spatial_coherence",
+   "start_line": 37,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "88d731a781ac773b"
+  },
+  "srcad/metrics.py|srcad/metrics.py::crystallization": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::crystallization",
+   "start_line": 48,
+   "end_line": 73,
+   "type": "FUNCTION",
+   "content_hash": "1e440d18e6c1a585"
+  },
+  "srcad/metrics.py|srcad/metrics.py::summarize": {
+   "file_path": "srcad/metrics.py",
+   "qualified_name": "srcad/metrics.py::summarize",
+   "start_line": 74,
+   "end_line": 87,
+   "type": "FUNCTION",
+   "content_hash": "44ac9ca81d415373"
+  },
+  "srcad/recorder.py|srcad/recorder.py::BasicEventDetector": {
+   "file_path": "srcad/recorder.py",
+   "qualified_name": "srcad/recorder.py::BasicEventDetector",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "CLASS",
+   "content_hash": "e50f16eecc003459"
+  },
+  "srcad/recorder.py|srcad/recorder.py::__init__": {
+   "file_path": "srcad/recorder.py",
+   "qualified_name": "srcad/recorder.py::__init__",
+   "start_line": 19,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "77f17b3bade01d8a"
+  },
+  "srcad/recorder.py|srcad/recorder.py::__call__": {
+   "file_path": "srcad/recorder.py",
+   "qualified_name": "srcad/recorder.py::__call__",
+   "start_line": 29,
+   "end_line": 68,
+   "type": "FUNCTION",
+   "content_hash": "0c248b34b5a3d737"
+  },
+  "srcad/recorder.py|srcad/recorder.py::record_candidate": {
+   "file_path": "srcad/recorder.py",
+   "qualified_name": "srcad/recorder.py::record_candidate",
+   "start_line": 69,
+   "end_line": 129,
+   "type": "FUNCTION",
+   "content_hash": "9dcc8d220c7dc375"
+  },
+  "srcad/replay.py|srcad/replay.py::Replayer": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::Replayer",
+   "start_line": 14,
+   "end_line": 14,
+   "type": "CLASS",
+   "content_hash": "ead1b243e8a0eab3"
+  },
+  "srcad/replay.py|srcad/replay.py::__init__": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::__init__",
+   "start_line": 43,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "06863fd28edc93d9"
+  },
+  "srcad/replay.py|srcad/replay.py::grid_at": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::grid_at",
+   "start_line": 20,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "5c30b717e25a16c5"
+  },
+  "srcad/replay.py|srcad/replay.py::invalidate": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::invalidate",
+   "start_line": 35,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "63dd0d6fb00b545d"
+  },
+  "srcad/replay.py|srcad/replay.py::ExecutionSession": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::ExecutionSession",
+   "start_line": 40,
+   "end_line": 42,
+   "type": "CLASS",
+   "content_hash": "83ccda1a9807a426"
+  },
+  "srcad/replay.py|srcad/replay.py::run": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::run",
+   "start_line": 56,
+   "end_line": 79,
+   "type": "FUNCTION",
+   "content_hash": "fb8128a96e38885d"
+  },
+  "srcad/replay.py|srcad/replay.py::save": {
+   "file_path": "srcad/replay.py",
+   "qualified_name": "srcad/replay.py::save",
+   "start_line": 80,
+   "end_line": 92,
+   "type": "FUNCTION",
+   "content_hash": "fc1207a8a49e1d27"
+  },
+  "srcad/rom.py|srcad/rom.py::_sha": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::_sha",
+   "start_line": 19,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "6871cd298a36c7a1"
+  },
+  "srcad/rom.py|srcad/rom.py::pack_grid": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::pack_grid",
+   "start_line": 23,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "2967fced48fe5e59"
+  },
+  "srcad/rom.py|srcad/rom.py::unpack_grid": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::unpack_grid",
+   "start_line": 28,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "bacc008179de6477"
+  },
+  "srcad/rom.py|srcad/rom.py::_json_bytes": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::_json_bytes",
+   "start_line": 34,
+   "end_line": 37,
+   "type": "FUNCTION",
+   "content_hash": "b6f3811ebc9e2a7e"
+  },
+  "srcad/rom.py|srcad/rom.py::ROMWriter": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::ROMWriter",
+   "start_line": 38,
+   "end_line": 38,
+   "type": "CLASS",
+   "content_hash": "52ddf17153a8012d"
+  },
+  "srcad/rom.py|srcad/rom.py::__init__": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::__init__",
+   "start_line": 142,
+   "end_line": 163,
+   "type": "FUNCTION",
+   "content_hash": "fc4daa0fe3b13522"
+  },
+  "srcad/rom.py|srcad/rom.py::set_seed": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::set_seed",
+   "start_line": 52,
+   "end_line": 54,
+   "type": "FUNCTION",
+   "content_hash": "f882aaa4c35651e4"
+  },
+  "srcad/rom.py|srcad/rom.py::add_checkpoint": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::add_checkpoint",
+   "start_line": 55,
+   "end_line": 59,
+   "type": "FUNCTION",
+   "content_hash": "bf4b036b40f09608"
+  },
+  "srcad/rom.py|srcad/rom.py::add_metrics": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::add_metrics",
+   "start_line": 60,
+   "end_line": 70,
+   "type": "FUNCTION",
+   "content_hash": "d588c8f1a304ed91"
+  },
+  "srcad/rom.py|srcad/rom.py::add_event": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::add_event",
+   "start_line": 71,
+   "end_line": 73,
+   "type": "FUNCTION",
+   "content_hash": "c491155712812701"
+  },
+  "srcad/rom.py|srcad/rom.py::set_architecture": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::set_architecture",
+   "start_line": 74,
+   "end_line": 76,
+   "type": "FUNCTION",
+   "content_hash": "2b90fb65bee82167"
+  },
+  "srcad/rom.py|srcad/rom.py::set_validation": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::set_validation",
+   "start_line": 77,
+   "end_line": 79,
+   "type": "FUNCTION",
+   "content_hash": "ccadc30bb8c89da4"
+  },
+  "srcad/rom.py|srcad/rom.py::set_discovery": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::set_discovery",
+   "start_line": 80,
+   "end_line": 82,
+   "type": "FUNCTION",
+   "content_hash": "78c2b489265057b3"
+  },
+  "srcad/rom.py|srcad/rom.py::close": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::close",
+   "start_line": 83,
+   "end_line": 140,
+   "type": "FUNCTION",
+   "content_hash": "510789a919577499"
+  },
+  "srcad/rom.py|srcad/rom.py::ROM": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::ROM",
+   "start_line": 141,
+   "end_line": 141,
+   "type": "CLASS",
+   "content_hash": "09d6d9f8e24d5771"
+  },
+  "srcad/rom.py|srcad/rom.py::_optional_json": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::_optional_json",
+   "start_line": 164,
+   "end_line": 168,
+   "type": "FUNCTION",
+   "content_hash": "dbdabe371d9c59f0"
+  },
+  "srcad/rom.py|srcad/rom.py::_parse_metrics": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::_parse_metrics",
+   "start_line": 169,
+   "end_line": 176,
+   "type": "FUNCTION",
+   "content_hash": "efb03c835df4d4ec"
+  },
+  "srcad/rom.py|srcad/rom.py::width": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::width",
+   "start_line": 177,
+   "end_line": 180,
+   "type": "FUNCTION",
+   "content_hash": "a0e458f3a47c05fb"
+  },
+  "srcad/rom.py|srcad/rom.py::height": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::height",
+   "start_line": 181,
+   "end_line": 184,
+   "type": "FUNCTION",
+   "content_hash": "0a4e601af8d439f0"
+  },
+  "srcad/rom.py|srcad/rom.py::wrap": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::wrap",
+   "start_line": 185,
+   "end_line": 187,
+   "type": "FUNCTION",
+   "content_hash": "71d801014d6de584"
+  },
+  "srcad/rom.py|srcad/rom.py::verify_integrity": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::verify_integrity",
+   "start_line": 188,
+   "end_line": 195,
+   "type": "FUNCTION",
+   "content_hash": "4d3142af275fd3d9"
+  },
+  "srcad/rom.py|srcad/rom.py::seed": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::seed",
+   "start_line": 196,
+   "end_line": 198,
+   "type": "FUNCTION",
+   "content_hash": "5f48e44340afac6a"
+  },
+  "srcad/rom.py|srcad/rom.py::checkpoint_gens": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::checkpoint_gens",
+   "start_line": 199,
+   "end_line": 201,
+   "type": "FUNCTION",
+   "content_hash": "559658389f9160f6"
+  },
+  "srcad/rom.py|srcad/rom.py::checkpoint_grid": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::checkpoint_grid",
+   "start_line": 202,
+   "end_line": 205,
+   "type": "FUNCTION",
+   "content_hash": "9396be01df770d07"
+  },
+  "srcad/rom.py|srcad/rom.py::has_checkpoint": {
+   "file_path": "srcad/rom.py",
+   "qualified_name": "srcad/rom.py::has_checkpoint",
+   "start_line": 206,
+   "end_line": 207,
+   "type": "FUNCTION",
+   "content_hash": "36c7796d59cbc627"
+  },
+  "srcad/verifier.py|srcad/verifier.py::GridReplayer": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::GridReplayer",
+   "start_line": 24,
+   "end_line": 24,
+   "type": "CLASS",
+   "content_hash": "85a853d329dbbe28"
+  },
+  "srcad/verifier.py|srcad/verifier.py::__init__": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::__init__",
+   "start_line": 25,
+   "end_line": 29,
+   "type": "FUNCTION",
+   "content_hash": "4e2883e382f050a0"
+  },
+  "srcad/verifier.py|srcad/verifier.py::grid_at": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::grid_at",
+   "start_line": 30,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "d4fa879ace11d9eb"
+  },
+  "srcad/verifier.py|srcad/verifier.py::decode_region": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::decode_region",
+   "start_line": 34,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "87ad37c32972950d"
+  },
+  "srcad/verifier.py|srcad/verifier.py::inject_bits": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::inject_bits",
+   "start_line": 49,
+   "end_line": 63,
+   "type": "FUNCTION",
+   "content_hash": "d4eb67934146b31b"
+  },
+  "srcad/verifier.py|srcad/verifier.py::run_program": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::run_program",
+   "start_line": 64,
+   "end_line": 98,
+   "type": "FUNCTION",
+   "content_hash": "d260cfa0ea62f69c"
+  },
+  "srcad/verifier.py|srcad/verifier.py::expected_output": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::expected_output",
+   "start_line": 99,
+   "end_line": 108,
+   "type": "FUNCTION",
+   "content_hash": "8a71eb2a561d4f70"
+  },
+  "srcad/verifier.py|srcad/verifier.py::truth_table": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::truth_table",
+   "start_line": 109,
+   "end_line": 116,
+   "type": "FUNCTION",
+   "content_hash": "6b968fa370051394"
+  },
+  "srcad/verifier.py|srcad/verifier.py::verify_architecture": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::verify_architecture",
+   "start_line": 117,
+   "end_line": 132,
+   "type": "FUNCTION",
+   "content_hash": "b165d82454904798"
+  },
+  "srcad/verifier.py|srcad/verifier.py::glider_architecture": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::glider_architecture",
+   "start_line": 133,
+   "end_line": 156,
+   "type": "FUNCTION",
+   "content_hash": "04200e158cfd4fb2"
+  },
+  "srcad/verifier.py|srcad/verifier.py::selftest": {
+   "file_path": "srcad/verifier.py",
+   "qualified_name": "srcad/verifier.py::selftest",
+   "start_line": 157,
+   "end_line": 165,
+   "type": "FUNCTION",
+   "content_hash": "b63f622b37f35abf"
+  },
+  "tests/test_conway.py|tests/test_conway.py::test_block_still_life": {
+   "file_path": "tests/test_conway.py",
+   "qualified_name": "tests/test_conway.py::test_block_still_life",
+   "start_line": 6,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "d23bf7e577fe7b48"
+  },
+  "tests/test_conway.py|tests/test_conway.py::test_blinker_period_two": {
+   "file_path": "tests/test_conway.py",
+   "qualified_name": "tests/test_conway.py::test_blinker_period_two",
+   "start_line": 11,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "09b47cd72d52f775"
+  },
+  "tests/test_conway.py|tests/test_conway.py::test_glider_translates": {
+   "file_path": "tests/test_conway.py",
+   "qualified_name": "tests/test_conway.py::test_glider_translates",
+   "start_line": 19,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "95265dc153606a3a"
+  },
+  "tests/test_conway.py|tests/test_conway.py::test_batch_matches_single": {
+   "file_path": "tests/test_conway.py",
+   "qualified_name": "tests/test_conway.py::test_batch_matches_single",
+   "start_line": 29,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "c4c953470b5d9748"
+  },
+  "tests/test_conway.py|tests/test_conway.py::test_wrap_boundary_shape": {
+   "file_path": "tests/test_conway.py",
+   "qualified_name": "tests/test_conway.py::test_wrap_boundary_shape",
+   "start_line": 37,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "cede657056fc27f7"
+  },
+  "tests/test_discovery.py|tests/test_discovery.py::test_engine_runs_and_archives": {
+   "file_path": "tests/test_discovery.py",
+   "qualified_name": "tests/test_discovery.py::test_engine_runs_and_archives",
+   "start_line": 4,
+   "end_line": 14,
+   "type": "FUNCTION",
+   "content_hash": "dcd4fa73d40154b0"
+  },
+  "tests/test_discovery.py|tests/test_discovery.py::test_resize_keeps_consistency": {
+   "file_path": "tests/test_discovery.py",
+   "qualified_name": "tests/test_discovery.py::test_resize_keeps_consistency",
+   "start_line": 15,
+   "end_line": 23,
+   "type": "FUNCTION",
+   "content_hash": "8e3b5f665d0f386f"
+  },
+  "tests/test_formal.py|tests/test_formal.py::_flat": {
+   "file_path": "tests/test_formal.py",
+   "qualified_name": "tests/test_formal.py::_flat",
+   "start_line": 7,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "af6b5b0488684bfa"
+  },
+  "tests/test_formal.py|tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5": {
+   "file_path": "tests/test_formal.py",
+   "qualified_name": "tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5",
+   "start_line": 11,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "14224f57a6036fdc"
+  },
+  "tests/test_formal.py|tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy": {
+   "file_path": "tests/test_formal.py",
+   "qualified_name": "tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy",
+   "start_line": 19,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "699be4f463f9b9f6"
+  },
+  "tests/test_formal.py|tests/test_formal.py::test_parity3_matches_definition": {
+   "file_path": "tests/test_formal.py",
+   "qualified_name": "tests/test_formal.py::test_parity3_matches_definition",
+   "start_line": 27,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "0b4b083caa0aee51"
+  },
+  "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip": {
+   "file_path": "tests/test_found.py",
+   "qualified_name": "tests/test_found.py::test_found_rom_roundtrip",
+   "start_line": 11,
+   "end_line": 30,
+   "type": "FUNCTION",
+   "content_hash": "522335ad87cabd64"
+  },
+  "tests/test_found.py|tests/test_found.py::test_badges": {
+   "file_path": "tests/test_found.py",
+   "qualified_name": "tests/test_found.py::test_badges",
+   "start_line": 31,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "3e16149acdee7680"
+  },
+  "tests/test_functional.py|tests/test_functional.py::test_architecture_ports_inside_grid": {
+   "file_path": "tests/test_functional.py",
+   "qualified_name": "tests/test_functional.py::test_architecture_ports_inside_grid",
+   "start_line": 6,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "af1c08fcca06ded3"
+  },
+  "tests/test_functional.py|tests/test_functional.py::test_empty_seed_finds_nothing": {
+   "file_path": "tests/test_functional.py",
+   "qualified_name": "tests/test_functional.py::test_empty_seed_finds_nothing",
+   "start_line": 17,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "65885a15fd36720a"
+  },
+  "tests/test_laws.py|tests/test_laws.py::_flat": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::_flat",
+   "start_line": 15,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "04a045548004140f"
+  },
+  "tests/test_laws.py|tests/test_laws.py::_literal": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::_literal",
+   "start_line": 19,
+   "end_line": 37,
+   "type": "FUNCTION",
+   "content_hash": "1b5b6c6f95cb1082"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_empty_stays_empty": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_empty_stays_empty",
+   "start_line": 38,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "e76238ed21e38626"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_block_is_still_life": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_block_is_still_life",
+   "start_line": 43,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "3b7d745122ca3c59"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_blinker_period_two": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_blinker_period_two",
+   "start_line": 48,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "012d1e92f79eaed2"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_nand_11": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_nand_11",
+   "start_line": 53,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "d1729bf44f2b8201"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_nand_10": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_nand_10",
+   "start_line": 58,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "4618d9bd65fd2e6d"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_xor_11": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_xor_11",
+   "start_line": 63,
+   "end_line": 67,
+   "type": "FUNCTION",
+   "content_hash": "2f1956cdd546be03"
+  },
+  "tests/test_laws.py|tests/test_laws.py::test_parity3_odd_count": {
+   "file_path": "tests/test_laws.py",
+   "qualified_name": "tests/test_laws.py::test_parity3_odd_count",
+   "start_line": 68,
+   "end_line": 69,
+   "type": "FUNCTION",
+   "content_hash": "ada3e6bc1ac7f5f2"
+  },
+  "tests/test_rom.py|tests/test_rom.py::test_rom_roundtrip_and_replay": {
+   "file_path": "tests/test_rom.py",
+   "qualified_name": "tests/test_rom.py::test_rom_roundtrip_and_replay",
+   "start_line": 8,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "07f77416ab61328d"
+  },
+  "tests/test_rom.py|tests/test_rom.py::test_rom_integrity_detects_corruption": {
+   "file_path": "tests/test_rom.py",
+   "qualified_name": "tests/test_rom.py::test_rom_integrity_detects_corruption",
+   "start_line": 53,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "4c42139eb9906243"
+  },
+  "tests/test_verifier.py|tests/test_verifier.py::test_glider_wire_selftest": {
+   "file_path": "tests/test_verifier.py",
+   "qualified_name": "tests/test_verifier.py::test_glider_wire_selftest",
+   "start_line": 6,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "35bed0f0c64e7ee2"
+  },
+  "tests/test_verifier.py|tests/test_verifier.py::test_decode_region_modes": {
+   "file_path": "tests/test_verifier.py",
+   "qualified_name": "tests/test_verifier.py::test_decode_region_modes",
+   "start_line": 11,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "1fdebb8cc4133b05"
+  },
+  "tests/test_verifier.py|tests/test_verifier.py::test_specs_truth_tables": {
+   "file_path": "tests/test_verifier.py",
+   "qualified_name": "tests/test_verifier.py::test_specs_truth_tables",
+   "start_line": 20,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "b0941692d84d71e0"
+  },
+  "verify.py|verify.py::main": {
+   "file_path": "verify.py",
+   "qualified_name": "verify.py::main",
+   "start_line": 13,
+   "end_line": 84,
+   "type": "FUNCTION",
+   "content_hash": "4ba38171001a1ca3"
+  }
+ },
+ "components": [
+  {
+   "name": "app",
+   "description": "app groups 8 files (py) around FunctionalProbe, __init__, architecture, evaluate, matches. Live multi-universe training view.",
+   "key_entities": [
+    {
+     "qualified_name": "srcad/functional.py::FunctionalProbe",
+     "reference_file": "srcad/functional.py",
+     "reference_start_line": 10,
+     "reference_end_line": 10
+    },
+    {
+     "qualified_name": "srcad/functional.py::__init__",
+     "reference_file": "srcad/functional.py",
+     "reference_start_line": 11,
+     "reference_end_line": 28
+    },
+    {
+     "qualified_name": "srcad/functional.py::architecture",
+     "reference_file": "srcad/functional.py",
+     "reference_start_line": 29,
+     "reference_end_line": 47
+    },
+    {
+     "qualified_name": "srcad/functional.py::evaluate",
+     "reference_file": "srcad/functional.py",
+     "reference_start_line": 48,
+     "reference_end_line": 65
+    },
+    {
+     "qualified_name": "srcad/functional.py::matches",
+     "reference_file": "srcad/functional.py",
+     "reference_start_line": 66,
+     "reference_end_line": 91
+    },
+    {
+     "qualified_name": "app/live.py::cycle_preset",
+     "reference_file": "app/live.py",
+     "reference_start_line": 30,
+     "reference_end_line": 41
+    },
+    {
+     "qualified_name": "app/live.py::_save_best",
+     "reference_file": "app/live.py",
+     "reference_start_line": 42,
+     "reference_end_line": 71
+    },
+    {
+     "qualified_name": "app/live.py::_save_finding",
+     "reference_file": "app/live.py",
+     "reference_start_line": 72,
+     "reference_end_line": 103
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "app/live.py",
+     "methods": [
+      "app/live.py::cycle_preset",
+      "app/live.py::_save_best",
+      "app/live.py::_save_finding",
+      "app/live.py::run_live"
+     ]
+    },
+    {
+     "file_path": "app/main.py",
+     "methods": [
+      "app/main.py::main"
+     ]
+    },
+    {
+     "file_path": "app/player.py",
+     "methods": [
+      "app/player.py::_port_color",
+      "app/player.py::_validation_badge",
+      "app/player.py::run_player",
+      "app/player.py::fit_zoom",
+      "app/player.py::center",
+      "app/player.py::gen_to_x",
+      "app/player.py::x_to_gen"
+     ]
+    },
+    {
+     "file_path": "app/renderer.py",
+     "methods": [
+      "app/renderer.py::layout",
+      "app/renderer.py::score_color",
+      "app/renderer.py::fingerprint_color",
+      "app/renderer.py::_rgb",
+      "app/renderer.py::grid_surface",
+      "app/renderer.py::UniverseView",
+      "app/renderer.py::compose",
+      "app/renderer.py::draw_text",
+      "app/renderer.py::draw_panel"
+     ]
+    },
+    {
+     "file_path": "play.py",
+     "methods": []
+    },
+    {
+     "file_path": "srcad/functional.py",
+     "methods": [
+      "srcad/functional.py::FunctionalProbe",
+      "srcad/functional.py::__init__",
+      "srcad/functional.py::architecture",
+      "srcad/functional.py::evaluate",
+      "srcad/functional.py::matches"
+     ]
+    },
+    {
+     "file_path": "tests/test_found.py",
+     "methods": [
+      "tests/test_found.py::test_found_rom_roundtrip",
+      "tests/test_found.py::test_badges"
+     ]
+    },
+    {
+     "file_path": "tests/test_functional.py",
+     "methods": [
+      "tests/test_functional.py::test_architecture_ports_inside_grid",
+      "tests/test_functional.py::test_empty_seed_finds_nothing"
+     ]
+    }
+   ],
+   "component_id": "1",
+   "can_expand": true,
+   "components": [
+    {
+     "name": "app",
+     "description": "app groups 4 files (py) around cycle_preset, _save_best, _save_finding, run_live, _port_color. Live multi-universe training view.",
+     "key_entities": [
+      {
+       "qualified_name": "app/live.py::cycle_preset",
+       "reference_file": "app/live.py",
+       "reference_start_line": 30,
+       "reference_end_line": 41
+      },
+      {
+       "qualified_name": "app/live.py::_save_best",
+       "reference_file": "app/live.py",
+       "reference_start_line": 42,
+       "reference_end_line": 71
+      },
+      {
+       "qualified_name": "app/live.py::_save_finding",
+       "reference_file": "app/live.py",
+       "reference_start_line": 72,
+       "reference_end_line": 103
+      },
+      {
+       "qualified_name": "app/live.py::run_live",
+       "reference_file": "app/live.py",
+       "reference_start_line": 104,
+       "reference_end_line": 312
+      },
+      {
+       "qualified_name": "app/player.py::_port_color",
+       "reference_file": "app/player.py",
+       "reference_start_line": 34,
+       "reference_end_line": 41
+      },
+      {
+       "qualified_name": "app/player.py::_validation_badge",
+       "reference_file": "app/player.py",
+       "reference_start_line": 42,
+       "reference_end_line": 56
+      },
+      {
+       "qualified_name": "app/player.py::run_player",
+       "reference_file": "app/player.py",
+       "reference_start_line": 57,
+       "reference_end_line": 93
+      },
+      {
+       "qualified_name": "app/player.py::fit_zoom",
+       "reference_file": "app/player.py",
+       "reference_start_line": 94,
+       "reference_end_line": 102
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "app/live.py",
+       "methods": [
+        "app/live.py::cycle_preset",
+        "app/live.py::_save_best",
+        "app/live.py::_save_finding",
+        "app/live.py::run_live"
+       ]
+      },
+      {
+       "file_path": "app/main.py",
+       "methods": [
+        "app/main.py::main"
+       ]
+      },
+      {
+       "file_path": "app/player.py",
+       "methods": [
+        "app/player.py::_port_color",
+        "app/player.py::_validation_badge",
+        "app/player.py::run_player",
+        "app/player.py::fit_zoom",
+        "app/player.py::center",
+        "app/player.py::gen_to_x",
+        "app/player.py::x_to_gen"
+       ]
+      },
+      {
+       "file_path": "app/renderer.py",
+       "methods": [
+        "app/renderer.py::layout",
+        "app/renderer.py::score_color",
+        "app/renderer.py::fingerprint_color",
+        "app/renderer.py::_rgb",
+        "app/renderer.py::grid_surface",
+        "app/renderer.py::UniverseView",
+        "app/renderer.py::compose",
+        "app/renderer.py::draw_text",
+        "app/renderer.py::draw_panel"
+       ]
+      }
+     ],
+     "component_id": "1.1",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 21,
+     "top_symbols": [
+      {
+       "n": "cycle_preset",
+       "k": "function"
+      },
+      {
+       "n": "_save_best",
+       "k": "function"
+      },
+      {
+       "n": "_save_finding",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 18
+    },
+    {
+     "name": "root",
+     "description": "root groups 1 files (py).",
+     "key_entities": [],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "play.py",
+       "methods": []
+      }
+     ],
+     "component_id": "1.2",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 0,
+     "top_symbols": [],
+     "top_symbols_more": 0
+    },
+    {
+     "name": "srcad",
+     "description": "srcad groups 1 files (py) around FunctionalProbe, __init__, architecture, evaluate, matches. Functional probing: does an emergent configuration implement a known gate?",
+     "key_entities": [
+      {
+       "qualified_name": "srcad/functional.py::FunctionalProbe",
+       "reference_file": "srcad/functional.py",
+       "reference_start_line": 10,
+       "reference_end_line": 10
+      },
+      {
+       "qualified_name": "srcad/functional.py::__init__",
+       "reference_file": "srcad/functional.py",
+       "reference_start_line": 11,
+       "reference_end_line": 28
+      },
+      {
+       "qualified_name": "srcad/functional.py::architecture",
+       "reference_file": "srcad/functional.py",
+       "reference_start_line": 29,
+       "reference_end_line": 47
+      },
+      {
+       "qualified_name": "srcad/functional.py::evaluate",
+       "reference_file": "srcad/functional.py",
+       "reference_start_line": 48,
+       "reference_end_line": 65
+      },
+      {
+       "qualified_name": "srcad/functional.py::matches",
+       "reference_file": "srcad/functional.py",
+       "reference_start_line": 66,
+       "reference_end_line": 91
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "srcad/functional.py",
+       "methods": [
+        "srcad/functional.py::FunctionalProbe",
+        "srcad/functional.py::__init__",
+        "srcad/functional.py::architecture",
+        "srcad/functional.py::evaluate",
+        "srcad/functional.py::matches"
+       ]
+      }
+     ],
+     "component_id": "1.3",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 5,
+     "top_symbols": [
+      {
+       "n": "FunctionalProbe",
+       "k": "class"
+      },
+      {
+       "n": "__init__",
+       "k": "method"
+      },
+      {
+       "n": "architecture",
+       "k": "method"
+      }
+     ],
+     "top_symbols_more": 2
+    },
+    {
+     "name": "tests",
+     "description": "tests groups 2 files (py) around test_found_rom_roundtrip, test_badges, test_architecture_ports_inside_grid, test_empty_seed_finds_nothing.",
+     "key_entities": [
+      {
+       "qualified_name": "tests/test_found.py::test_found_rom_roundtrip",
+       "reference_file": "tests/test_found.py",
+       "reference_start_line": 11,
+       "reference_end_line": 30
+      },
+      {
+       "qualified_name": "tests/test_found.py::test_badges",
+       "reference_file": "tests/test_found.py",
+       "reference_start_line": 31,
+       "reference_end_line": 36
+      },
+      {
+       "qualified_name": "tests/test_functional.py::test_architecture_ports_inside_grid",
+       "reference_file": "tests/test_functional.py",
+       "reference_start_line": 6,
+       "reference_end_line": 16
+      },
+      {
+       "qualified_name": "tests/test_functional.py::test_empty_seed_finds_nothing",
+       "reference_file": "tests/test_functional.py",
+       "reference_start_line": 17,
+       "reference_end_line": 24
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "tests/test_found.py",
+       "methods": [
+        "tests/test_found.py::test_found_rom_roundtrip",
+        "tests/test_found.py::test_badges"
+       ]
+      },
+      {
+       "file_path": "tests/test_functional.py",
+       "methods": [
+        "tests/test_functional.py::test_architecture_ports_inside_grid",
+        "tests/test_functional.py::test_empty_seed_finds_nothing"
+       ]
+      }
+     ],
+     "component_id": "1.4",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "testing",
+     "symbol_count": 4,
+     "top_symbols": [
+      {
+       "n": "test_found_rom_roundtrip",
+       "k": "function"
+      },
+      {
+       "n": "test_badges",
+       "k": "function"
+      },
+      {
+       "n": "test_architecture_ports_inside_grid",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 1
+    }
+   ],
+   "components_relations": [
+    {
+     "relation": "calls into",
+     "src_name": "app",
+     "dst_name": "srcad",
+     "evidence": "1 imports, 3 calls across the boundary",
+     "import_count": 1,
+     "call_count": 3,
+     "key_edges": [
+      {
+       "source": "app/live.py|app/live.py::_save_finding",
+       "target": "srcad/functional.py|srcad/functional.py::architecture",
+       "call_sites": [
+        {
+         "line": 76,
+         "column": 19
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "app/live.py|app/live.py::run_live",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 126,
+         "column": 39
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "app/live.py|app/live.py::run_live",
+       "target": "srcad/functional.py|srcad/functional.py::evaluate",
+       "call_sites": [
+        {
+         "line": 189,
+         "column": 27
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "1.1",
+     "dst_id": "1.3",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "app/live.py|app/live.py::_save_finding",
+       "target": "srcad/functional.py|srcad/functional.py::architecture",
+       "call_sites": [
+        {
+         "line": 76,
+         "column": 19
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "app/live.py|app/live.py::run_live",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 126,
+         "column": 39
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "app/live.py|app/live.py::run_live",
+       "target": "srcad/functional.py|srcad/functional.py::evaluate",
+       "call_sites": [
+        {
+         "line": 189,
+         "column": 27
+        }
+       ],
+       "description": ""
+      }
+     ]
+    },
+    {
+     "relation": "calls into",
+     "src_name": "root",
+     "dst_name": "app",
+     "evidence": "1 imports, 1 calls across the boundary",
+     "import_count": 1,
+     "call_count": 1,
+     "key_edges": [
+      {
+       "source": "play.py|play.py",
+       "target": "app/main.py|app/main.py::main",
+       "call_sites": [
+        {
+         "line": 4,
+         "column": 4
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "1.2",
+     "dst_id": "1.1",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "play.py|play.py",
+       "target": "app/main.py|app/main.py::main",
+       "call_sites": [
+        {
+         "line": 4,
+         "column": 4
+        }
+       ],
+       "description": ""
+      }
+     ]
+    },
+    {
+     "relation": "calls into",
+     "src_name": "tests",
+     "dst_name": "app",
+     "evidence": "2 imports, 7 calls across the boundary",
+     "import_count": 2,
+     "call_count": 7,
+     "key_edges": [
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+       "target": "app/live.py|app/live.py::_save_finding",
+       "call_sites": [
+        {
+         "line": 21,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 28,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 32,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 33,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 34,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 35,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 36,
+         "column": 11
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "1.4",
+     "dst_id": "1.1",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+       "target": "app/live.py|app/live.py::_save_finding",
+       "call_sites": [
+        {
+         "line": 21,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 28,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 32,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 33,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 34,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 35,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_badges",
+       "target": "app/player.py|app/player.py::_validation_badge",
+       "call_sites": [
+        {
+         "line": 36,
+         "column": 11
+        }
+       ],
+       "description": ""
+      }
+     ]
+    },
+    {
+     "relation": "calls into",
+     "src_name": "tests",
+     "dst_name": "srcad",
+     "evidence": "2 imports, 5 calls across the boundary",
+     "import_count": 2,
+     "call_count": 5,
+     "key_edges": [
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 13,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_architecture_ports_inside_grid",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 7,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_architecture_ports_inside_grid",
+       "target": "srcad/functional.py|srcad/functional.py::architecture",
+       "call_sites": [
+        {
+         "line": 8,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_empty_seed_finds_nothing",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 18,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_empty_seed_finds_nothing",
+       "target": "srcad/functional.py|srcad/functional.py::evaluate",
+       "call_sites": [
+        {
+         "line": 21,
+         "column": 15
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "1.4",
+     "dst_id": "1.3",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 13,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_architecture_ports_inside_grid",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 7,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_architecture_ports_inside_grid",
+       "target": "srcad/functional.py|srcad/functional.py::architecture",
+       "call_sites": [
+        {
+         "line": 8,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_empty_seed_finds_nothing",
+       "target": "srcad/functional.py|srcad/functional.py::FunctionalProbe",
+       "call_sites": [
+        {
+         "line": 18,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_functional.py|tests/test_functional.py::test_empty_seed_finds_nothing",
+       "target": "srcad/functional.py|srcad/functional.py::evaluate",
+       "call_sites": [
+        {
+         "line": 21,
+         "column": 15
+        }
+       ],
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "layer": "utility",
+   "symbol_count": 30,
+   "top_symbols": [
+    {
+     "n": "FunctionalProbe",
+     "k": "class"
+    },
+    {
+     "n": "__init__",
+     "k": "method"
+    },
+    {
+     "n": "architecture",
+     "k": "method"
+    }
+   ],
+   "top_symbols_more": 27,
+   "hub": true
+  },
+  {
+   "name": "srcad: formal",
+   "description": "srcad: formal groups 6 files (py) around gate_nand, gate_xor, parity3, cell5, next_cell5. SRCAD: Self-Referential Cellular Architecture Discovery.",
+   "key_entities": [
+    {
+     "qualified_name": "srcad/formal.py::gate_nand",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 6,
+     "reference_end_line": 11
+    },
+    {
+     "qualified_name": "srcad/formal.py::gate_xor",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 12,
+     "reference_end_line": 15
+    },
+    {
+     "qualified_name": "srcad/formal.py::parity3",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 16,
+     "reference_end_line": 19
+    },
+    {
+     "qualified_name": "srcad/formal.py::cell5",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 20,
+     "reference_end_line": 25
+    },
+    {
+     "qualified_name": "srcad/formal.py::next_cell5",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 26,
+     "reference_end_line": 36
+    },
+    {
+     "qualified_name": "srcad/formal.py::life_step_5x5",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 37,
+     "reference_end_line": 46
+    },
+    {
+     "qualified_name": "srcad/formal.py::life_step2_5x5",
+     "reference_file": "srcad/formal.py",
+     "reference_start_line": 47,
+     "reference_end_line": 48
+    },
+    {
+     "qualified_name": "tests/test_conway.py::test_block_still_life",
+     "reference_file": "tests/test_conway.py",
+     "reference_start_line": 6,
+     "reference_end_line": 10
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "srcad/__init__.py",
+     "methods": []
+    },
+    {
+     "file_path": "srcad/formal.py",
+     "methods": [
+      "srcad/formal.py::gate_nand",
+      "srcad/formal.py::gate_xor",
+      "srcad/formal.py::parity3",
+      "srcad/formal.py::cell5",
+      "srcad/formal.py::next_cell5",
+      "srcad/formal.py::life_step_5x5",
+      "srcad/formal.py::life_step2_5x5"
+     ]
+    },
+    {
+     "file_path": "tests/test_conway.py",
+     "methods": [
+      "tests/test_conway.py::test_block_still_life",
+      "tests/test_conway.py::test_blinker_period_two",
+      "tests/test_conway.py::test_glider_translates",
+      "tests/test_conway.py::test_batch_matches_single",
+      "tests/test_conway.py::test_wrap_boundary_shape"
+     ]
+    },
+    {
+     "file_path": "tests/test_formal.py",
+     "methods": [
+      "tests/test_formal.py::_flat",
+      "tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5",
+      "tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy",
+      "tests/test_formal.py::test_parity3_matches_definition"
+     ]
+    },
+    {
+     "file_path": "tests/test_laws.py",
+     "methods": [
+      "tests/test_laws.py::_flat",
+      "tests/test_laws.py::_literal",
+      "tests/test_laws.py::test_empty_stays_empty",
+      "tests/test_laws.py::test_block_is_still_life",
+      "tests/test_laws.py::test_blinker_period_two",
+      "tests/test_laws.py::test_nand_11",
+      "tests/test_laws.py::test_nand_10",
+      "tests/test_laws.py::test_xor_11",
+      "tests/test_laws.py::test_parity3_odd_count"
+     ]
+    },
+    {
+     "file_path": "tests/test_verifier.py",
+     "methods": [
+      "tests/test_verifier.py::test_glider_wire_selftest",
+      "tests/test_verifier.py::test_decode_region_modes",
+      "tests/test_verifier.py::test_specs_truth_tables"
+     ]
+    }
+   ],
+   "component_id": "2",
+   "can_expand": true,
+   "components": [
+    {
+     "name": "srcad",
+     "description": "srcad groups 2 files (py) around gate_nand, gate_xor, parity3, cell5, next_cell5. SRCAD: Self-Referential Cellular Architecture Discovery.",
+     "key_entities": [
+      {
+       "qualified_name": "srcad/formal.py::gate_nand",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 6,
+       "reference_end_line": 11
+      },
+      {
+       "qualified_name": "srcad/formal.py::gate_xor",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 12,
+       "reference_end_line": 15
+      },
+      {
+       "qualified_name": "srcad/formal.py::parity3",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 16,
+       "reference_end_line": 19
+      },
+      {
+       "qualified_name": "srcad/formal.py::cell5",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 20,
+       "reference_end_line": 25
+      },
+      {
+       "qualified_name": "srcad/formal.py::next_cell5",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 26,
+       "reference_end_line": 36
+      },
+      {
+       "qualified_name": "srcad/formal.py::life_step_5x5",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 37,
+       "reference_end_line": 46
+      },
+      {
+       "qualified_name": "srcad/formal.py::life_step2_5x5",
+       "reference_file": "srcad/formal.py",
+       "reference_start_line": 47,
+       "reference_end_line": 48
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "srcad/__init__.py",
+       "methods": []
+      },
+      {
+       "file_path": "srcad/formal.py",
+       "methods": [
+        "srcad/formal.py::gate_nand",
+        "srcad/formal.py::gate_xor",
+        "srcad/formal.py::parity3",
+        "srcad/formal.py::cell5",
+        "srcad/formal.py::next_cell5",
+        "srcad/formal.py::life_step_5x5",
+        "srcad/formal.py::life_step2_5x5"
+       ]
+      }
+     ],
+     "component_id": "2.1",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 7,
+     "top_symbols": [
+      {
+       "n": "gate_nand",
+       "k": "function"
+      },
+      {
+       "n": "gate_xor",
+       "k": "function"
+      },
+      {
+       "n": "parity3",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 4
+    },
+    {
+     "name": "tests",
+     "description": "tests groups 4 files (py) around test_block_still_life, test_blinker_period_two, test_glider_translates, test_batch_matches_single, test_wrap_boundary_shape.",
+     "key_entities": [
+      {
+       "qualified_name": "tests/test_conway.py::test_block_still_life",
+       "reference_file": "tests/test_conway.py",
+       "reference_start_line": 6,
+       "reference_end_line": 10
+      },
+      {
+       "qualified_name": "tests/test_conway.py::test_blinker_period_two",
+       "reference_file": "tests/test_conway.py",
+       "reference_start_line": 11,
+       "reference_end_line": 18
+      },
+      {
+       "qualified_name": "tests/test_conway.py::test_glider_translates",
+       "reference_file": "tests/test_conway.py",
+       "reference_start_line": 19,
+       "reference_end_line": 28
+      },
+      {
+       "qualified_name": "tests/test_conway.py::test_batch_matches_single",
+       "reference_file": "tests/test_conway.py",
+       "reference_start_line": 29,
+       "reference_end_line": 36
+      },
+      {
+       "qualified_name": "tests/test_conway.py::test_wrap_boundary_shape",
+       "reference_file": "tests/test_conway.py",
+       "reference_start_line": 37,
+       "reference_end_line": 41
+      },
+      {
+       "qualified_name": "tests/test_formal.py::_flat",
+       "reference_file": "tests/test_formal.py",
+       "reference_start_line": 7,
+       "reference_end_line": 10
+      },
+      {
+       "qualified_name": "tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5",
+       "reference_file": "tests/test_formal.py",
+       "reference_start_line": 11,
+       "reference_end_line": 18
+      },
+      {
+       "qualified_name": "tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy",
+       "reference_file": "tests/test_formal.py",
+       "reference_start_line": 19,
+       "reference_end_line": 26
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "tests/test_conway.py",
+       "methods": [
+        "tests/test_conway.py::test_block_still_life",
+        "tests/test_conway.py::test_blinker_period_two",
+        "tests/test_conway.py::test_glider_translates",
+        "tests/test_conway.py::test_batch_matches_single",
+        "tests/test_conway.py::test_wrap_boundary_shape"
+       ]
+      },
+      {
+       "file_path": "tests/test_formal.py",
+       "methods": [
+        "tests/test_formal.py::_flat",
+        "tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5",
+        "tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy",
+        "tests/test_formal.py::test_parity3_matches_definition"
+       ]
+      },
+      {
+       "file_path": "tests/test_laws.py",
+       "methods": [
+        "tests/test_laws.py::_flat",
+        "tests/test_laws.py::_literal",
+        "tests/test_laws.py::test_empty_stays_empty",
+        "tests/test_laws.py::test_block_is_still_life",
+        "tests/test_laws.py::test_blinker_period_two",
+        "tests/test_laws.py::test_nand_11",
+        "tests/test_laws.py::test_nand_10",
+        "tests/test_laws.py::test_xor_11",
+        "tests/test_laws.py::test_parity3_odd_count"
+       ]
+      },
+      {
+       "file_path": "tests/test_verifier.py",
+       "methods": [
+        "tests/test_verifier.py::test_glider_wire_selftest",
+        "tests/test_verifier.py::test_decode_region_modes",
+        "tests/test_verifier.py::test_specs_truth_tables"
+       ]
+      }
+     ],
+     "component_id": "2.2",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "testing",
+     "symbol_count": 21,
+     "top_symbols": [
+      {
+       "n": "test_block_still_life",
+       "k": "function"
+      },
+      {
+       "n": "test_blinker_period_two",
+       "k": "function"
+      },
+      {
+       "n": "test_glider_translates",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 16
+    }
+   ],
+   "components_relations": [
+    {
+     "relation": "depends on",
+     "src_name": "tests",
+     "dst_name": "srcad",
+     "evidence": "5 imports, 3 calls across the boundary",
+     "import_count": 5,
+     "call_count": 3,
+     "key_edges": [
+      {
+       "source": "tests/test_formal.py|tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5",
+       "target": "srcad/formal.py|srcad/formal.py::life_step_5x5",
+       "call_sites": [
+        {
+         "line": 16,
+         "column": 15
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_formal.py|tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy",
+       "target": "srcad/formal.py|srcad/formal.py::life_step2_5x5",
+       "call_sites": [
+        {
+         "line": 24,
+         "column": 15
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_formal.py|tests/test_formal.py::test_parity3_matches_definition",
+       "target": "srcad/formal.py|srcad/formal.py::parity3",
+       "call_sites": [
+        {
+         "line": 31,
+         "column": 23
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "2.2",
+     "dst_id": "2.1",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "tests/test_formal.py|tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5",
+       "target": "srcad/formal.py|srcad/formal.py::life_step_5x5",
+       "call_sites": [
+        {
+         "line": 16,
+         "column": 15
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_formal.py|tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy",
+       "target": "srcad/formal.py|srcad/formal.py::life_step2_5x5",
+       "call_sites": [
+        {
+         "line": 24,
+         "column": 15
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_formal.py|tests/test_formal.py::test_parity3_matches_definition",
+       "target": "srcad/formal.py|srcad/formal.py::parity3",
+       "call_sites": [
+        {
+         "line": 31,
+         "column": 23
+        }
+       ],
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "layer": "testing",
+   "symbol_count": 28,
+   "top_symbols": [
+    {
+     "n": "gate_nand",
+     "k": "function"
+    },
+    {
+     "n": "gate_xor",
+     "k": "function"
+    },
+    {
+     "n": "parity3",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 23,
+   "hub": false
+  },
+  {
+   "name": "srcad: rom",
+   "description": "srcad: rom groups 5 files (py) around _sha, pack_grid, unpack_grid, _json_bytes, ROMWriter. Records a candidate evolution into an SRR ROM.",
+   "key_entities": [
+    {
+     "qualified_name": "srcad/rom.py::_sha",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 19,
+     "reference_end_line": 22
+    },
+    {
+     "qualified_name": "srcad/rom.py::pack_grid",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 23,
+     "reference_end_line": 27
+    },
+    {
+     "qualified_name": "srcad/rom.py::unpack_grid",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 28,
+     "reference_end_line": 33
+    },
+    {
+     "qualified_name": "srcad/rom.py::_json_bytes",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 34,
+     "reference_end_line": 37
+    },
+    {
+     "qualified_name": "srcad/rom.py::ROMWriter",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 38,
+     "reference_end_line": 38
+    },
+    {
+     "qualified_name": "srcad/rom.py::__init__",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 39,
+     "reference_end_line": 51
+    },
+    {
+     "qualified_name": "srcad/rom.py::set_seed",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 52,
+     "reference_end_line": 54
+    },
+    {
+     "qualified_name": "srcad/rom.py::add_checkpoint",
+     "reference_file": "srcad/rom.py",
+     "reference_start_line": 55,
+     "reference_end_line": 59
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "srcad/recorder.py",
+     "methods": [
+      "srcad/recorder.py::BasicEventDetector",
+      "srcad/recorder.py::__init__",
+      "srcad/recorder.py::__call__",
+      "srcad/recorder.py::record_candidate"
+     ]
+    },
+    {
+     "file_path": "srcad/replay.py",
+     "methods": [
+      "srcad/replay.py::Replayer",
+      "srcad/replay.py::__init__",
+      "srcad/replay.py::grid_at",
+      "srcad/replay.py::invalidate",
+      "srcad/replay.py::ExecutionSession",
+      "srcad/replay.py::__init__",
+      "srcad/replay.py::run",
+      "srcad/replay.py::save"
+     ]
+    },
+    {
+     "file_path": "srcad/rom.py",
+     "methods": [
+      "srcad/rom.py::_sha",
+      "srcad/rom.py::pack_grid",
+      "srcad/rom.py::unpack_grid",
+      "srcad/rom.py::_json_bytes",
+      "srcad/rom.py::ROMWriter",
+      "srcad/rom.py::__init__",
+      "srcad/rom.py::set_seed",
+      "srcad/rom.py::add_checkpoint",
+      "srcad/rom.py::add_metrics",
+      "srcad/rom.py::add_event",
+      "srcad/rom.py::set_architecture",
+      "srcad/rom.py::set_validation",
+      "srcad/rom.py::set_discovery",
+      "srcad/rom.py::close",
+      "srcad/rom.py::ROM",
+      "srcad/rom.py::__init__",
+      "srcad/rom.py::_optional_json",
+      "srcad/rom.py::_parse_metrics",
+      "srcad/rom.py::width",
+      "srcad/rom.py::height",
+      "srcad/rom.py::wrap",
+      "srcad/rom.py::verify_integrity",
+      "srcad/rom.py::seed",
+      "srcad/rom.py::checkpoint_gens",
+      "srcad/rom.py::checkpoint_grid",
+      "srcad/rom.py::has_checkpoint"
+     ]
+    },
+    {
+     "file_path": "tests/test_rom.py",
+     "methods": [
+      "tests/test_rom.py::test_rom_roundtrip_and_replay",
+      "tests/test_rom.py::test_rom_integrity_detects_corruption"
+     ]
+    },
+    {
+     "file_path": "verify.py",
+     "methods": [
+      "verify.py::main"
+     ]
+    }
+   ],
+   "component_id": "3",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 41,
+   "top_symbols": [
+    {
+     "n": "_sha",
+     "k": "function"
+    },
+    {
+     "n": "pack_grid",
+     "k": "function"
+    },
+    {
+     "n": "unpack_grid",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 34,
+   "hub": false
+  },
+  {
+   "name": "srcad: discovery",
+   "description": "srcad: discovery groups 3 files (py) around EpisodicArchive, __init__, key, offer, sample. Evolutionary discovery engine with episodic (MAP-Elites style) memory.",
+   "key_entities": [
+    {
+     "qualified_name": "srcad/discovery.py::EpisodicArchive",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 13,
+     "reference_end_line": 13
+    },
+    {
+     "qualified_name": "srcad/discovery.py::__init__",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 14,
+     "reference_end_line": 21
+    },
+    {
+     "qualified_name": "srcad/discovery.py::key",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 22,
+     "reference_end_line": 27
+    },
+    {
+     "qualified_name": "srcad/discovery.py::offer",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 28,
+     "reference_end_line": 40
+    },
+    {
+     "qualified_name": "srcad/discovery.py::sample",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 41,
+     "reference_end_line": 47
+    },
+    {
+     "qualified_name": "srcad/discovery.py::best",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 48,
+     "reference_end_line": 52
+    },
+    {
+     "qualified_name": "srcad/discovery.py::top",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 53,
+     "reference_end_line": 55
+    },
+    {
+     "qualified_name": "srcad/discovery.py::__len__",
+     "reference_file": "srcad/discovery.py",
+     "reference_start_line": 56,
+     "reference_end_line": 59
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "discover.py",
+     "methods": [
+      "discover.py::main"
+     ]
+    },
+    {
+     "file_path": "srcad/discovery.py",
+     "methods": [
+      "srcad/discovery.py::EpisodicArchive",
+      "srcad/discovery.py::__init__",
+      "srcad/discovery.py::key",
+      "srcad/discovery.py::offer",
+      "srcad/discovery.py::sample",
+      "srcad/discovery.py::best",
+      "srcad/discovery.py::top",
+      "srcad/discovery.py::__len__",
+      "srcad/discovery.py::DiscoveryEngine",
+      "srcad/discovery.py::__init__",
+      "srcad/discovery.py::_fingerprints",
+      "srcad/discovery.py::species_count",
+      "srcad/discovery.py::step",
+      "srcad/discovery.py::_complete",
+      "srcad/discovery.py::_elite_pool",
+      "srcad/discovery.py::_breed",
+      "srcad/discovery.py::_mutate",
+      "srcad/discovery.py::resize",
+      "srcad/discovery.py::snapshot"
+     ]
+    },
+    {
+     "file_path": "tests/test_discovery.py",
+     "methods": [
+      "tests/test_discovery.py::test_engine_runs_and_archives",
+      "tests/test_discovery.py::test_resize_keeps_consistency"
+     ]
+    }
+   ],
+   "component_id": "4",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 22,
+   "top_symbols": [
+    {
+     "n": "EpisodicArchive",
+     "k": "class"
+    },
+    {
+     "n": "__init__",
+     "k": "method"
+    },
+    {
+     "n": "key",
+     "k": "method"
+    }
+   ],
+   "top_symbols_more": 18,
+   "hub": false
+  }
+ ],
+ "components_relations": [
+  {
+   "relation": "calls into",
+   "src_name": "app",
+   "dst_name": "srcad: rom",
+   "evidence": "4 imports, 9 calls across the boundary",
+   "import_count": 4,
+   "call_count": 9,
+   "key_edges": [
+    {
+     "source": "app/live.py|app/live.py::_save_best",
+     "target": "srcad/recorder.py|srcad/recorder.py::record_candidate",
+     "call_sites": [
+      {
+       "line": 62,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::_save_finding",
+     "target": "srcad/recorder.py|srcad/recorder.py::record_candidate",
+     "call_sites": [
+      {
+       "line": 86,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/replay.py|srcad/replay.py::save",
+     "call_sites": [
+      {
+       "line": 306,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/rom.py|srcad/rom.py::ROM",
+     "call_sites": [
+      {
+       "line": 60,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/replay.py|srcad/replay.py::Replayer",
+     "call_sites": [
+      {
+       "line": 65,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/rom.py|srcad/rom.py::checkpoint_gens",
+     "call_sites": [
+      {
+       "line": 69,
+       "column": 22
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/replay.py|srcad/replay.py::save",
+     "call_sites": [
+      {
+       "line": 171,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/replay.py|srcad/replay.py::grid_at",
+     "call_sites": [
+      {
+       "line": 213,
+       "column": 19
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "app/live.py|app/live.py::_save_best",
+     "target": "srcad/recorder.py|srcad/recorder.py::record_candidate",
+     "call_sites": [
+      {
+       "line": 62,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::_save_finding",
+     "target": "srcad/recorder.py|srcad/recorder.py::record_candidate",
+     "call_sites": [
+      {
+       "line": 86,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/replay.py|srcad/replay.py::save",
+     "call_sites": [
+      {
+       "line": 306,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/rom.py|srcad/rom.py::ROM",
+     "call_sites": [
+      {
+       "line": 60,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/replay.py|srcad/replay.py::Replayer",
+     "call_sites": [
+      {
+       "line": 65,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/rom.py|srcad/rom.py::checkpoint_gens",
+     "call_sites": [
+      {
+       "line": 69,
+       "column": 22
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/replay.py|srcad/replay.py::save",
+     "call_sites": [
+      {
+       "line": 171,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/player.py|app/player.py::run_player",
+     "target": "srcad/replay.py|srcad/replay.py::grid_at",
+     "call_sites": [
+      {
+       "line": 213,
+       "column": 19
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_found.py|tests/test_found.py::test_found_rom_roundtrip",
+     "target": "srcad/rom.py|srcad/rom.py::ROM",
+     "call_sites": [
+      {
+       "line": 24,
+       "column": 10
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "app",
+   "dst_name": "srcad: discovery",
+   "evidence": "1 imports, 7 calls across the boundary",
+   "import_count": 1,
+   "call_count": 7,
+   "key_edges": [
+    {
+     "source": "app/live.py|app/live.py::_save_best",
+     "target": "srcad/discovery.py|srcad/discovery.py::best",
+     "call_sites": [
+      {
+       "line": 46,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::_save_best",
+     "target": "srcad/discovery.py|srcad/discovery.py::best",
+     "call_sites": [
+      {
+       "line": 47,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::DiscoveryEngine",
+     "call_sites": [
+      {
+       "line": 113,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::resize",
+     "call_sites": [
+      {
+       "line": 156,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::resize",
+     "call_sites": [
+      {
+       "line": 158,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::step",
+     "call_sites": [
+      {
+       "line": 179,
+       "column": 16
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::species_count",
+     "call_sites": [
+      {
+       "line": 235,
+       "column": 26
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "4",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "app/live.py|app/live.py::_save_best",
+     "target": "srcad/discovery.py|srcad/discovery.py::best",
+     "call_sites": [
+      {
+       "line": 46,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::_save_best",
+     "target": "srcad/discovery.py|srcad/discovery.py::best",
+     "call_sites": [
+      {
+       "line": 47,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::DiscoveryEngine",
+     "call_sites": [
+      {
+       "line": 113,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::resize",
+     "call_sites": [
+      {
+       "line": 156,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::resize",
+     "call_sites": [
+      {
+       "line": 158,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::step",
+     "call_sites": [
+      {
+       "line": 179,
+       "column": 16
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "app/live.py|app/live.py::run_live",
+     "target": "srcad/discovery.py|srcad/discovery.py::species_count",
+     "call_sites": [
+      {
+       "line": 235,
+       "column": 26
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "depends on",
+   "src_name": "srcad: rom",
+   "dst_name": "srcad: formal",
+   "evidence": "2 imports, 0 calls across the boundary",
+   "import_count": 2,
+   "call_count": 0,
+   "key_edges": [],
+   "src_id": "3",
+   "dst_id": "2",
+   "is_static": true,
+   "all_edges": []
+  },
+  {
+   "relation": "calls into",
+   "src_name": "srcad: discovery",
+   "dst_name": "srcad: rom",
+   "evidence": "1 imports, 1 calls across the boundary",
+   "import_count": 1,
+   "call_count": 1,
+   "key_edges": [
+    {
+     "source": "discover.py|discover.py::main",
+     "target": "srcad/recorder.py|srcad/recorder.py::record_candidate",
+     "call_sites": [
+      {
+       "line": 71,
+       "column": 4
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "4",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "discover.py|discover.py::main",
+     "target": "srcad/recorder.py|srcad/recorder.py::record_candidate",
+     "call_sites": [
+      {
+       "line": 71,
+       "column": 4
+      }
+     ],
+     "description": ""
+    }
+   ]
+  }
+ ]
+}

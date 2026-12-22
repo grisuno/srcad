@@ -170,3 +170,10 @@ Lean/lake-manifest.json
 *.srr
 
 /resultado.json
+
+# readmenator regenerable artifacts
+.readmenator_cache/
+readmenator.mp4
+readmenator-maps/
+readmenator-graphrag/
+readmenator-apidocs/

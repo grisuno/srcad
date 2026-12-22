@@ -1,0 +1,1749 @@
+{
+  "concepts": [
+    {
+      "name": "srcad",
+      "files": [
+        "srcad/__init__.py",
+        "srcad/conway.py",
+        "srcad/discovery.py",
+        "srcad/formal.py",
+        "srcad/functional.py",
+        "srcad/metrics.py",
+        "srcad/recorder.py",
+        "srcad/replay.py",
+        "srcad/rom.py",
+        "srcad/verifier.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "rom",
+      "files": [
+        "app/player.py",
+        "srcad/recorder.py",
+        "srcad/replay.py",
+        "srcad/rom.py",
+        "tests/test_found.py",
+        "tests/test_rom.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "grid",
+      "files": [
+        "app/renderer.py",
+        "srcad/conway.py",
+        "srcad/replay.py",
+        "srcad/rom.py",
+        "srcad/verifier.py",
+        "tests/test_functional.py"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "life",
+      "files": [
+        "srcad/conway.py",
+        "srcad/formal.py",
+        "srcad/metrics.py",
+        "tests/test_conway.py",
+        "tests/test_formal.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "architecture",
+      "files": [
+        "srcad/__init__.py",
+        "srcad/functional.py",
+        "srcad/rom.py",
+        "srcad/verifier.py",
+        "tests/test_functional.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "app",
+      "files": [
+        "app/__init__.py",
+        "app/live.py",
+        "app/main.py",
+        "app/player.py",
+        "app/renderer.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "discovery",
+      "files": [
+        "srcad/__init__.py",
+        "srcad/discovery.py",
+        "srcad/rom.py",
+        "tests/test_discovery.py"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "replay",
+      "files": [
+        "app/player.py",
+        "srcad/replay.py",
+        "srcad/rom.py",
+        "tests/test_rom.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "run",
+      "files": [
+        "app/live.py",
+        "app/player.py",
+        "srcad/replay.py",
+        "srcad/verifier.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "matches",
+      "files": [
+        "srcad/functional.py",
+        "tests/test_conway.py",
+        "tests/test_formal.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "engine",
+      "files": [
+        "srcad/conway.py",
+        "srcad/discovery.py",
+        "tests/test_discovery.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "seed",
+      "files": [
+        "srcad/conway.py",
+        "srcad/rom.py",
+        "tests/test_functional.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "verify",
+      "files": [
+        "srcad/rom.py",
+        "srcad/verifier.py",
+        "verify.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "batch",
+      "files": [
+        "srcad/conway.py",
+        "srcad/metrics.py",
+        "tests/test_conway.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "block",
+      "files": [
+        "srcad/metrics.py",
+        "tests/test_conway.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "glider",
+      "files": [
+        "srcad/verifier.py",
+        "tests/test_conway.py",
+        "tests/test_verifier.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "parity3",
+      "files": [
+        "srcad/formal.py",
+        "tests/test_formal.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "step",
+      "files": [
+        "srcad/conway.py",
+        "srcad/discovery.py",
+        "srcad/formal.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "two",
+      "files": [
+        "tests/test_conway.py",
+        "tests/test_formal.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "universe",
+      "files": [
+        "app/live.py",
+        "app/renderer.py",
+        "srcad/verifier.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "functional",
+      "files": [
+        "srcad/functional.py",
+        "tests/test_functional.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "conway",
+      "files": [
+        "srcad/conway.py",
+        "tests/test_conway.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "metrics",
+      "files": [
+        "srcad/metrics.py",
+        "srcad/rom.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "formal",
+      "files": [
+        "srcad/formal.py",
+        "tests/test_formal.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "verifier",
+      "files": [
+        "srcad/verifier.py",
+        "tests/test_verifier.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "color",
+      "files": [
+        "app/player.py",
+        "app/renderer.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "empty",
+      "files": [
+        "tests/test_functional.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "gate",
+      "files": [
+        "srcad/formal.py",
+        "srcad/functional.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "nand",
+      "files": [
+        "srcad/formal.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "numpy",
+      "files": [
+        "srcad/conway.py",
+        "tests/test_formal.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "random",
+      "files": [
+        "srcad/conway.py",
+        "tests/test_formal.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "save",
+      "files": [
+        "app/live.py",
+        "srcad/replay.py"
+      ],
+      "mentions": 3,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "best",
+      "files": [
+        "app/live.py",
+        "srcad/discovery.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "blinker",
+      "files": [
+        "tests/test_conway.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "branching",
+      "files": [
+        "app/player.py",
+        "srcad/replay.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "count",
+      "files": [
+        "srcad/discovery.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "decode",
+      "files": [
+        "srcad/verifier.py",
+        "tests/test_verifier.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "event",
+      "files": [
+        "srcad/recorder.py",
+        "srcad/rom.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "evidence",
+      "files": [
+        "srcad/replay.py",
+        "srcad/rom.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "flat",
+      "files": [
+        "tests/test_formal.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "game",
+      "files": [
+        "srcad/conway.py",
+        "srcad/metrics.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "inject",
+      "files": [
+        "srcad/replay.py",
+        "srcad/verifier.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "integrity",
+      "files": [
+        "srcad/rom.py",
+        "tests/test_rom.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "period",
+      "files": [
+        "tests/test_conway.py",
+        "tests/test_laws.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "program",
+      "files": [
+        "srcad/replay.py",
+        "srcad/verifier.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "pygame",
+      "files": [
+        "app/player.py",
+        "app/renderer.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "region",
+      "files": [
+        "srcad/verifier.py",
+        "tests/test_verifier.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "replayer",
+      "files": [
+        "srcad/replay.py",
+        "srcad/verifier.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "resize",
+      "files": [
+        "srcad/discovery.py",
+        "tests/test_discovery.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "roundtrip",
+      "files": [
+        "tests/test_found.py",
+        "tests/test_rom.py"
+      ],
+      "mentions": 2,
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "relations": [
+    {
+      "source": "rom",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 1.0,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/functional.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.89,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "replay",
+      "verb": "depends_on",
+      "strength": 0.89,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->app/player.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.78,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/functional.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.78,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.67,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.67,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.67,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.67,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/live.py->srcad/functional.py",
+        "app/live.py->srcad/recorder.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/live.py->srcad/functional.py",
+        "app/live.py->srcad/recorder.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "event",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "integrity",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "metrics",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "seed",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "verify",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/recorder.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->srcad/functional.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->app/renderer.py",
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->app/renderer.py",
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/recorder.py",
+        "app/main.py->app/player.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "life",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "run",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "tests/test_found.py->app/live.py",
+        "tests/test_found.py->app/player.py",
+        "tests/test_rom.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->srcad/functional.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "replay",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->app/player.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->app/player.py",
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/recorder.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "save",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/live.py->srcad/functional.py",
+        "app/live.py->srcad/recorder.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "two",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "verify",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.44,
+      "confidence": "INFERRED",
+      "evidence": [
+        "verify.py->srcad/__init__.py",
+        "verify.py->srcad/recorder.py",
+        "verify.py->srcad/replay.py",
+        "verify.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "color",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->app/renderer.py",
+        "app/main.py->app/player.py",
+        "app/player.py->app/renderer.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "pygame",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->app/renderer.py",
+        "app/main.py->app/player.py",
+        "app/player.py->app/renderer.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "replay",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/main.py->app/player.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "run",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/main.py->app/live.py",
+        "app/main.py->app/player.py",
+        "app/player.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "universe",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->app/renderer.py",
+        "app/main.py->app/live.py",
+        "app/player.py->app/renderer.py"
+      ]
+    },
+    {
+      "source": "best",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/live.py->srcad/functional.py",
+        "app/live.py->srcad/recorder.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "replay",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "color",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "integrity",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "matches",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "parity3",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "pygame",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->app/renderer.py",
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "event",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "integrity",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "metrics",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "seed",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "replay",
+      "target": "verify",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "app",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->app/renderer.py",
+        "tests/test_found.py->app/live.py",
+        "tests/test_found.py->app/player.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "branching",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "tests/test_found.py->app/player.py",
+        "tests/test_rom.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "rom",
+      "target": "save",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "tests/test_found.py->app/live.py",
+        "tests/test_rom.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/__init__.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "grid",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->srcad/rom.py",
+        "tests/test_rom.py->srcad/replay.py",
+        "tests/test_rom.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "roundtrip",
+      "target": "run",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_found.py->app/live.py",
+        "tests/test_found.py->app/player.py",
+        "tests/test_rom.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/functional.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "event",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/recorder.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "replay",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "universe",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/live.py->srcad/functional.py",
+        "app/live.py->srcad/recorder.py"
+      ]
+    },
+    {
+      "source": "verify",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "verify.py->srcad/recorder.py",
+        "verify.py->srcad/replay.py",
+        "verify.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/functional.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "best",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/main.py->app/live.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "branching",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/main.py->app/player.py",
+        "app/player.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/discovery.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "event",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/live.py->srcad/recorder.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "app",
+      "target": "save",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/main.py->app/live.py",
+        "app/player.py->srcad/replay.py"
+      ]
+    },
+    {
+      "source": "blinker",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "block",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "event",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "integrity",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "metrics",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "seed",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "branching",
+      "target": "verify",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/rom.py",
+        "srcad/replay.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "color",
+      "target": "evidence",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "color",
+      "target": "replay",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "color",
+      "target": "rom",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "color",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "app/player.py->srcad/replay.py",
+        "app/player.py->srcad/rom.py"
+      ]
+    },
+    {
+      "source": "empty",
+      "target": "gate",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_functional.py->srcad/functional.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "empty",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_functional.py->srcad/functional.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "formal",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "gate",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "life",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "nand",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "parity3",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "flat",
+      "target": "step",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/formal.py",
+        "tests/test_laws.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "formal",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_formal.py->srcad/__init__.py",
+        "tests/test_formal.py->srcad/formal.py"
+      ]
+    },
+    {
+      "source": "glider",
+      "target": "architecture",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_verifier.py->srcad/__init__.py"
+      ]
+    },
+    {
+      "source": "glider",
+      "target": "discovery",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_verifier.py->srcad/__init__.py"
+      ]
+    },
+    {
+      "source": "glider",
+      "target": "srcad",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "tests/test_conway.py->srcad/__init__.py",
+        "tests/test_verifier.py->srcad/__init__.py"
+      ]
+    }
+  ],
+  "dialectic": [
+    "Thesis: `app` centralizes 5 files; Antithesis: `color` pulls 2 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `app` centralizes 5 files; Antithesis: `pygame` pulls 2 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `app` centralizes 5 files; Antithesis: `universe` pulls 3 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `architecture` centralizes 5 files; Antithesis: `functional` pulls 2 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `architecture` centralizes 5 files; Antithesis: `grid` pulls 6 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `architecture` centralizes 5 files; Antithesis: `seed` pulls 3 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `architecture` centralizes 5 files; Antithesis: `srcad` pulls 10 files with 4 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `architecture` centralizes 5 files; Antithesis: `verify` pulls 3 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `batch` centralizes 3 files; Antithesis: `block` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `batch` centralizes 3 files; Antithesis: `conway` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+  ]
+}

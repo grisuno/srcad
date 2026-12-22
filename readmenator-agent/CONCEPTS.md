@@ -1,0 +1,120 @@
+# Concepts
+
+Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+
+- `srcad` | files=10 | mentions=12 | `srcad/__init__.py`, `srcad/conway.py`, `srcad/discovery.py`, `srcad/formal.py`, `srcad/functional.py`, `srcad/metrics.py`, `srcad/recorder.py`, `srcad/replay.py`, `srcad/rom.py`, `srcad/verifier.py`
+- `rom` | files=6 | mentions=12 | `app/player.py`, `srcad/recorder.py`, `srcad/replay.py`, `srcad/rom.py`, `tests/test_found.py`, `tests/test_rom.py`
+- `grid` | files=6 | mentions=9 | `app/renderer.py`, `srcad/conway.py`, `srcad/replay.py`, `srcad/rom.py`, `srcad/verifier.py`, `tests/test_functional.py`
+- `life` | files=6 | mentions=8 | `srcad/conway.py`, `srcad/formal.py`, `srcad/metrics.py`, `tests/test_conway.py`, `tests/test_formal.py`, `tests/test_laws.py`
+- `architecture` | files=5 | mentions=6 | `srcad/__init__.py`, `srcad/functional.py`, `srcad/rom.py`, `srcad/verifier.py`, `tests/test_functional.py`
+- `app` | files=5 | mentions=5 | `app/__init__.py`, `app/live.py`, `app/main.py`, `app/player.py`, `app/renderer.py`
+- `discovery` | files=4 | mentions=8 | `srcad/__init__.py`, `srcad/discovery.py`, `srcad/rom.py`, `tests/test_discovery.py`
+- `replay` | files=4 | mentions=6 | `app/player.py`, `srcad/replay.py`, `srcad/rom.py`, `tests/test_rom.py`
+- `run` | files=4 | mentions=5 | `app/live.py`, `app/player.py`, `srcad/replay.py`, `srcad/verifier.py`
+- `matches` | files=3 | mentions=5 | `srcad/functional.py`, `tests/test_conway.py`, `tests/test_formal.py`
+- `engine` | files=3 | mentions=4 | `srcad/conway.py`, `srcad/discovery.py`, `tests/test_discovery.py`
+- `seed` | files=3 | mentions=4 | `srcad/conway.py`, `srcad/rom.py`, `tests/test_functional.py`
+- `verify` | files=3 | mentions=4 | `srcad/rom.py`, `srcad/verifier.py`, `verify.py`
+- `batch` | files=3 | mentions=3 | `srcad/conway.py`, `srcad/metrics.py`, `tests/test_conway.py`
+- `block` | files=3 | mentions=3 | `srcad/metrics.py`, `tests/test_conway.py`, `tests/test_laws.py`
+- `glider` | files=3 | mentions=3 | `srcad/verifier.py`, `tests/test_conway.py`, `tests/test_verifier.py`
+- `parity3` | files=3 | mentions=3 | `srcad/formal.py`, `tests/test_formal.py`, `tests/test_laws.py`
+- `step` | files=3 | mentions=3 | `srcad/conway.py`, `srcad/discovery.py`, `srcad/formal.py`
+- `two` | files=3 | mentions=3 | `tests/test_conway.py`, `tests/test_formal.py`, `tests/test_laws.py`
+- `universe` | files=3 | mentions=3 | `app/live.py`, `app/renderer.py`, `srcad/verifier.py`
+- `functional` | files=2 | mentions=6 | `srcad/functional.py`, `tests/test_functional.py`
+- `conway` | files=2 | mentions=5 | `srcad/conway.py`, `tests/test_conway.py`
+- `metrics` | files=2 | mentions=5 | `srcad/metrics.py`, `srcad/rom.py`
+- `formal` | files=2 | mentions=4 | `srcad/formal.py`, `tests/test_formal.py`
+- `verifier` | files=2 | mentions=4 | `srcad/verifier.py`, `tests/test_verifier.py`
+- `color` | files=2 | mentions=3 | `app/player.py`, `app/renderer.py`
+- `empty` | files=2 | mentions=3 | `tests/test_functional.py`, `tests/test_laws.py`
+- `gate` | files=2 | mentions=3 | `srcad/formal.py`, `srcad/functional.py`
+- `nand` | files=2 | mentions=3 | `srcad/formal.py`, `tests/test_laws.py`
+- `numpy` | files=2 | mentions=3 | `srcad/conway.py`, `tests/test_formal.py`
+- `random` | files=2 | mentions=3 | `srcad/conway.py`, `tests/test_formal.py`
+- `save` | files=2 | mentions=3 | `app/live.py`, `srcad/replay.py`
+- `best` | files=2 | mentions=2 | `app/live.py`, `srcad/discovery.py`
+- `blinker` | files=2 | mentions=2 | `tests/test_conway.py`, `tests/test_laws.py`
+- `branching` | files=2 | mentions=2 | `app/player.py`, `srcad/replay.py`
+- `count` | files=2 | mentions=2 | `srcad/discovery.py`, `tests/test_laws.py`
+- `decode` | files=2 | mentions=2 | `srcad/verifier.py`, `tests/test_verifier.py`
+- `event` | files=2 | mentions=2 | `srcad/recorder.py`, `srcad/rom.py`
+- `evidence` | files=2 | mentions=2 | `srcad/replay.py`, `srcad/rom.py`
+- `flat` | files=2 | mentions=2 | `tests/test_formal.py`, `tests/test_laws.py`
+- `game` | files=2 | mentions=2 | `srcad/conway.py`, `srcad/metrics.py`
+- `inject` | files=2 | mentions=2 | `srcad/replay.py`, `srcad/verifier.py`
+- `integrity` | files=2 | mentions=2 | `srcad/rom.py`, `tests/test_rom.py`
+- `period` | files=2 | mentions=2 | `tests/test_conway.py`, `tests/test_laws.py`
+- `program` | files=2 | mentions=2 | `srcad/replay.py`, `srcad/verifier.py`
+- `pygame` | files=2 | mentions=2 | `app/player.py`, `app/renderer.py`
+- `region` | files=2 | mentions=2 | `srcad/verifier.py`, `tests/test_verifier.py`
+- `replayer` | files=2 | mentions=2 | `srcad/replay.py`, `srcad/verifier.py`
+- `resize` | files=2 | mentions=2 | `srcad/discovery.py`, `tests/test_discovery.py`
+- `roundtrip` | files=2 | mentions=2 | `tests/test_found.py`, `tests/test_rom.py`
+
+## Verb Edges
+
+- `rom` --depends_on--> `srcad` (strength 1.00)
+- `rom` --depends_on--> `grid` (strength 0.89)
+- `rom` --depends_on--> `replay` (strength 0.89)
+- `rom` --depends_on--> `architecture` (strength 0.78)
+- `rom` --depends_on--> `evidence` (strength 0.78)
+- `replay` --depends_on--> `grid` (strength 0.67)
+- `replay` --depends_on--> `srcad` (strength 0.67)
+- `rom` --depends_on--> `discovery` (strength 0.67)
+- `run` --depends_on--> `srcad` (strength 0.67)
+- `app` --depends_on--> `srcad` (strength 0.56)
+- `replay` --depends_on--> `evidence` (strength 0.56)
+- `replay` --depends_on--> `rom` (strength 0.56)
+- `rom` --depends_on--> `event` (strength 0.56)
+- `rom` --depends_on--> `integrity` (strength 0.56)
+- `rom` --depends_on--> `metrics` (strength 0.56)
+- `rom` --depends_on--> `seed` (strength 0.56)
+- `rom` --depends_on--> `verify` (strength 0.56)
+- `roundtrip` --depends_on--> `srcad` (strength 0.56)
+- `run` --depends_on--> `grid` (strength 0.56)
+- `app` --depends_on--> `grid` (strength 0.44)
+- `app` --depends_on--> `rom` (strength 0.44)
+- `branching` --depends_on--> `grid` (strength 0.44)
+- `life` --depends_on--> `srcad` (strength 0.44)
+- `replay` --depends_on--> `architecture` (strength 0.44)
+- `replay` --depends_on--> `discovery` (strength 0.44)
+- `rom` --depends_on--> `run` (strength 0.44)
+- `roundtrip` --depends_on--> `architecture` (strength 0.44)
+- `roundtrip` --depends_on--> `replay` (strength 0.44)
+- `roundtrip` --depends_on--> `rom` (strength 0.44)
+- `run` --depends_on--> `rom` (strength 0.44)
+- `save` --depends_on--> `srcad` (strength 0.44)
+- `two` --depends_on--> `srcad` (strength 0.44)
+- `verify` --depends_on--> `srcad` (strength 0.44)
+- `app` --depends_on--> `color` (strength 0.33)
+- `app` --depends_on--> `pygame` (strength 0.33)
+- `app` --depends_on--> `replay` (strength 0.33)
+- `app` --depends_on--> `run` (strength 0.33)
+- `app` --depends_on--> `universe` (strength 0.33)
+- `best` --depends_on--> `srcad` (strength 0.33)
+- `branching` --depends_on--> `evidence` (strength 0.33)
+- `branching` --depends_on--> `replay` (strength 0.33)
+- `branching` --depends_on--> `rom` (strength 0.33)
+- `branching` --depends_on--> `srcad` (strength 0.33)
+- `color` --depends_on--> `grid` (strength 0.33)
+- `flat` --depends_on--> `srcad` (strength 0.33)
+- `integrity` --depends_on--> `srcad` (strength 0.33)
+- `matches` --depends_on--> `srcad` (strength 0.33)
+- `parity3` --depends_on--> `srcad` (strength 0.33)
+- `pygame` --depends_on--> `grid` (strength 0.33)
+- `replay` --depends_on--> `event` (strength 0.33)
+
+## Dialectic
+
+- Thesis: `app` centralizes 5 files; Antithesis: `color` pulls 2 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `app` centralizes 5 files; Antithesis: `pygame` pulls 2 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `app` centralizes 5 files; Antithesis: `universe` pulls 3 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `architecture` centralizes 5 files; Antithesis: `functional` pulls 2 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `architecture` centralizes 5 files; Antithesis: `grid` pulls 6 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `architecture` centralizes 5 files; Antithesis: `seed` pulls 3 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `architecture` centralizes 5 files; Antithesis: `srcad` pulls 10 files with 4 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `architecture` centralizes 5 files; Antithesis: `verify` pulls 3 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `batch` centralizes 3 files; Antithesis: `block` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `batch` centralizes 3 files; Antithesis: `conway` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
