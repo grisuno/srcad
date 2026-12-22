@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srcad"
+version = "0.1.0"
+description = "Self-Referential Cellular Architecture Discovery in Conway's Game of Life"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "AGPL-NOAI-1.0" }
+authors = [{ name = "Gris Iscomeback", email = "grisiscomeback@gmail.com" }]
+dependencies = ["numpy", "pygame", "scipy"]
+
+[project.urls]
+Homepage = "https://github.com/grisuno/srcad"
+
+[tool.setuptools]
+packages = ["srcad", "app"]

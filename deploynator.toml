@@ -1,0 +1,24 @@
+[project]
+name = "srcad"
+version_file = "pyproject.toml"
+
+[tests]
+commands = [".venv/bin/python -m pytest --testme -q"]
+timeout_s = 900
+allow_no_tests = false
+
+[docs]
+auto = false
+
+[deploy]
+branch = "main"
+remote = "origin"
+
+[pypi]
+enabled = true
+repo = "pypi"
+clean_dist = true
+timeout_s = 600
+
+[deb]
+enabled = false
