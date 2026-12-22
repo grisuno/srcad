@@ -1,0 +1,267 @@
+{
+ "schema_version": 1,
+ "format": "jsonl",
+ "meta": {
+  "modules": 19,
+  "entities": 137,
+  "languages": {
+   "py": 18,
+   "sh": 1
+  },
+  "kinds": {
+   "class": 10,
+   "constant": 23,
+   "constructor": 9,
+   "function": 42,
+   "method": 31,
+   "module": 19,
+   "property": 3
+  },
+  "truncated": false,
+  "skipped_files": 8,
+  "privacy_mode": false
+ },
+ "coverage": {
+  "overall": {
+   "documented": 16,
+   "total": 114,
+   "percent": 14.0
+  },
+  "by_kind": {
+   "class": {
+    "documented": 1,
+    "total": 10,
+    "percent": 10.0
+   },
+   "constructor": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
+   },
+   "function": {
+    "documented": 2,
+    "total": 42,
+    "percent": 4.8
+   },
+   "method": {
+    "documented": 0,
+    "total": 31,
+    "percent": 0.0
+   },
+   "module": {
+    "documented": 13,
+    "total": 19,
+    "percent": 68.4
+   },
+   "property": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   }
+  },
+  "by_module": {
+   "app/__init__.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "app/live.py": {
+    "documented": 1,
+    "total": 3,
+    "percent": 33.3
+   },
+   "app/main.py": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "app/player.py": {
+    "documented": 1,
+    "total": 2,
+    "percent": 50.0
+   },
+   "app/renderer.py": {
+    "documented": 1,
+    "total": 9,
+    "percent": 11.1
+   },
+   "discover.py": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "install.sh": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "play.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "srcad/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "srcad/conway.py": {
+    "documented": 3,
+    "total": 7,
+    "percent": 42.9
+   },
+   "srcad/discovery.py": {
+    "documented": 1,
+    "total": 14,
+    "percent": 7.1
+   },
+   "srcad/formal.py": {
+    "documented": 1,
+    "total": 8,
+    "percent": 12.5
+   },
+   "srcad/functional.py": {
+    "documented": 1,
+    "total": 5,
+    "percent": 20.0
+   },
+   "srcad/metrics.py": {
+    "documented": 1,
+    "total": 7,
+    "percent": 14.3
+   },
+   "srcad/recorder.py": {
+    "documented": 1,
+    "total": 5,
+    "percent": 20.0
+   },
+   "srcad/replay.py": {
+    "documented": 2,
+    "total": 9,
+    "percent": 22.2
+   },
+   "srcad/rom.py": {
+    "documented": 1,
+    "total": 23,
+    "percent": 4.3
+   },
+   "srcad/verifier.py": {
+    "documented": 1,
+    "total": 12,
+    "percent": 8.3
+   },
+   "verify.py": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   }
+  }
+ },
+ "modules": [
+  {
+   "uid": "app/__init__.py",
+   "path": "modules/app.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "app/live.py",
+   "path": "modules/app.live.py.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "app/main.py",
+   "path": "modules/app.main.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "app/player.py",
+   "path": "modules/app.player.py.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "app/renderer.py",
+   "path": "modules/app.renderer.py.jsonl",
+   "entities": 21
+  },
+  {
+   "uid": "discover.py",
+   "path": "modules/discover.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "install.sh",
+   "path": "modules/install.sh.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "play.py",
+   "path": "modules/play.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "srcad/__init__.py",
+   "path": "modules/srcad.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "srcad/conway.py",
+   "path": "modules/srcad.conway.py.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "srcad/discovery.py",
+   "path": "modules/srcad.discovery.py.jsonl",
+   "entities": 14
+  },
+  {
+   "uid": "srcad/formal.py",
+   "path": "modules/srcad.formal.py.jsonl",
+   "entities": 8
+  },
+  {
+   "uid": "srcad/functional.py",
+   "path": "modules/srcad.functional.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "srcad/metrics.py",
+   "path": "modules/srcad.metrics.py.jsonl",
+   "entities": 7
+  },
+  {
+   "uid": "srcad/recorder.py",
+   "path": "modules/srcad.recorder.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "srcad/replay.py",
+   "path": "modules/srcad.replay.py.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "srcad/rom.py",
+   "path": "modules/srcad.rom.py.jsonl",
+   "entities": 25
+  },
+  {
+   "uid": "srcad/verifier.py",
+   "path": "modules/srcad.verifier.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "verify.py",
+   "path": "modules/verify.py.jsonl",
+   "entities": 2
+  }
+ ],
+ "warnings": {
+  "path": "warnings.jsonl",
+  "total": 97
+ },
+ "usage": [
+  "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "grep -h '\"qualname\":\"<Owner.method>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "cat readmenator-apidocs/api/modules/<module-slug>.jsonl",
+  "grep -h '\"code\":\"DOC001\"' readmenator-apidocs/api/warnings.jsonl"
+ ]
+}

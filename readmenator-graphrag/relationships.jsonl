@@ -1,0 +1,643 @@
+{"confidence": "INFERRED", "description": "app depends_on architecture", "relation": "depends_on", "source": "concept:app", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on best", "relation": "depends_on", "source": "concept:app", "target": "concept:best", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on branching", "relation": "depends_on", "source": "concept:app", "target": "concept:branching", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on color", "relation": "depends_on", "source": "concept:app", "target": "concept:color", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on discovery", "relation": "depends_on", "source": "concept:app", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on event", "relation": "depends_on", "source": "concept:app", "target": "concept:event", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on evidence", "relation": "depends_on", "source": "concept:app", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on grid", "relation": "depends_on", "source": "concept:app", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on pygame", "relation": "depends_on", "source": "concept:app", "target": "concept:pygame", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on replay", "relation": "depends_on", "source": "concept:app", "target": "concept:replay", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on rom", "relation": "depends_on", "source": "concept:app", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on run", "relation": "depends_on", "source": "concept:app", "target": "concept:run", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on save", "relation": "depends_on", "source": "concept:app", "target": "concept:save", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on srcad", "relation": "depends_on", "source": "concept:app", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "app depends_on universe", "relation": "depends_on", "source": "concept:app", "target": "concept:universe", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept app appears in __init__.py", "relation": "documents", "source": "concept:app", "target": "file:app/__init__.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept app appears in live.py", "relation": "documents", "source": "concept:app", "target": "file:app/live.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept app appears in main.py", "relation": "documents", "source": "concept:app", "target": "file:app/main.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept app appears in player.py", "relation": "documents", "source": "concept:app", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept app appears in renderer.py", "relation": "documents", "source": "concept:app", "target": "file:app/renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept architecture appears in __init__.py", "relation": "documents", "source": "concept:architecture", "target": "file:srcad/__init__.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept architecture appears in functional.py", "relation": "documents", "source": "concept:architecture", "target": "file:srcad/functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept architecture appears in rom.py", "relation": "documents", "source": "concept:architecture", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept architecture appears in verifier.py", "relation": "documents", "source": "concept:architecture", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept architecture appears in test_functional.py", "relation": "documents", "source": "concept:architecture", "target": "file:tests/test_functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept batch appears in conway.py", "relation": "documents", "source": "concept:batch", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept batch appears in metrics.py", "relation": "documents", "source": "concept:batch", "target": "file:srcad/metrics.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept batch appears in test_conway.py", "relation": "documents", "source": "concept:batch", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "best depends_on srcad", "relation": "depends_on", "source": "concept:best", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept best appears in live.py", "relation": "documents", "source": "concept:best", "target": "file:app/live.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept best appears in discovery.py", "relation": "documents", "source": "concept:best", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "blinker depends_on srcad", "relation": "depends_on", "source": "concept:blinker", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept blinker appears in test_conway.py", "relation": "documents", "source": "concept:blinker", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept blinker appears in test_laws.py", "relation": "documents", "source": "concept:blinker", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "block depends_on srcad", "relation": "depends_on", "source": "concept:block", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept block appears in metrics.py", "relation": "documents", "source": "concept:block", "target": "file:srcad/metrics.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept block appears in test_conway.py", "relation": "documents", "source": "concept:block", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept block appears in test_laws.py", "relation": "documents", "source": "concept:block", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "branching depends_on architecture", "relation": "depends_on", "source": "concept:branching", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on discovery", "relation": "depends_on", "source": "concept:branching", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on event", "relation": "depends_on", "source": "concept:branching", "target": "concept:event", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on evidence", "relation": "depends_on", "source": "concept:branching", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on grid", "relation": "depends_on", "source": "concept:branching", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on integrity", "relation": "depends_on", "source": "concept:branching", "target": "concept:integrity", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on metrics", "relation": "depends_on", "source": "concept:branching", "target": "concept:metrics", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on replay", "relation": "depends_on", "source": "concept:branching", "target": "concept:replay", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on rom", "relation": "depends_on", "source": "concept:branching", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on seed", "relation": "depends_on", "source": "concept:branching", "target": "concept:seed", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on srcad", "relation": "depends_on", "source": "concept:branching", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "branching depends_on verify", "relation": "depends_on", "source": "concept:branching", "target": "concept:verify", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept branching appears in player.py", "relation": "documents", "source": "concept:branching", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept branching appears in replay.py", "relation": "documents", "source": "concept:branching", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "color depends_on evidence", "relation": "depends_on", "source": "concept:color", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "color depends_on grid", "relation": "depends_on", "source": "concept:color", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "color depends_on replay", "relation": "depends_on", "source": "concept:color", "target": "concept:replay", "weight": 0.6}
+{"confidence": "INFERRED", "description": "color depends_on rom", "relation": "depends_on", "source": "concept:color", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "color depends_on srcad", "relation": "depends_on", "source": "concept:color", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept color appears in player.py", "relation": "documents", "source": "concept:color", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept color appears in renderer.py", "relation": "documents", "source": "concept:color", "target": "file:app/renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept conway appears in conway.py", "relation": "documents", "source": "concept:conway", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept conway appears in test_conway.py", "relation": "documents", "source": "concept:conway", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept count appears in discovery.py", "relation": "documents", "source": "concept:count", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept count appears in test_laws.py", "relation": "documents", "source": "concept:count", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept decode appears in verifier.py", "relation": "documents", "source": "concept:decode", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept decode appears in test_verifier.py", "relation": "documents", "source": "concept:decode", "target": "file:tests/test_verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept discovery appears in __init__.py", "relation": "documents", "source": "concept:discovery", "target": "file:srcad/__init__.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept discovery appears in discovery.py", "relation": "documents", "source": "concept:discovery", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept discovery appears in rom.py", "relation": "documents", "source": "concept:discovery", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept discovery appears in test_discovery.py", "relation": "documents", "source": "concept:discovery", "target": "file:tests/test_discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "empty depends_on gate", "relation": "depends_on", "source": "concept:empty", "target": "concept:gate", "weight": 0.6}
+{"confidence": "INFERRED", "description": "empty depends_on srcad", "relation": "depends_on", "source": "concept:empty", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept empty appears in test_functional.py", "relation": "documents", "source": "concept:empty", "target": "file:tests/test_functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept empty appears in test_laws.py", "relation": "documents", "source": "concept:empty", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept engine appears in conway.py", "relation": "documents", "source": "concept:engine", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept engine appears in discovery.py", "relation": "documents", "source": "concept:engine", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept engine appears in test_discovery.py", "relation": "documents", "source": "concept:engine", "target": "file:tests/test_discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept event appears in recorder.py", "relation": "documents", "source": "concept:event", "target": "file:srcad/recorder.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept event appears in rom.py", "relation": "documents", "source": "concept:event", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept evidence appears in replay.py", "relation": "documents", "source": "concept:evidence", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept evidence appears in rom.py", "relation": "documents", "source": "concept:evidence", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "flat depends_on formal", "relation": "depends_on", "source": "concept:flat", "target": "concept:formal", "weight": 0.6}
+{"confidence": "INFERRED", "description": "flat depends_on gate", "relation": "depends_on", "source": "concept:flat", "target": "concept:gate", "weight": 0.6}
+{"confidence": "INFERRED", "description": "flat depends_on life", "relation": "depends_on", "source": "concept:flat", "target": "concept:life", "weight": 0.6}
+{"confidence": "INFERRED", "description": "flat depends_on nand", "relation": "depends_on", "source": "concept:flat", "target": "concept:nand", "weight": 0.6}
+{"confidence": "INFERRED", "description": "flat depends_on parity3", "relation": "depends_on", "source": "concept:flat", "target": "concept:parity3", "weight": 0.6}
+{"confidence": "INFERRED", "description": "flat depends_on srcad", "relation": "depends_on", "source": "concept:flat", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "flat depends_on step", "relation": "depends_on", "source": "concept:flat", "target": "concept:step", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept flat appears in test_formal.py", "relation": "documents", "source": "concept:flat", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept flat appears in test_laws.py", "relation": "documents", "source": "concept:flat", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "formal depends_on srcad", "relation": "depends_on", "source": "concept:formal", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept formal appears in formal.py", "relation": "documents", "source": "concept:formal", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept formal appears in test_formal.py", "relation": "documents", "source": "concept:formal", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept functional appears in functional.py", "relation": "documents", "source": "concept:functional", "target": "file:srcad/functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept functional appears in test_functional.py", "relation": "documents", "source": "concept:functional", "target": "file:tests/test_functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept game appears in conway.py", "relation": "documents", "source": "concept:game", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept game appears in metrics.py", "relation": "documents", "source": "concept:game", "target": "file:srcad/metrics.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gate appears in formal.py", "relation": "documents", "source": "concept:gate", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gate appears in functional.py", "relation": "documents", "source": "concept:gate", "target": "file:srcad/functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "glider depends_on architecture", "relation": "depends_on", "source": "concept:glider", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "glider depends_on discovery", "relation": "depends_on", "source": "concept:glider", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "glider depends_on srcad", "relation": "depends_on", "source": "concept:glider", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept glider appears in verifier.py", "relation": "documents", "source": "concept:glider", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept glider appears in test_conway.py", "relation": "documents", "source": "concept:glider", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept glider appears in test_verifier.py", "relation": "documents", "source": "concept:glider", "target": "file:tests/test_verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept grid appears in renderer.py", "relation": "documents", "source": "concept:grid", "target": "file:app/renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept grid appears in conway.py", "relation": "documents", "source": "concept:grid", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept grid appears in replay.py", "relation": "documents", "source": "concept:grid", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept grid appears in rom.py", "relation": "documents", "source": "concept:grid", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept grid appears in verifier.py", "relation": "documents", "source": "concept:grid", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept grid appears in test_functional.py", "relation": "documents", "source": "concept:grid", "target": "file:tests/test_functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept inject appears in replay.py", "relation": "documents", "source": "concept:inject", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept inject appears in verifier.py", "relation": "documents", "source": "concept:inject", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "integrity depends_on srcad", "relation": "depends_on", "source": "concept:integrity", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept integrity appears in rom.py", "relation": "documents", "source": "concept:integrity", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept integrity appears in test_rom.py", "relation": "documents", "source": "concept:integrity", "target": "file:tests/test_rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "life depends_on srcad", "relation": "depends_on", "source": "concept:life", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept life appears in conway.py", "relation": "documents", "source": "concept:life", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept life appears in formal.py", "relation": "documents", "source": "concept:life", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept life appears in metrics.py", "relation": "documents", "source": "concept:life", "target": "file:srcad/metrics.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept life appears in test_conway.py", "relation": "documents", "source": "concept:life", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept life appears in test_formal.py", "relation": "documents", "source": "concept:life", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept life appears in test_laws.py", "relation": "documents", "source": "concept:life", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "matches depends_on srcad", "relation": "depends_on", "source": "concept:matches", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept matches appears in functional.py", "relation": "documents", "source": "concept:matches", "target": "file:srcad/functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept matches appears in test_conway.py", "relation": "documents", "source": "concept:matches", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept matches appears in test_formal.py", "relation": "documents", "source": "concept:matches", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept metrics appears in metrics.py", "relation": "documents", "source": "concept:metrics", "target": "file:srcad/metrics.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept metrics appears in rom.py", "relation": "documents", "source": "concept:metrics", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept nand appears in formal.py", "relation": "documents", "source": "concept:nand", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept nand appears in test_laws.py", "relation": "documents", "source": "concept:nand", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept numpy appears in conway.py", "relation": "documents", "source": "concept:numpy", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept numpy appears in test_formal.py", "relation": "documents", "source": "concept:numpy", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "parity3 depends_on srcad", "relation": "depends_on", "source": "concept:parity3", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept parity3 appears in formal.py", "relation": "documents", "source": "concept:parity3", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept parity3 appears in test_formal.py", "relation": "documents", "source": "concept:parity3", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept parity3 appears in test_laws.py", "relation": "documents", "source": "concept:parity3", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept period appears in test_conway.py", "relation": "documents", "source": "concept:period", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept period appears in test_laws.py", "relation": "documents", "source": "concept:period", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept program appears in replay.py", "relation": "documents", "source": "concept:program", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept program appears in verifier.py", "relation": "documents", "source": "concept:program", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "pygame depends_on grid", "relation": "depends_on", "source": "concept:pygame", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept pygame appears in player.py", "relation": "documents", "source": "concept:pygame", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept pygame appears in renderer.py", "relation": "documents", "source": "concept:pygame", "target": "file:app/renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept random appears in conway.py", "relation": "documents", "source": "concept:random", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept random appears in test_formal.py", "relation": "documents", "source": "concept:random", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept region appears in verifier.py", "relation": "documents", "source": "concept:region", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept region appears in test_verifier.py", "relation": "documents", "source": "concept:region", "target": "file:tests/test_verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "replay depends_on architecture", "relation": "depends_on", "source": "concept:replay", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on discovery", "relation": "depends_on", "source": "concept:replay", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on event", "relation": "depends_on", "source": "concept:replay", "target": "concept:event", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on evidence", "relation": "depends_on", "source": "concept:replay", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on grid", "relation": "depends_on", "source": "concept:replay", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on integrity", "relation": "depends_on", "source": "concept:replay", "target": "concept:integrity", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on metrics", "relation": "depends_on", "source": "concept:replay", "target": "concept:metrics", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on rom", "relation": "depends_on", "source": "concept:replay", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on seed", "relation": "depends_on", "source": "concept:replay", "target": "concept:seed", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on srcad", "relation": "depends_on", "source": "concept:replay", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "replay depends_on verify", "relation": "depends_on", "source": "concept:replay", "target": "concept:verify", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept replay appears in player.py", "relation": "documents", "source": "concept:replay", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept replay appears in replay.py", "relation": "documents", "source": "concept:replay", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept replay appears in rom.py", "relation": "documents", "source": "concept:replay", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept replay appears in test_rom.py", "relation": "documents", "source": "concept:replay", "target": "file:tests/test_rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept replayer appears in replay.py", "relation": "documents", "source": "concept:replayer", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept replayer appears in verifier.py", "relation": "documents", "source": "concept:replayer", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept resize appears in discovery.py", "relation": "documents", "source": "concept:resize", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept resize appears in test_discovery.py", "relation": "documents", "source": "concept:resize", "target": "file:tests/test_discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "rom depends_on app", "relation": "depends_on", "source": "concept:rom", "target": "concept:app", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on architecture", "relation": "depends_on", "source": "concept:rom", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on branching", "relation": "depends_on", "source": "concept:rom", "target": "concept:branching", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on discovery", "relation": "depends_on", "source": "concept:rom", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on event", "relation": "depends_on", "source": "concept:rom", "target": "concept:event", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on evidence", "relation": "depends_on", "source": "concept:rom", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on grid", "relation": "depends_on", "source": "concept:rom", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on integrity", "relation": "depends_on", "source": "concept:rom", "target": "concept:integrity", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on metrics", "relation": "depends_on", "source": "concept:rom", "target": "concept:metrics", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on replay", "relation": "depends_on", "source": "concept:rom", "target": "concept:replay", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on run", "relation": "depends_on", "source": "concept:rom", "target": "concept:run", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on save", "relation": "depends_on", "source": "concept:rom", "target": "concept:save", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on seed", "relation": "depends_on", "source": "concept:rom", "target": "concept:seed", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on srcad", "relation": "depends_on", "source": "concept:rom", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "rom depends_on verify", "relation": "depends_on", "source": "concept:rom", "target": "concept:verify", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept rom appears in player.py", "relation": "documents", "source": "concept:rom", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept rom appears in recorder.py", "relation": "documents", "source": "concept:rom", "target": "file:srcad/recorder.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept rom appears in replay.py", "relation": "documents", "source": "concept:rom", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept rom appears in rom.py", "relation": "documents", "source": "concept:rom", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept rom appears in test_found.py", "relation": "documents", "source": "concept:rom", "target": "file:tests/test_found.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept rom appears in test_rom.py", "relation": "documents", "source": "concept:rom", "target": "file:tests/test_rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "roundtrip depends_on architecture", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on discovery", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on evidence", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on grid", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on replay", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:replay", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on rom", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on run", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:run", "weight": 0.6}
+{"confidence": "INFERRED", "description": "roundtrip depends_on srcad", "relation": "depends_on", "source": "concept:roundtrip", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept roundtrip appears in test_found.py", "relation": "documents", "source": "concept:roundtrip", "target": "file:tests/test_found.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept roundtrip appears in test_rom.py", "relation": "documents", "source": "concept:roundtrip", "target": "file:tests/test_rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "run depends_on architecture", "relation": "depends_on", "source": "concept:run", "target": "concept:architecture", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on discovery", "relation": "depends_on", "source": "concept:run", "target": "concept:discovery", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on event", "relation": "depends_on", "source": "concept:run", "target": "concept:event", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on evidence", "relation": "depends_on", "source": "concept:run", "target": "concept:evidence", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on grid", "relation": "depends_on", "source": "concept:run", "target": "concept:grid", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on replay", "relation": "depends_on", "source": "concept:run", "target": "concept:replay", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on rom", "relation": "depends_on", "source": "concept:run", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "run depends_on srcad", "relation": "depends_on", "source": "concept:run", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept run appears in live.py", "relation": "documents", "source": "concept:run", "target": "file:app/live.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in player.py", "relation": "documents", "source": "concept:run", "target": "file:app/player.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in replay.py", "relation": "documents", "source": "concept:run", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in verifier.py", "relation": "documents", "source": "concept:run", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "save depends_on srcad", "relation": "depends_on", "source": "concept:save", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept save appears in live.py", "relation": "documents", "source": "concept:save", "target": "file:app/live.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept save appears in replay.py", "relation": "documents", "source": "concept:save", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept seed appears in conway.py", "relation": "documents", "source": "concept:seed", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept seed appears in rom.py", "relation": "documents", "source": "concept:seed", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept seed appears in test_functional.py", "relation": "documents", "source": "concept:seed", "target": "file:tests/test_functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in __init__.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/__init__.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in conway.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in discovery.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in formal.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in functional.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/functional.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in metrics.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/metrics.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in recorder.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/recorder.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in replay.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/replay.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in rom.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept srcad appears in verifier.py", "relation": "documents", "source": "concept:srcad", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept step appears in conway.py", "relation": "documents", "source": "concept:step", "target": "file:srcad/conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept step appears in discovery.py", "relation": "documents", "source": "concept:step", "target": "file:srcad/discovery.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept step appears in formal.py", "relation": "documents", "source": "concept:step", "target": "file:srcad/formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "two depends_on srcad", "relation": "depends_on", "source": "concept:two", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept two appears in test_conway.py", "relation": "documents", "source": "concept:two", "target": "file:tests/test_conway.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept two appears in test_formal.py", "relation": "documents", "source": "concept:two", "target": "file:tests/test_formal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept two appears in test_laws.py", "relation": "documents", "source": "concept:two", "target": "file:tests/test_laws.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "universe depends_on srcad", "relation": "depends_on", "source": "concept:universe", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept universe appears in live.py", "relation": "documents", "source": "concept:universe", "target": "file:app/live.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept universe appears in renderer.py", "relation": "documents", "source": "concept:universe", "target": "file:app/renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept universe appears in verifier.py", "relation": "documents", "source": "concept:universe", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept verifier appears in verifier.py", "relation": "documents", "source": "concept:verifier", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept verifier appears in test_verifier.py", "relation": "documents", "source": "concept:verifier", "target": "file:tests/test_verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "verify depends_on rom", "relation": "depends_on", "source": "concept:verify", "target": "concept:rom", "weight": 0.6}
+{"confidence": "INFERRED", "description": "verify depends_on srcad", "relation": "depends_on", "source": "concept:verify", "target": "concept:srcad", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept verify appears in rom.py", "relation": "documents", "source": "concept:verify", "target": "file:srcad/rom.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept verify appears in verifier.py", "relation": "documents", "source": "concept:verify", "target": "file:srcad/verifier.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept verify appears in verify.py", "relation": "documents", "source": "concept:verify", "target": "file:verify.py", "weight": 0.45}
+{"confidence": "EXTRACTED", "description": "live.py imports external __future__", "relation": "imports", "source": "file:app/live.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports external collections", "relation": "imports", "source": "file:app/live.py", "target": "ext:collections", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports external pathlib", "relation": "imports", "source": "file:app/live.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports external pygame", "relation": "imports", "source": "file:app/live.py", "target": "ext:pygame", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports external time", "relation": "imports", "source": "file:app/live.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports renderer.py", "relation": "resolved_imports", "source": "file:app/live.py", "target": "file:app/renderer.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports discovery.py", "relation": "resolved_imports", "source": "file:app/live.py", "target": "file:srcad/discovery.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports functional.py", "relation": "resolved_imports", "source": "file:app/live.py", "target": "file:srcad/functional.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py imports recorder.py", "relation": "resolved_imports", "source": "file:app/live.py", "target": "file:srcad/recorder.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "live.py defines function _save_best", "relation": "defines", "source": "file:app/live.py", "target": "sym:app/live.py::_save_best@42", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "live.py defines function _save_finding", "relation": "defines", "source": "file:app/live.py", "target": "sym:app/live.py::_save_finding@72", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "live.py defines function cycle_preset", "relation": "defines", "source": "file:app/live.py", "target": "sym:app/live.py::cycle_preset@30", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "live.py defines function run_live", "relation": "defines", "source": "file:app/live.py", "target": "sym:app/live.py::run_live@104", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "main.py imports external argparse", "relation": "imports", "source": "file:app/main.py", "target": "ext:argparse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.py imports live.py", "relation": "resolved_imports", "source": "file:app/main.py", "target": "file:app/live.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.py imports player.py", "relation": "resolved_imports", "source": "file:app/main.py", "target": "file:app/player.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.py defines function main", "relation": "defines", "source": "file:app/main.py", "target": "sym:app/main.py::main@7", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py imports external __future__", "relation": "imports", "source": "file:app/player.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports external bisect", "relation": "imports", "source": "file:app/player.py", "target": "ext:bisect", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports external pathlib", "relation": "imports", "source": "file:app/player.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports external pygame", "relation": "imports", "source": "file:app/player.py", "target": "ext:pygame", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports external time", "relation": "imports", "source": "file:app/player.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports renderer.py", "relation": "resolved_imports", "source": "file:app/player.py", "target": "file:app/renderer.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports replay.py", "relation": "resolved_imports", "source": "file:app/player.py", "target": "file:srcad/replay.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py imports rom.py", "relation": "resolved_imports", "source": "file:app/player.py", "target": "file:srcad/rom.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "player.py defines function _port_color", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::_port_color@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py defines function _validation_badge", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::_validation_badge@42", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py defines function center", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::center@103", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py defines function fit_zoom", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::fit_zoom@94", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py defines function gen_to_x", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::gen_to_x@112", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py defines function run_player", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::run_player@57", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "player.py defines function x_to_gen", "relation": "defines", "source": "file:app/player.py", "target": "sym:app/player.py::x_to_gen@117", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py imports external __future__", "relation": "imports", "source": "file:app/renderer.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "renderer.py imports external numpy", "relation": "imports", "source": "file:app/renderer.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "renderer.py imports external pygame", "relation": "imports", "source": "file:app/renderer.py", "target": "ext:pygame", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "renderer.py defines class UniverseView", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::UniverseView@71", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function _rgb", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::_rgb@54", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines method compose", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::compose@72", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function draw_panel", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::draw_panel@111", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function draw_text", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::draw_text@105", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function fingerprint_color", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::fingerprint_color@45", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function grid_surface", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::grid_surface@66", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function layout", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::layout@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "renderer.py defines function score_color", "relation": "defines", "source": "file:app/renderer.py", "target": "sym:app/renderer.py::score_color@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discover.py imports external argparse", "relation": "imports", "source": "file:discover.py", "target": "ext:argparse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discover.py imports external json", "relation": "imports", "source": "file:discover.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discover.py imports external pathlib", "relation": "imports", "source": "file:discover.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discover.py imports external time", "relation": "imports", "source": "file:discover.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discover.py imports discovery.py", "relation": "resolved_imports", "source": "file:discover.py", "target": "file:srcad/discovery.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discover.py imports recorder.py", "relation": "resolved_imports", "source": "file:discover.py", "target": "file:srcad/recorder.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discover.py defines function main", "relation": "defines", "source": "file:discover.py", "target": "sym:discover.py::main@10", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "play.py imports main.py", "relation": "resolved_imports", "source": "file:play.py", "target": "file:app/main.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "conway.py imports external __future__", "relation": "imports", "source": "file:srcad/conway.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "conway.py imports external numpy", "relation": "imports", "source": "file:srcad/conway.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "conway.py defines function batch_random", "relation": "defines", "source": "file:srcad/conway.py", "target": "sym:srcad/conway.py::batch_random@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "conway.py defines function evolve", "relation": "defines", "source": "file:srcad/conway.py", "target": "sym:srcad/conway.py::evolve@25", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "conway.py defines function extract", "relation": "defines", "source": "file:srcad/conway.py", "target": "sym:srcad/conway.py::extract@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "conway.py defines function random_seed", "relation": "defines", "source": "file:srcad/conway.py", "target": "sym:srcad/conway.py::random_seed@32", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "conway.py defines function stamp", "relation": "defines", "source": "file:srcad/conway.py", "target": "sym:srcad/conway.py::stamp@42", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "conway.py defines function step", "relation": "defines", "source": "file:srcad/conway.py", "target": "sym:srcad/conway.py::step@8", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py imports external __future__", "relation": "imports", "source": "file:srcad/discovery.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discovery.py imports external collections", "relation": "imports", "source": "file:srcad/discovery.py", "target": "ext:collections", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discovery.py imports external numpy", "relation": "imports", "source": "file:srcad/discovery.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discovery.py imports external zlib", "relation": "imports", "source": "file:srcad/discovery.py", "target": "ext:zlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "discovery.py defines class DiscoveryEngine", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::DiscoveryEngine@60", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines class EpisodicArchive", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::EpisodicArchive@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method __init__", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::__init__@14", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method __init__", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::__init__@61", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method __len__", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::__len__@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method _breed", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::_breed@171", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method _complete", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::_complete@136", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method _elite_pool", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::_elite_pool@161", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method _fingerprints", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::_fingerprints@108", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method _mutate", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::_mutate@200", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method best", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::best@48", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method key", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::key@22", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method offer", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::offer@28", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method resize", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::resize@228", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method sample", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::sample@41", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method snapshot", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::snapshot@265", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method species_count", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::species_count@118", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method step", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::step@121", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "discovery.py defines method top", "relation": "defines", "source": "file:srcad/discovery.py", "target": "sym:srcad/discovery.py::top@53", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py imports external __future__", "relation": "imports", "source": "file:srcad/formal.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "formal.py defines function cell5", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::cell5@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py defines function gate_nand", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::gate_nand@6", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py defines function gate_xor", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::gate_xor@12", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py defines function life_step2_5x5", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::life_step2_5x5@47", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py defines function life_step_5x5", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::life_step_5x5@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py defines function next_cell5", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::next_cell5@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "formal.py defines function parity3", "relation": "defines", "source": "file:srcad/formal.py", "target": "sym:srcad/formal.py::parity3@16", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "functional.py imports external __future__", "relation": "imports", "source": "file:srcad/functional.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "functional.py imports external numpy", "relation": "imports", "source": "file:srcad/functional.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "functional.py defines class FunctionalProbe", "relation": "defines", "source": "file:srcad/functional.py", "target": "sym:srcad/functional.py::FunctionalProbe@10", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "functional.py defines method __init__", "relation": "defines", "source": "file:srcad/functional.py", "target": "sym:srcad/functional.py::__init__@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "functional.py defines method architecture", "relation": "defines", "source": "file:srcad/functional.py", "target": "sym:srcad/functional.py::architecture@29", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "functional.py defines method evaluate", "relation": "defines", "source": "file:srcad/functional.py", "target": "sym:srcad/functional.py::evaluate@48", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "functional.py defines function matches", "relation": "defines", "source": "file:srcad/functional.py", "target": "sym:srcad/functional.py::matches@66", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py imports external __future__", "relation": "imports", "source": "file:srcad/metrics.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "metrics.py imports external numpy", "relation": "imports", "source": "file:srcad/metrics.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function _as_batch", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::_as_batch@8", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function alive_fraction", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::alive_fraction@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function block_entropy", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::block_entropy@23", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function change_fraction", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::change_fraction@17", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function crystallization", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::crystallization@48", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function spatial_coherence", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::spatial_coherence@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "metrics.py defines function summarize", "relation": "defines", "source": "file:srcad/metrics.py", "target": "sym:srcad/metrics.py::summarize@74", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "recorder.py imports external __future__", "relation": "imports", "source": "file:srcad/recorder.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "recorder.py imports external collections", "relation": "imports", "source": "file:srcad/recorder.py", "target": "ext:collections", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "recorder.py imports external numpy", "relation": "imports", "source": "file:srcad/recorder.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "recorder.py imports external scipy", "relation": "imports", "source": "file:srcad/recorder.py", "target": "ext:scipy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "recorder.py imports rom.py", "relation": "resolved_imports", "source": "file:srcad/recorder.py", "target": "file:srcad/rom.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "recorder.py defines class BasicEventDetector", "relation": "defines", "source": "file:srcad/recorder.py", "target": "sym:srcad/recorder.py::BasicEventDetector@18", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "recorder.py defines method __call__", "relation": "defines", "source": "file:srcad/recorder.py", "target": "sym:srcad/recorder.py::__call__@29", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "recorder.py defines method __init__", "relation": "defines", "source": "file:srcad/recorder.py", "target": "sym:srcad/recorder.py::__init__@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "recorder.py defines function record_candidate", "relation": "defines", "source": "file:srcad/recorder.py", "target": "sym:srcad/recorder.py::record_candidate@69", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py imports external __future__", "relation": "imports", "source": "file:srcad/replay.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "replay.py imports external json", "relation": "imports", "source": "file:srcad/replay.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "replay.py imports external numpy", "relation": "imports", "source": "file:srcad/replay.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "replay.py imports external pathlib", "relation": "imports", "source": "file:srcad/replay.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "replay.py imports rom.py", "relation": "resolved_imports", "source": "file:srcad/replay.py", "target": "file:srcad/rom.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "replay.py defines class ExecutionSession", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::ExecutionSession@40", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines class Replayer", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::Replayer@14", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines method __init__", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::__init__@15", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines method __init__", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::__init__@43", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines method grid_at", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::grid_at@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines method invalidate", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::invalidate@35", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines method run", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::run@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "replay.py defines method save", "relation": "defines", "source": "file:srcad/replay.py", "target": "sym:srcad/replay.py::save@80", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py imports external __future__", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external csv", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:csv", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external datetime", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:datetime", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external hashlib", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:hashlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external io", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:io", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external json", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external numpy", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external pathlib", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py imports external zipfile", "relation": "imports", "source": "file:srcad/rom.py", "target": "ext:zipfile", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "rom.py defines class ROM", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::ROM@141", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines class ROMWriter", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::ROMWriter@38", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method __init__", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::__init__@142", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method __init__", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::__init__@39", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines function _json_bytes", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::_json_bytes@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method _optional_json", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::_optional_json@164", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method _parse_metrics", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::_parse_metrics@169", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines function _sha", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::_sha@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method add_checkpoint", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::add_checkpoint@55", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method add_event", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::add_event@71", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method add_metrics", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::add_metrics@60", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method checkpoint_gens", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::checkpoint_gens@199", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method checkpoint_grid", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::checkpoint_grid@202", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method close", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::close@83", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method has_checkpoint", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::has_checkpoint@206", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method height", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::height@181", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines function pack_grid", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::pack_grid@23", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method seed", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::seed@196", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method set_architecture", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::set_architecture@74", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method set_discovery", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::set_discovery@80", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method set_seed", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::set_seed@52", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method set_validation", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::set_validation@77", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines function unpack_grid", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::unpack_grid@28", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method verify_integrity", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::verify_integrity@188", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method width", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::width@177", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "rom.py defines method wrap", "relation": "defines", "source": "file:srcad/rom.py", "target": "sym:srcad/rom.py::wrap@185", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py imports external __future__", "relation": "imports", "source": "file:srcad/verifier.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verifier.py imports external numpy", "relation": "imports", "source": "file:srcad/verifier.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verifier.py imports external types", "relation": "imports", "source": "file:srcad/verifier.py", "target": "ext:types", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verifier.py defines class GridReplayer", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::GridReplayer@24", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines method __init__", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::__init__@25", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function decode_region", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::decode_region@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function expected_output", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::expected_output@99", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function glider_architecture", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::glider_architecture@133", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines method grid_at", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::grid_at@30", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function inject_bits", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::inject_bits@49", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function run_program", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::run_program@64", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function selftest", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::selftest@157", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function truth_table", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::truth_table@109", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verifier.py defines function verify_architecture", "relation": "defines", "source": "file:srcad/verifier.py", "target": "sym:srcad/verifier.py::verify_architecture@117", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_conway.py imports external numpy", "relation": "imports", "source": "file:tests/test_conway.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_conway.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/test_conway.py", "target": "file:srcad/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_conway.py defines function test_batch_matches_single", "relation": "defines", "source": "file:tests/test_conway.py", "target": "sym:tests/test_conway.py::test_batch_matches_single@29", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_conway.py defines function test_blinker_period_two", "relation": "defines", "source": "file:tests/test_conway.py", "target": "sym:tests/test_conway.py::test_blinker_period_two@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_conway.py defines function test_block_still_life", "relation": "defines", "source": "file:tests/test_conway.py", "target": "sym:tests/test_conway.py::test_block_still_life@6", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_conway.py defines function test_glider_translates", "relation": "defines", "source": "file:tests/test_conway.py", "target": "sym:tests/test_conway.py::test_glider_translates@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_conway.py defines function test_wrap_boundary_shape", "relation": "defines", "source": "file:tests/test_conway.py", "target": "sym:tests/test_conway.py::test_wrap_boundary_shape@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_discovery.py imports discovery.py", "relation": "resolved_imports", "source": "file:tests/test_discovery.py", "target": "file:srcad/discovery.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_discovery.py defines function test_engine_runs_and_archives", "relation": "defines", "source": "file:tests/test_discovery.py", "target": "sym:tests/test_discovery.py::test_engine_runs_and_archives@4", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_discovery.py defines function test_resize_keeps_consistency", "relation": "defines", "source": "file:tests/test_discovery.py", "target": "sym:tests/test_discovery.py::test_resize_keeps_consistency@15", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_formal.py imports external numpy", "relation": "imports", "source": "file:tests/test_formal.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_formal.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/test_formal.py", "target": "file:srcad/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_formal.py imports formal.py", "relation": "resolved_imports", "source": "file:tests/test_formal.py", "target": "file:srcad/formal.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_formal.py defines function _flat", "relation": "defines", "source": "file:tests/test_formal.py", "target": "sym:tests/test_formal.py::_flat@7", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_formal.py defines function test_parity3_matches_definition", "relation": "defines", "source": "file:tests/test_formal.py", "target": "sym:tests/test_formal.py::test_parity3_matches_definition@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_formal.py defines function test_unrolled_life_matches_numpy_on_random_5x5", "relation": "defines", "source": "file:tests/test_formal.py", "target": "sym:tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_formal.py defines function test_unrolled_life_two_steps_matches_numpy", "relation": "defines", "source": "file:tests/test_formal.py", "target": "sym:tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_found.py imports external numpy", "relation": "imports", "source": "file:tests/test_found.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_found.py imports external types", "relation": "imports", "source": "file:tests/test_found.py", "target": "ext:types", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_found.py imports live.py", "relation": "resolved_imports", "source": "file:tests/test_found.py", "target": "file:app/live.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_found.py imports player.py", "relation": "resolved_imports", "source": "file:tests/test_found.py", "target": "file:app/player.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_found.py imports functional.py", "relation": "resolved_imports", "source": "file:tests/test_found.py", "target": "file:srcad/functional.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_found.py imports rom.py", "relation": "resolved_imports", "source": "file:tests/test_found.py", "target": "file:srcad/rom.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_found.py defines function test_badges", "relation": "defines", "source": "file:tests/test_found.py", "target": "sym:tests/test_found.py::test_badges@31", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_found.py defines function test_found_rom_roundtrip", "relation": "defines", "source": "file:tests/test_found.py", "target": "sym:tests/test_found.py::test_found_rom_roundtrip@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_functional.py imports external numpy", "relation": "imports", "source": "file:tests/test_functional.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_functional.py imports functional.py", "relation": "resolved_imports", "source": "file:tests/test_functional.py", "target": "file:srcad/functional.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_functional.py defines function test_architecture_ports_inside_grid", "relation": "defines", "source": "file:tests/test_functional.py", "target": "sym:tests/test_functional.py::test_architecture_ports_inside_grid@6", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_functional.py defines function test_empty_seed_finds_nothing", "relation": "defines", "source": "file:tests/test_functional.py", "target": "sym:tests/test_functional.py::test_empty_seed_finds_nothing@17", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py imports external pytest", "relation": "imports", "source": "file:tests/test_laws.py", "target": "ext:pytest", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_laws.py imports formal.py", "relation": "resolved_imports", "source": "file:tests/test_laws.py", "target": "file:srcad/formal.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function _flat", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::_flat@15", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function _literal", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::_literal@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_blinker_period_two", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_blinker_period_two@48", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_block_is_still_life", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_block_is_still_life@43", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_empty_stays_empty", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_empty_stays_empty@38", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_nand_10", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_nand_10@58", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_nand_11", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_nand_11@53", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_parity3_odd_count", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_parity3_odd_count@68", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_laws.py defines function test_xor_11", "relation": "defines", "source": "file:tests/test_laws.py", "target": "sym:tests/test_laws.py::test_xor_11@63", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_rom.py imports external numpy", "relation": "imports", "source": "file:tests/test_rom.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_rom.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/test_rom.py", "target": "file:srcad/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_rom.py imports replay.py", "relation": "resolved_imports", "source": "file:tests/test_rom.py", "target": "file:srcad/replay.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_rom.py imports rom.py", "relation": "resolved_imports", "source": "file:tests/test_rom.py", "target": "file:srcad/rom.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_rom.py defines function test_rom_integrity_detects_corruption", "relation": "defines", "source": "file:tests/test_rom.py", "target": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_rom.py defines function test_rom_roundtrip_and_replay", "relation": "defines", "source": "file:tests/test_rom.py", "target": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_verifier.py imports external numpy", "relation": "imports", "source": "file:tests/test_verifier.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_verifier.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/test_verifier.py", "target": "file:srcad/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_verifier.py defines function test_decode_region_modes", "relation": "defines", "source": "file:tests/test_verifier.py", "target": "sym:tests/test_verifier.py::test_decode_region_modes@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_verifier.py defines function test_glider_wire_selftest", "relation": "defines", "source": "file:tests/test_verifier.py", "target": "sym:tests/test_verifier.py::test_glider_wire_selftest@6", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_verifier.py defines function test_specs_truth_tables", "relation": "defines", "source": "file:tests/test_verifier.py", "target": "sym:tests/test_verifier.py::test_specs_truth_tables@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "verify.py imports external argparse", "relation": "imports", "source": "file:verify.py", "target": "ext:argparse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports external json", "relation": "imports", "source": "file:verify.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports external numpy", "relation": "imports", "source": "file:verify.py", "target": "ext:numpy", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports external pathlib", "relation": "imports", "source": "file:verify.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports __init__.py", "relation": "resolved_imports", "source": "file:verify.py", "target": "file:srcad/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports recorder.py", "relation": "resolved_imports", "source": "file:verify.py", "target": "file:srcad/recorder.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports replay.py", "relation": "resolved_imports", "source": "file:verify.py", "target": "file:srcad/replay.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py imports rom.py", "relation": "resolved_imports", "source": "file:verify.py", "target": "file:srcad/rom.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "verify.py defines function main", "relation": "defines", "source": "file:verify.py", "target": "sym:verify.py::main@13", "weight": 0.7}
+{"confidence": "INFERRED", "description": "_save_best calls best", "relation": "calls", "source": "sym:app/live.py::_save_best@42", "target": "sym:srcad/discovery.py::best@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_save_best calls record_candidate", "relation": "calls", "source": "sym:app/live.py::_save_best@42", "target": "sym:srcad/recorder.py::record_candidate@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_save_finding calls architecture", "relation": "calls", "source": "sym:app/live.py::_save_finding@72", "target": "sym:srcad/functional.py::architecture@29", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_save_finding calls record_candidate", "relation": "calls", "source": "sym:app/live.py::_save_finding@72", "target": "sym:srcad/recorder.py::record_candidate@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls _save_best", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/live.py::_save_best@42", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls _save_finding", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/live.py::_save_finding@72", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls cycle_preset", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/live.py::cycle_preset@30", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls UniverseView", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/renderer.py::UniverseView@71", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls compose", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/renderer.py::compose@72", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls draw_panel", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/renderer.py::draw_panel@111", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls draw_text", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/renderer.py::draw_text@105", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls fingerprint_color", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/renderer.py::fingerprint_color@45", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls score_color", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:app/renderer.py::score_color@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls DiscoveryEngine", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:srcad/discovery.py::DiscoveryEngine@60", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls resize", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:srcad/discovery.py::resize@228", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls species_count", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:srcad/discovery.py::species_count@118", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls FunctionalProbe", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:srcad/functional.py::FunctionalProbe@10", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls evaluate", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:srcad/functional.py::evaluate@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_live calls save", "relation": "calls", "source": "sym:app/live.py::run_live@104", "target": "sym:srcad/replay.py::save@80", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls run_live", "relation": "calls", "source": "sym:app/main.py::main@7", "target": "sym:app/live.py::run_live@104", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls run_player", "relation": "calls", "source": "sym:app/main.py::main@7", "target": "sym:app/player.py::run_player@57", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls _port_color", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/player.py::_port_color@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls _validation_badge", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/player.py::_validation_badge@42", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls center", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/player.py::center@103", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls fit_zoom", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/player.py::fit_zoom@94", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls gen_to_x", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/player.py::gen_to_x@112", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls x_to_gen", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/player.py::x_to_gen@117", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls draw_panel", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/renderer.py::draw_panel@111", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls draw_text", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/renderer.py::draw_text@105", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls grid_surface", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:app/renderer.py::grid_surface@66", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls Replayer", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:srcad/replay.py::Replayer@14", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls save", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:srcad/replay.py::save@80", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls ROM", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:srcad/rom.py::ROM@141", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_player calls checkpoint_gens", "relation": "calls", "source": "sym:app/player.py::run_player@57", "target": "sym:srcad/rom.py::checkpoint_gens@199", "weight": 1.0}
+{"confidence": "INFERRED", "description": "compose calls layout", "relation": "calls", "source": "sym:app/renderer.py::compose@72", "target": "sym:app/renderer.py::layout@27", "weight": 1.0}
+{"confidence": "INFERRED", "description": "draw_panel calls draw_text", "relation": "calls", "source": "sym:app/renderer.py::draw_panel@111", "target": "sym:app/renderer.py::draw_text@105", "weight": 1.0}
+{"confidence": "INFERRED", "description": "grid_surface calls _rgb", "relation": "calls", "source": "sym:app/renderer.py::grid_surface@66", "target": "sym:app/renderer.py::_rgb@54", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls DiscoveryEngine", "relation": "calls", "source": "sym:discover.py::main@10", "target": "sym:srcad/discovery.py::DiscoveryEngine@60", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls best", "relation": "calls", "source": "sym:discover.py::main@10", "target": "sym:srcad/discovery.py::best@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls record_candidate", "relation": "calls", "source": "sym:discover.py::main@10", "target": "sym:srcad/recorder.py::record_candidate@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "evolve calls step", "relation": "calls", "source": "sym:srcad/conway.py::evolve@25", "target": "sym:srcad/conway.py::step@8", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls batch_random", "relation": "calls", "source": "sym:srcad/discovery.py::__init__@14", "target": "sym:srcad/conway.py::batch_random@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls EpisodicArchive", "relation": "calls", "source": "sym:srcad/discovery.py::__init__@14", "target": "sym:srcad/discovery.py::EpisodicArchive@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls _fingerprints", "relation": "calls", "source": "sym:srcad/discovery.py::__init__@14", "target": "sym:srcad/discovery.py::_fingerprints@108", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_breed calls random_seed", "relation": "calls", "source": "sym:srcad/discovery.py::_breed@171", "target": "sym:srcad/conway.py::random_seed@32", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_breed calls _fingerprints", "relation": "calls", "source": "sym:srcad/discovery.py::_breed@171", "target": "sym:srcad/discovery.py::_fingerprints@108", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_breed calls _mutate", "relation": "calls", "source": "sym:srcad/discovery.py::_breed@171", "target": "sym:srcad/discovery.py::_mutate@200", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_breed calls sample", "relation": "calls", "source": "sym:srcad/discovery.py::_breed@171", "target": "sym:srcad/discovery.py::sample@41", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_complete calls _breed", "relation": "calls", "source": "sym:srcad/discovery.py::_complete@136", "target": "sym:srcad/discovery.py::_breed@171", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_complete calls offer", "relation": "calls", "source": "sym:srcad/discovery.py::_complete@136", "target": "sym:srcad/discovery.py::offer@28", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_complete calls crystallization", "relation": "calls", "source": "sym:srcad/discovery.py::_complete@136", "target": "sym:srcad/metrics.py::crystallization@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_elite_pool calls best", "relation": "calls", "source": "sym:srcad/discovery.py::_elite_pool@161", "target": "sym:srcad/discovery.py::best@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_elite_pool calls sample", "relation": "calls", "source": "sym:srcad/discovery.py::_elite_pool@161", "target": "sym:srcad/discovery.py::sample@41", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_mutate calls sample", "relation": "calls", "source": "sym:srcad/discovery.py::_mutate@200", "target": "sym:srcad/discovery.py::sample@41", "weight": 1.0}
+{"confidence": "INFERRED", "description": "offer calls key", "relation": "calls", "source": "sym:srcad/discovery.py::offer@28", "target": "sym:srcad/discovery.py::key@22", "weight": 1.0}
+{"confidence": "INFERRED", "description": "resize calls batch_random", "relation": "calls", "source": "sym:srcad/discovery.py::resize@228", "target": "sym:srcad/conway.py::batch_random@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "resize calls _fingerprints", "relation": "calls", "source": "sym:srcad/discovery.py::resize@228", "target": "sym:srcad/discovery.py::_fingerprints@108", "weight": 1.0}
+{"confidence": "INFERRED", "description": "snapshot calls species_count", "relation": "calls", "source": "sym:srcad/discovery.py::snapshot@265", "target": "sym:srcad/discovery.py::species_count@118", "weight": 1.0}
+{"confidence": "INFERRED", "description": "step calls _complete", "relation": "calls", "source": "sym:srcad/discovery.py::step@121", "target": "sym:srcad/discovery.py::_complete@136", "weight": 1.0}
+{"confidence": "INFERRED", "description": "step calls summarize", "relation": "calls", "source": "sym:srcad/discovery.py::step@121", "target": "sym:srcad/metrics.py::summarize@74", "weight": 1.0}
+{"confidence": "INFERRED", "description": "life_step2_5x5 calls life_step_5x5", "relation": "calls", "source": "sym:srcad/formal.py::life_step2_5x5@47", "target": "sym:srcad/formal.py::life_step_5x5@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "life_step_5x5 calls next_cell5", "relation": "calls", "source": "sym:srcad/formal.py::life_step_5x5@37", "target": "sym:srcad/formal.py::next_cell5@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "next_cell5 calls cell5", "relation": "calls", "source": "sym:srcad/formal.py::next_cell5@26", "target": "sym:srcad/formal.py::cell5@20", "weight": 1.0}
+{"confidence": "INFERRED", "description": "evaluate calls architecture", "relation": "calls", "source": "sym:srcad/functional.py::evaluate@48", "target": "sym:srcad/functional.py::architecture@29", "weight": 1.0}
+{"confidence": "INFERRED", "description": "evaluate calls matches", "relation": "calls", "source": "sym:srcad/functional.py::evaluate@48", "target": "sym:srcad/functional.py::matches@66", "weight": 1.0}
+{"confidence": "INFERRED", "description": "evaluate calls GridReplayer", "relation": "calls", "source": "sym:srcad/functional.py::evaluate@48", "target": "sym:srcad/verifier.py::GridReplayer@24", "weight": 1.0}
+{"confidence": "INFERRED", "description": "evaluate calls run_program", "relation": "calls", "source": "sym:srcad/functional.py::evaluate@48", "target": "sym:srcad/verifier.py::run_program@64", "weight": 1.0}
+{"confidence": "INFERRED", "description": "alive_fraction calls _as_batch", "relation": "calls", "source": "sym:srcad/metrics.py::alive_fraction@13", "target": "sym:srcad/metrics.py::_as_batch@8", "weight": 1.0}
+{"confidence": "INFERRED", "description": "block_entropy calls _as_batch", "relation": "calls", "source": "sym:srcad/metrics.py::block_entropy@23", "target": "sym:srcad/metrics.py::_as_batch@8", "weight": 1.0}
+{"confidence": "INFERRED", "description": "spatial_coherence calls _as_batch", "relation": "calls", "source": "sym:srcad/metrics.py::spatial_coherence@37", "target": "sym:srcad/metrics.py::_as_batch@8", "weight": 1.0}
+{"confidence": "INFERRED", "description": "summarize calls _as_batch", "relation": "calls", "source": "sym:srcad/metrics.py::summarize@74", "target": "sym:srcad/metrics.py::_as_batch@8", "weight": 1.0}
+{"confidence": "INFERRED", "description": "summarize calls alive_fraction", "relation": "calls", "source": "sym:srcad/metrics.py::summarize@74", "target": "sym:srcad/metrics.py::alive_fraction@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "summarize calls block_entropy", "relation": "calls", "source": "sym:srcad/metrics.py::summarize@74", "target": "sym:srcad/metrics.py::block_entropy@23", "weight": 1.0}
+{"confidence": "INFERRED", "description": "summarize calls change_fraction", "relation": "calls", "source": "sym:srcad/metrics.py::summarize@74", "target": "sym:srcad/metrics.py::change_fraction@17", "weight": 1.0}
+{"confidence": "INFERRED", "description": "summarize calls crystallization", "relation": "calls", "source": "sym:srcad/metrics.py::summarize@74", "target": "sym:srcad/metrics.py::crystallization@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "summarize calls spatial_coherence", "relation": "calls", "source": "sym:srcad/metrics.py::summarize@74", "target": "sym:srcad/metrics.py::spatial_coherence@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls summarize", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/metrics.py::summarize@74", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls BasicEventDetector", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/recorder.py::BasicEventDetector@18", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls ROMWriter", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::ROMWriter@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls add_checkpoint", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::add_checkpoint@55", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls add_event", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::add_event@71", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls add_metrics", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::add_metrics@60", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls close", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::close@83", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls set_architecture", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::set_architecture@74", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls set_discovery", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::set_discovery@80", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls set_seed", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::set_seed@52", "weight": 1.0}
+{"confidence": "INFERRED", "description": "record_candidate calls set_validation", "relation": "calls", "source": "sym:srcad/recorder.py::record_candidate@69", "target": "sym:srcad/rom.py::set_validation@77", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls grid_at", "relation": "calls", "source": "sym:srcad/replay.py::__init__@15", "target": "sym:srcad/replay.py::grid_at@20", "weight": 1.0}
+{"confidence": "INFERRED", "description": "grid_at calls checkpoint_gens", "relation": "calls", "source": "sym:srcad/replay.py::grid_at@20", "target": "sym:srcad/rom.py::checkpoint_gens@199", "weight": 1.0}
+{"confidence": "INFERRED", "description": "grid_at calls checkpoint_grid", "relation": "calls", "source": "sym:srcad/replay.py::grid_at@20", "target": "sym:srcad/rom.py::checkpoint_grid@202", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run calls expected_output", "relation": "calls", "source": "sym:srcad/replay.py::run@56", "target": "sym:srcad/verifier.py::expected_output@99", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run calls run_program", "relation": "calls", "source": "sym:srcad/replay.py::run@56", "target": "sym:srcad/verifier.py::run_program@64", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls _optional_json", "relation": "calls", "source": "sym:srcad/rom.py::__init__@39", "target": "sym:srcad/rom.py::_optional_json@164", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls _parse_metrics", "relation": "calls", "source": "sym:srcad/rom.py::__init__@39", "target": "sym:srcad/rom.py::_parse_metrics@169", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls verify_integrity", "relation": "calls", "source": "sym:srcad/rom.py::__init__@39", "target": "sym:srcad/rom.py::verify_integrity@188", "weight": 1.0}
+{"confidence": "INFERRED", "description": "add_checkpoint calls pack_grid", "relation": "calls", "source": "sym:srcad/rom.py::add_checkpoint@55", "target": "sym:srcad/rom.py::pack_grid@23", "weight": 1.0}
+{"confidence": "INFERRED", "description": "checkpoint_grid calls unpack_grid", "relation": "calls", "source": "sym:srcad/rom.py::checkpoint_grid@202", "target": "sym:srcad/rom.py::unpack_grid@28", "weight": 1.0}
+{"confidence": "INFERRED", "description": "close calls _json_bytes", "relation": "calls", "source": "sym:srcad/rom.py::close@83", "target": "sym:srcad/rom.py::_json_bytes@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "close calls _sha", "relation": "calls", "source": "sym:srcad/rom.py::close@83", "target": "sym:srcad/rom.py::_sha@19", "weight": 1.0}
+{"confidence": "INFERRED", "description": "seed calls unpack_grid", "relation": "calls", "source": "sym:srcad/rom.py::seed@196", "target": "sym:srcad/rom.py::unpack_grid@28", "weight": 1.0}
+{"confidence": "INFERRED", "description": "set_seed calls pack_grid", "relation": "calls", "source": "sym:srcad/rom.py::set_seed@52", "target": "sym:srcad/rom.py::pack_grid@23", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_integrity calls _sha", "relation": "calls", "source": "sym:srcad/rom.py::verify_integrity@188", "target": "sym:srcad/rom.py::_sha@19", "weight": 1.0}
+{"confidence": "INFERRED", "description": "glider_architecture calls evolve", "relation": "calls", "source": "sym:srcad/verifier.py::glider_architecture@133", "target": "sym:srcad/conway.py::evolve@25", "weight": 1.0}
+{"confidence": "INFERRED", "description": "grid_at calls evolve", "relation": "calls", "source": "sym:srcad/verifier.py::grid_at@30", "target": "sym:srcad/conway.py::evolve@25", "weight": 1.0}
+{"confidence": "INFERRED", "description": "inject_bits calls stamp", "relation": "calls", "source": "sym:srcad/verifier.py::inject_bits@49", "target": "sym:srcad/conway.py::stamp@42", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_program calls decode_region", "relation": "calls", "source": "sym:srcad/verifier.py::run_program@64", "target": "sym:srcad/verifier.py::decode_region@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_program calls grid_at", "relation": "calls", "source": "sym:srcad/verifier.py::run_program@64", "target": "sym:srcad/verifier.py::grid_at@30", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_program calls inject_bits", "relation": "calls", "source": "sym:srcad/verifier.py::run_program@64", "target": "sym:srcad/verifier.py::inject_bits@49", "weight": 1.0}
+{"confidence": "INFERRED", "description": "selftest calls GridReplayer", "relation": "calls", "source": "sym:srcad/verifier.py::selftest@157", "target": "sym:srcad/verifier.py::GridReplayer@24", "weight": 1.0}
+{"confidence": "INFERRED", "description": "selftest calls glider_architecture", "relation": "calls", "source": "sym:srcad/verifier.py::selftest@157", "target": "sym:srcad/verifier.py::glider_architecture@133", "weight": 1.0}
+{"confidence": "INFERRED", "description": "selftest calls run_program", "relation": "calls", "source": "sym:srcad/verifier.py::selftest@157", "target": "sym:srcad/verifier.py::run_program@64", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_architecture calls run_program", "relation": "calls", "source": "sym:srcad/verifier.py::verify_architecture@117", "target": "sym:srcad/verifier.py::run_program@64", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_architecture calls truth_table", "relation": "calls", "source": "sym:srcad/verifier.py::verify_architecture@117", "target": "sym:srcad/verifier.py::truth_table@109", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_batch_matches_single calls batch_random", "relation": "calls", "source": "sym:tests/test_conway.py::test_batch_matches_single@29", "target": "sym:srcad/conway.py::batch_random@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_glider_translates calls evolve", "relation": "calls", "source": "sym:tests/test_conway.py::test_glider_translates@19", "target": "sym:srcad/conway.py::evolve@25", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_wrap_boundary_shape calls random_seed", "relation": "calls", "source": "sym:tests/test_conway.py::test_wrap_boundary_shape@37", "target": "sym:srcad/conway.py::random_seed@32", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_engine_runs_and_archives calls DiscoveryEngine", "relation": "calls", "source": "sym:tests/test_discovery.py::test_engine_runs_and_archives@4", "target": "sym:srcad/discovery.py::DiscoveryEngine@60", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_resize_keeps_consistency calls DiscoveryEngine", "relation": "calls", "source": "sym:tests/test_discovery.py::test_resize_keeps_consistency@15", "target": "sym:srcad/discovery.py::DiscoveryEngine@60", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_resize_keeps_consistency calls resize", "relation": "calls", "source": "sym:tests/test_discovery.py::test_resize_keeps_consistency@15", "target": "sym:srcad/discovery.py::resize@228", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_parity3_matches_definition calls parity3", "relation": "calls", "source": "sym:tests/test_formal.py::test_parity3_matches_definition@27", "target": "sym:srcad/formal.py::parity3@16", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_matches_numpy_on_random_5x5 calls random_seed", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5@11", "target": "sym:srcad/conway.py::random_seed@32", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_matches_numpy_on_random_5x5 calls life_step_5x5", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5@11", "target": "sym:srcad/formal.py::life_step_5x5@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_matches_numpy_on_random_5x5 calls _flat", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_matches_numpy_on_random_5x5@11", "target": "sym:tests/test_formal.py::_flat@7", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_two_steps_matches_numpy calls evolve", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy@19", "target": "sym:srcad/conway.py::evolve@25", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_two_steps_matches_numpy calls random_seed", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy@19", "target": "sym:srcad/conway.py::random_seed@32", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_two_steps_matches_numpy calls life_step2_5x5", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy@19", "target": "sym:srcad/formal.py::life_step2_5x5@47", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_unrolled_life_two_steps_matches_numpy calls _flat", "relation": "calls", "source": "sym:tests/test_formal.py::test_unrolled_life_two_steps_matches_numpy@19", "target": "sym:tests/test_formal.py::_flat@7", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_badges calls _validation_badge", "relation": "calls", "source": "sym:tests/test_found.py::test_badges@31", "target": "sym:app/player.py::_validation_badge@42", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_found_rom_roundtrip calls _save_finding", "relation": "calls", "source": "sym:tests/test_found.py::test_found_rom_roundtrip@11", "target": "sym:app/live.py::_save_finding@72", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_found_rom_roundtrip calls _validation_badge", "relation": "calls", "source": "sym:tests/test_found.py::test_found_rom_roundtrip@11", "target": "sym:app/player.py::_validation_badge@42", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_found_rom_roundtrip calls FunctionalProbe", "relation": "calls", "source": "sym:tests/test_found.py::test_found_rom_roundtrip@11", "target": "sym:srcad/functional.py::FunctionalProbe@10", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_found_rom_roundtrip calls ROM", "relation": "calls", "source": "sym:tests/test_found.py::test_found_rom_roundtrip@11", "target": "sym:srcad/rom.py::ROM@141", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_architecture_ports_inside_grid calls FunctionalProbe", "relation": "calls", "source": "sym:tests/test_functional.py::test_architecture_ports_inside_grid@6", "target": "sym:srcad/functional.py::FunctionalProbe@10", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_architecture_ports_inside_grid calls architecture", "relation": "calls", "source": "sym:tests/test_functional.py::test_architecture_ports_inside_grid@6", "target": "sym:srcad/functional.py::architecture@29", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_empty_seed_finds_nothing calls FunctionalProbe", "relation": "calls", "source": "sym:tests/test_functional.py::test_empty_seed_finds_nothing@17", "target": "sym:srcad/functional.py::FunctionalProbe@10", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_empty_seed_finds_nothing calls evaluate", "relation": "calls", "source": "sym:tests/test_functional.py::test_empty_seed_finds_nothing@17", "target": "sym:srcad/functional.py::evaluate@48", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_integrity_detects_corruption calls ROM", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "target": "sym:srcad/rom.py::ROM@141", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_integrity_detects_corruption calls ROMWriter", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "target": "sym:srcad/rom.py::ROMWriter@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_integrity_detects_corruption calls add_checkpoint", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "target": "sym:srcad/rom.py::add_checkpoint@55", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_integrity_detects_corruption calls close", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "target": "sym:srcad/rom.py::close@83", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_integrity_detects_corruption calls set_seed", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "target": "sym:srcad/rom.py::set_seed@52", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_integrity_detects_corruption calls verify_integrity", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_integrity_detects_corruption@53", "target": "sym:srcad/rom.py::verify_integrity@188", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls evolve", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/conway.py::evolve@25", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls random_seed", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/conway.py::random_seed@32", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls Replayer", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/replay.py::Replayer@14", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls ROM", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::ROM@141", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls ROMWriter", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::ROMWriter@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls add_checkpoint", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::add_checkpoint@55", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls add_event", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::add_event@71", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls add_metrics", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::add_metrics@60", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls checkpoint_gens", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::checkpoint_gens@199", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls close", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::close@83", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls seed", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::seed@196", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_rom_roundtrip_and_replay calls set_seed", "relation": "calls", "source": "sym:tests/test_rom.py::test_rom_roundtrip_and_replay@8", "target": "sym:srcad/rom.py::set_seed@52", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_decode_region_modes calls decode_region", "relation": "calls", "source": "sym:tests/test_verifier.py::test_decode_region_modes@11", "target": "sym:srcad/verifier.py::decode_region@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_glider_wire_selftest calls selftest", "relation": "calls", "source": "sym:tests/test_verifier.py::test_glider_wire_selftest@6", "target": "sym:srcad/verifier.py::selftest@157", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls record_candidate", "relation": "calls", "source": "sym:verify.py::main@13", "target": "sym:srcad/recorder.py::record_candidate@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls Replayer", "relation": "calls", "source": "sym:verify.py::main@13", "target": "sym:srcad/replay.py::Replayer@14", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls ROM", "relation": "calls", "source": "sym:verify.py::main@13", "target": "sym:srcad/rom.py::ROM@141", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls glider_architecture", "relation": "calls", "source": "sym:verify.py::main@13", "target": "sym:srcad/verifier.py::glider_architecture@133", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls selftest", "relation": "calls", "source": "sym:verify.py::main@13", "target": "sym:srcad/verifier.py::selftest@157", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls verify_architecture", "relation": "calls", "source": "sym:verify.py::main@13", "target": "sym:srcad/verifier.py::verify_architecture@117", "weight": 1.0}

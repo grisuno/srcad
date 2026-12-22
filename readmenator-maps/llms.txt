@@ -1,0 +1,58 @@
+# conway
+
+> Static analysis knowledge base for conway: 4 communities, 27 files, 93 imports, 2 languages, 145 symbols.
+
+Generated offline by readmenator (zero LLM tokens). Start with the wiki index for the big picture, then the agent INDEX for file lookup.
+
+## Wiki
+
+- [readmenator-wiki/index.md](md/readmenator-wiki/index.md): The codebase centres on rom.py, live.py, player.py. Architecturally it is 3 layers, dominant utility (18 files) across 5 import-based communities. Recorded...
+- [readmenator-wiki/REPORT.md](md/readmenator-wiki/REPORT.md): Project: conway | 2026-12-22 | offline, deterministic
+- [readmenator-wiki/community_0_app.md](md/readmenator-wiki/community_0_app.md): Community 0 | 8 files | cohesion 0.67
+- [readmenator-wiki/community_1_srcad_formal.md](md/readmenator-wiki/community_1_srcad_formal.md): Community 1 | 6 files | cohesion 0.71
+- [readmenator-wiki/community_2_srcad_rom.md](md/readmenator-wiki/community_2_srcad_rom.md): Community 2 | 5 files | cohesion 0.50
+- [readmenator-wiki/community_3_srcad_discovery.md](md/readmenator-wiki/community_3_srcad_discovery.md): Community 3 | 3 files | cohesion 0.50
+- [readmenator-wiki/community_4_orphans.md](md/readmenator-wiki/community_4_orphans.md): Community 4 | 5 files | cohesion 0.00
+- [readmenator-wiki/concepts.md](md/readmenator-wiki/concepts.md): Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+- [readmenator-wiki/queries.md](md/readmenator-wiki/queries.md): Log each answered question here so the wiki compounds. Format: question, answer, cited files.
+
+## GraphRAG
+
+- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 240 | Relationships: 643 | Communities: 5 | Themes: 3 | Text units: 158
+
+## Agent Docs
+
+- [readmenator-agent/INDEX.md](md/readmenator-agent/INDEX.md)
+- [readmenator-agent/GOTCHAS.md](md/readmenator-agent/GOTCHAS.md): These files have the most connections. Changes here have high blast radius.
+- [readmenator-agent/API.md](md/readmenator-agent/API.md): Depends on: app/renderer.py, srcad/discovery.py, srcad/functional.py, srcad/recorder.py
+- [readmenator-agent/ARCHITECTURE.md](md/readmenator-agent/ARCHITECTURE.md): app/live.py -> app/renderer.py
+- [readmenator-agent/CONCEPTS.md](md/readmenator-agent/CONCEPTS.md): Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+- [readmenator-agent/KB_app.md](md/readmenator-agent/KB_app.md): Doc: Live multi-universe training view.
+- [readmenator-agent/KB_root.md](md/readmenator-agent/KB_root.md): main (function, line 10) def main()
+- [readmenator-agent/KB_srcad.md](md/readmenator-agent/KB_srcad.md): Doc: SRCAD: Self-Referential Cellular Architecture Discovery.
+- [readmenator-agent/KB_tests.md](md/readmenator-agent/KB_tests.md): testblockstilllife (function, line 6) def testblockstilllife()
+- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 27 files at commit 3785557832dd. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
+- [readmenator-agent/SECURITY.md](md/readmenator-agent/SECURITY.md)
+- [readmenator-agent/SYMBOLS.md](md/readmenator-agent/SYMBOLS.md)
+- [readmenator-agent/recipes/add-function.md](md/readmenator-agent/recipes/add-function.md): Find the target file by purpose: grep -in '<topic>' readmenator-agent/INDEX.md
+- [readmenator-agent/recipes/change-impact.md](md/readmenator-agent/recipes/change-impact.md): Riskiest file: srcad/rom.py (10 dependents)
+- [readmenator-agent/recipes/fix-cycle.md](md/readmenator-agent/recipes/fix-cycle.md): Read cycles: grep -A5 'Dependency Cycles' readmenator-agent/GOTCHAS.md
+- [readmenator-agent/recipes/fix-security.md](md/readmenator-agent/recipes/fix-security.md): Read findings: grep -n '<file>' readmenator-agent/SECURITY.md
+- [readmenator-agent/recipes/reduce-complexity.md](md/readmenator-agent/recipes/reduce-complexity.md): Target hotspot: srcad/rom.py
+
+## Project Docs
+
+- [KNOWLEDGE_BASE.md](md/KNOWLEDGE_BASE.md): Start here: Statistics Dashboard for scope, God Nodes for blast radius, Architecture Reference for per-file API. Agents: prefer readmenator-agent/INDEX.md +...
+- [README.md](md/README.md): Self-Referential Cellular Architecture Discovery - discovering computational
+- [SECURITY.md](md/SECURITY.md): Use this section to tell people about which versions of your project are
+- [readmenator-diagrams/app.md](md/readmenator-diagrams/app.md): app groups 8 files (py) around FunctionalProbe, init, architecture, evaluate, matches. Live multi-universe training view.
+- [readmenator-diagrams/overview.md](md/readmenator-diagrams/overview.md): Static architecture map of 27 files (py, sh) in 4 components: app, srcad: formal, srcad: rom, srcad: discovery. Structure is extracted statically without LLM...
+- [readmenator-diagrams/srcad_formal.md](md/readmenator-diagrams/srcad_formal.md): srcad: formal groups 6 files (py) around gatenand, gatexor, parity3, cell5, nextcell5. SRCAD: Self-Referential Cellular Architecture Discovery.
+
+## Optional
+
+- [Runtime Architecture](architecture.html): Components, services, storage, and boundaries across layers. (interactive HTML)
+- [Data Flow](dataflow.html): Movement of data from sources through transforms to stores. (interactive HTML)
+- [Change Lifecycle](lifecycle.html): States, transitions, waits, and retry paths of change. (interactive HTML)
+- [Request Sequence](sequence.html): Ordered interaction between top participants over time. (interactive HTML)
+- [Delivery Workflow](workflow.html): Delivery path across lanes from entry to terminal outcomes. (interactive HTML)

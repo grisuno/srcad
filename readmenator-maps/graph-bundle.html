@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edge Bundles | Edge Bundles</title>
+<style>
+:root{--canvas:#020617;--stage:#030a1c;--mask:#0b1224;--mask2:#111c33;--ink:#f8fafc;--muted:#94a3b8;--faint:#475569;--border:#1e293b;--accent:#22d3ee;--accent2:#f472b6;--warn:#fb7185;--ok:#34d399;--caution:#fbbf24;--glow:rgba(34,211,238,.16);--label-bg:rgba(2,6,23,.80);--label-ink:#e2e8f0;--sphere:rgba(148,163,184,.10)}
+html[data-theme="light"]{--canvas:#f8fafc;--stage:#eef2f7;--mask:#ffffff;--mask2:#f1f5f9;--ink:#0f172a;--muted:#475569;--faint:#94a3b8;--border:#e2e8f0;--accent:#0891b2;--accent2:#db2777;--warn:#e11d48;--ok:#059669;--caution:#b45309;--glow:rgba(8,145,178,.10);--label-bg:rgba(255,255,255,.90);--label-ink:#0f172a;--sphere:rgba(71,85,105,.14)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;font-size:12px;background:var(--mask);border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,var(--mask));border-color:var(--accent)}
+kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:10.5px;color:var(--muted)}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--mask) 92%,transparent);backdrop-filter:blur(8px);position:relative;z-index:10}
+.brand{display:flex;flex-direction:column;min-width:0;margin-right:6px}
+.brand b{font-size:14px;background:linear-gradient(90deg,var(--ink),var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:36ch}
+.brand span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.home{font-size:12px;text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink)}
+.home:hover{border-color:var(--accent)}
+.searchbox{position:relative;flex:1;min-width:200px;max-width:420px}
+.searchbox input{width:100%;background:var(--canvas);border:1px solid var(--border);border-radius:10px;color:var(--ink);padding:8px 10px;font:inherit;font-size:12px}
+.searchbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--glow)}
+.results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--mask);border:1px solid var(--border);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;display:none;z-index:20}
+.results.open{display:block}
+.result{display:flex;gap:8px;align-items:center;padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--border);width:100%;border-radius:0;border-left:none;border-right:none;border-top:none;text-align:left}
+.result:last-child{border-bottom:none}
+.result:hover,.result:focus-visible{background:var(--mask2)}
+.result i{flex:none;width:9px;height:9px;border-radius:3px}
+.result span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:none;border-radius:0;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:none}
+.beta{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:4px 10px}
+.beta input{width:110px;accent-color:var(--accent)}
+.beta b{color:var(--ink);min-width:3ch}
+.app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0}
+#stage{position:relative;background:radial-gradient(900px 600px at 50% 45%,var(--glow),transparent 72%),var(--stage);overflow:hidden;min-height:420px;touch-action:none;cursor:grab}
+#stage.dragging{cursor:grabbing}
+#stage.pointing{cursor:pointer}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.overlay{position:absolute;z-index:3;background:color-mix(in srgb,var(--mask) 88%,transparent);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 34px rgba(0,0,0,.38),inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+#stage::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(38% 34% at 22% 28%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),radial-gradient(34% 30% at 78% 70%,color-mix(in srgb,var(--accent2) 15%,transparent),transparent 70%),radial-gradient(30% 28% at 62% 16%,rgba(124,90,239,.14),transparent 70%);filter:blur(24px);animation:rm-drift 46s ease-in-out infinite alternate}
+html[data-theme="light"] #stage::before{opacity:.45}
+@keyframes rm-drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent2) 70%,transparent);opacity:.75}
+button{transition:border-color .15s,background .15s,box-shadow .2s,transform .12s}
+button:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 6px 18px color-mix(in srgb,var(--accent) 16%,transparent)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 12px color-mix(in srgb,var(--accent) 22%,transparent),0 0 14px color-mix(in srgb,var(--accent) 28%,transparent)}
+@media (prefers-reduced-motion:reduce){#stage::before{animation:none}}
+#hud{left:12px;top:12px;padding:6px 10px;font-size:11px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 24px)}
+#hud b{color:var(--ink)}
+#legend{left:12px;bottom:12px;width:270px;max-height:min(55%,480px);overflow:auto;padding:8px 10px;font-size:11.5px}
+#legend.collapsed{width:auto}
+#legend.collapsed .lg-body{display:none}
+.lg-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg-top h3{margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lg-top button{padding:1px 8px;font-size:10.5px}
+.key{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:3px 5px;border-radius:7px}
+.key:hover,.key[aria-pressed="true"]{border-color:var(--border);background:var(--mask2)}
+.key i{flex:none;width:10px;height:10px;border-radius:3px;box-shadow:0 0 8px currentColor}
+.key span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key em{margin-left:auto;font-style:normal;color:var(--muted)}
+#tip{position:fixed;z-index:30;pointer-events:none;display:none;max-width:340px;background:var(--mask);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#tip b{font-size:12.5px}
+#tip .m{color:var(--muted)}
+#tip .o{color:var(--accent)}
+#tip .i{color:var(--accent2)}
+#panel{border-left:1px solid var(--border);background:var(--mask);overflow:auto;min-height:0}
+.p-head{padding:16px 18px 12px;border-bottom:1px solid var(--border)}
+.p-head .type{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.p-head .type i{width:10px;height:10px;border-radius:3px}
+.p-head h2{margin:4px 0;font-size:16px;word-break:break-word}
+.p-head .path{color:var(--muted);font-size:11px;word-break:break-all}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:10.5px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;color:var(--ink);background:transparent}
+button.badge{cursor:pointer}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px;border-bottom:1px solid var(--border)}
+.metric{background:var(--mask2);border:1px solid var(--border);border-radius:10px;padding:8px}
+.metric b{display:block;font-size:17px}
+.metric span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.doc{padding:12px 18px;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.7}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--border)}
+.actions a{font-size:12px;text-decoration:none;border:1px solid var(--accent);border-radius:9px;padding:6px 10px;color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--mask))}
+.sec{padding:10px 18px 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.sec .o{color:var(--accent)}
+.sec .i{color:var(--accent2)}
+.list{padding:0 12px 10px;border-bottom:1px solid var(--border)}
+.nb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:4px 6px;border-radius:7px}
+.nb:hover,.nb:focus-visible{border-color:var(--border);background:var(--mask2)}
+.nb i{flex:none;width:8px;height:8px;border-radius:2px}
+.nb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb em{margin-left:auto;font-style:normal;color:var(--muted);font-size:10.5px;flex:none}
+.more{color:var(--muted);font-size:11px;padding:4px 6px}
+.intro{padding:18px;color:var(--muted);font-size:12px;line-height:1.8;border-bottom:1px solid var(--border)}
+.intro h2{color:var(--ink);font-size:14px;margin:0 0 8px}
+.intro p{margin:0 0 8px}
+.intro b{color:var(--ink)}
+.bar{height:5px;border-radius:999px;background:var(--border);margin:3px 6px 6px;overflow:hidden}
+.bar i{display:block;height:100%}
+:root{--code:#0b1224;--kw:#7dd3fc;--str:#86efac;--cm:#64748b;--fn:#fbbf24;--num:#f472b6;--dec:#c4b5fd}
+html[data-theme="light"]{--code:#f1f5f9;--kw:#0369a1;--str:#15803d;--cm:#94a3b8;--fn:#b45309;--num:#be185d;--dec:#6d28d9}
+#src-scrim{position:fixed;inset:0;z-index:39;background:rgba(2,6,23,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#src-scrim.open{opacity:1;pointer-events:auto}
+#src-viewer{position:fixed;top:0;right:0;bottom:0;width:min(880px,100%);z-index:40;background:var(--mask);border-left:1px solid var(--border);box-shadow:-20px 0 60px rgba(0,0,0,.45);transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column}
+#src-viewer.open{transform:none}
+.src-bar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.src-bar h2{font-size:13px;margin:0;flex:1;word-break:break-all}
+.src-bar button{background:transparent;color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.src-meta{padding:8px 16px;border-bottom:1px solid var(--border);color:var(--muted);font-size:11px}
+.src-body{flex:1;overflow:auto;background:var(--code);padding:0 0 24px;font-size:12px;line-height:1.65}
+.src-line{display:flex;min-width:max-content}
+.src-line:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.src-line.hl{background:color-mix(in srgb,var(--caution) 22%,transparent)}
+.src-no{flex:none;width:52px;text-align:right;padding-right:12px;color:var(--faint);user-select:none}
+.src-code{white-space:pre;padding-right:24px;flex:1}
+.tok-kw{color:var(--kw)}.tok-str{color:var(--str)}.tok-cm{color:var(--cm);font-style:italic}.tok-fn{color:var(--fn)}.tok-num{color:var(--num)}.tok-dec{color:var(--dec);font-weight:600}
+.tok-sym{color:var(--dec);text-decoration:underline dotted;cursor:pointer;border-radius:4px}
+.tok-sym:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.src-hint{padding:8px 16px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+#src-tip{position:fixed;z-index:50;pointer-events:none;display:none;max-width:360px;background:var(--mask);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#src-tip b{font-size:12px;color:var(--dec)}
+#src-tip .m{color:var(--muted)}#src-tip code{color:var(--muted);font-size:10.5px;display:block;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.btn-view{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 14%,var(--mask))!important}
+@media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:minmax(420px,62vh) auto}#panel{border-left:none;border-top:1px solid var(--border)}.beta input{width:80px}}
+<style>
+#rm-cfg-scrim{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+#rm-cfg-scrim.open{opacity:1;pointer-events:auto}
+#rm-cfg-modal{position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%) scale(.98);width:min(560px,calc(100vw - 32px));max-height:min(82vh,760px);overflow:auto;background:var(--mask,var(--panel,#0b1224));color:var(--ink,var(--text,#f8fafc));border:1px solid var(--accent,#22d3ee);border-radius:14px;padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.5);display:none}
+#rm-cfg-modal.open{display:block;transform:translate(-50%,-50%) scale(1)}
+#rm-cfg-modal h2{margin:0 0 4px;font-size:16px}
+#rm-cfg-modal .rm-cfg-sub{color:var(--muted,#94a3b8);font-size:12px;margin:0 0 12px;line-height:1.6}
+#rm-cfg-modal .rm-cfg-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--border,var(--line,#1e293b))}
+#rm-cfg-modal label{font-size:12px;font-weight:600}
+#rm-cfg-modal .rm-cfg-help{font-size:11px;color:var(--muted,#94a3b8);grid-column:1/-1;margin:-4px 0 0}
+#rm-cfg-modal input[type="number"],#rm-cfg-modal input[type="text"],#rm-cfg-modal select,#rm-cfg-modal textarea{width:100%;background:var(--canvas,var(--bg,#020617));border:1px solid var(--border,var(--line,#1e293b));border-radius:8px;color:var(--ink,var(--text,#f8fafc));padding:6px 8px;font:inherit;font-size:12px}
+#rm-cfg-modal textarea{resize:vertical;min-height:56px;line-height:1.5}
+#rm-cfg-modal .rm-cfg-sec{margin:14px 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#94a3b8)}
+.rm-home-icon{width:12px;height:12px;flex:none;vertical-align:-1px}
+a.home .rm-home-icon{margin-right:5px}
+#rm-cfg-modal input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent,#22d3ee)}
+#rm-cfg-modal .rm-cfg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#rm-cfg-modal .rm-cfg-actions button{font-size:12px;border-radius:9px;padding:7px 12px;cursor:pointer}
+#rm-cfg-status{font-size:11.5px;color:var(--muted,#94a3b8);margin-top:10px;min-height:18px}
+@media (prefers-reduced-motion:reduce){#rm-cfg-scrim,#rm-cfg-modal{transition:none}}
+:root{--accent:#22d3ee;--accent2:#f472b6}</style>
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b>Edge Bundles</b><span>Edge bundle explorer</span></div>
+  <a class="home" href="index.html">← Maps gallery</a>
+  <a class="home" href="graph-force.html" title="Open the force-graph explorer (2D and 3D)">Force graph →</a>
+  <div class="searchbox"><input id="q" type="search" placeholder="Find a file  ( / )" autocomplete="off" aria-label="Find a file"><div id="results" class="results" role="listbox"></div></div>
+  <div class="seg" role="group" aria-label="View">
+    <button data-view="2d" title="Circle: files on a ring grouped by community (key 2)">Circle 2D</button>
+    <button data-view="3d" title="Sphere: every community owns a cap of the globe (key 3)">Sphere 3D</button>
+  </div>
+  <div class="seg" role="group" aria-label="Color by">
+    <button data-color="community" title="Color wires and files by community (key C cycles)">Community</button>
+    <button data-color="layer" title="Color by architectural layer">Layer</button>
+    <button data-color="language" title="Color by language">Language</button>
+  </div>
+  <div class="seg" role="group" aria-label="Direction">
+    <button data-dir="both" title="Show imports in both directions">Both</button>
+    <button data-dir="out" title="Only what the focus imports (cyan)">Imports</button>
+    <button data-dir="in" title="Only what imports the focus (pink)">Imported by</button>
+  </div>
+  <label class="beta" title="Bundling strength: 0 draws straight chords, 1 routes every wire fully through the community tree ([ and ] keys)">beta <input id="beta" type="range" min="0" max="1" step="0.01"><b id="betav"></b></label>
+  <button id="cross" aria-pressed="false" title="Hide wires inside a community and keep only the seams between communities (key X)">Crossing only</button>
+  <button id="rotate" aria-pressed="false" title="Auto-rotate the sphere (key R)">Rotate</button>
+  <button id="reset" title="Reset camera and focus (double-click the canvas)">Reset</button>
+  <button id="png" title="Save the current view as PNG">PNG</button>
+  <button id="theme" title="Toggle light and dark theme">Theme</button>
+  <button type="button" data-rm-config title="Viewer config (no reload)">Config</button>
+</header>
+<main class="app">
+  <section id="stage" aria-label="Edge bundle canvas">
+    <canvas id="c"></canvas>
+    <div id="hud" class="overlay"></div>
+    <div id="legend" class="overlay"><div class="lg-top"><h3 id="lgtitle">Communities</h3><button id="lgtoggle" title="Collapse or expand the legend">-</button></div><div id="lgbody" class="lg-body"></div></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="tip" role="tooltip"></div>
+<div id="src-scrim"></div>
+<aside id="src-viewer" role="dialog" aria-modal="true" aria-labelledby="src-title" aria-hidden="true"><div class="src-bar"><h2 id="src-title">Source</h2><span id="src-lang" class="badge"></span><button type="button" id="src-close" title="Close source viewer ( Esc )">Close</button></div><div id="src-meta" class="src-meta">Pick View on any file to read it here with syntax colors.</div><div id="src-body" class="src-body" tabindex="0"></div><div class="src-hint">Hover a symbol for docs &middot; Ctrl+Click jumps to its definition &middot; Esc closes</div></aside>
+<div id="src-tip" role="tooltip"></div>
+<div id="rm-cfg-scrim"></div><div id="rm-cfg-modal" role="dialog" aria-modal="true" aria-labelledby="rm-cfg-title" aria-hidden="true"><h2 id="rm-cfg-title">Viewer config</h2><p class="rm-cfg-sub">Project view options from readmenator.toml ([viewer], [branding], [maps], [messages]). Apply re-renders only the affected segment, no full reload. Copy TOML persists the choice for the next rebuild.</p><div id="rm-cfg-form"></div><div class="rm-cfg-actions"><button type="button" id="rm-cfg-apply" title="Apply without reloading">Apply</button><button type="button" id="rm-cfg-copy" title="Copy TOML sections to clipboard">Copy TOML</button><button type="button" id="rm-cfg-reset" title="Clear local overrides">Reset</button><button type="button" id="rm-cfg-close" title="Close ( Esc )">Close</button></div><div id="rm-cfg-status" role="status" aria-live="polite"></div></div>
+<script>function readmenatorPayload(id,fallback){
+  var el=document.getElementById(id),text=el?el.textContent:"";
+  if(!text||!text.trim())return Promise.resolve(fallback===undefined?null:fallback);
+  if(el.getAttribute("data-encoding")!=="gzip+base64")return Promise.resolve(JSON.parse(text));
+  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("This browser cannot decompress the embedded data (DecompressionStream missing). Open the page in a current Chrome, Edge, Firefox or Safari."));
+  var bin=atob(text.replace(/\s+/g,"")),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(JSON.parse);
+}
+function readmenatorPayloads(specs){
+  return Promise.all(specs.map(function(spec){return readmenatorPayload(spec[0],spec[1]);}));
+}
+function readmenatorPayloadError(err){
+  var box=document.createElement("pre");box.setAttribute("role","alert");
+  box.style.cssText="position:relative;z-index:9999;margin:24px;padding:16px;border:1px solid #f87171;border-radius:8px;background:#1f1115;color:#fecaca;white-space:pre-wrap";
+  box.textContent="Could not load the embedded data: "+(err&&err.message?err.message:String(err));
+  document.body.insertBefore(box,document.body.firstChild);
+}</script>
+<script type="application/json" id="bundle-data">{"nodes": [{"id": "file:app/__init__.py", "f": "app/__init__.py", "l": "__init__.py", "g": 3, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 3.39322, "p": [0.41325, 0.22222, -0.88309], "src": "", "src_lines": 0, "src_cut": 0, "src_why": "empty", "syms": []}, {"id": "file:app/live.py", "f": "app/live.py", "l": "live.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "utility", "lg": "py", "r": 0.044589, "rp": 8, "fd": 0, "d": "Live multi-universe training view.", "a": -1.00754, "p": [-0.95428, -0.2963, 0.03946], "src": "\"\"\"Live multi-universe training view.\"\"\"\n\nfrom __future__ import annotations\n\nimport time\nfrom collections import deque\nfrom pathlib import Path\n\nimport pygame\n\nfrom srcad.discovery import DiscoveryEngine\nfrom srcad.functional import FunctionalProbe\nfrom srcad.recorder import record_candidate\n\nfrom .renderer import (\n    ACCENT,\n    BG,\n    DIM,\n    FG,\n    UniverseView,\n    draw_panel,\n    draw_text,\n    fingerprint_color,\n    score_color,\n)\n\nPRESETS = [1, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024]\n\n\ndef cycle_preset(n: int, direction: int) -\u003e int:\n    if direction \u003e 0:\n        for p in PRESETS:\n            if p \u003e n:\n                return p\n        return PRESETS[-1]\n    for p in reversed(PRESETS):\n        if p \u003c n:\n            return p\n    return PRESETS[0]\n\n\ndef _save_best(engine: DiscoveryEngine, out_dir: Path, generations: int):\n    best = None\n    if engine.best_seed is not None:\n        best = engine.best_seed\n    elif engine.archive.best() is not None:\n        best = engine.archive.best()[\"seed\"]\n    if best is None:\n        return None\n    out_dir.mkdir(parents=True, exist_ok=True)\n    stamp = time.strftime(\"%Y%m%d_%H%M%S\")\n    path = out_dir / f\"live_{stamp}.srr\"\n    discovery = {\n        \"method\": \"episodic_archive_evolution\",\n        \"universes\": engine.n,\n        \"horizon\": engine.horizon,\n        \"density\": engine.density,\n        \"evaluations\": engine.evaluations,\n        \"archive_size\": len(engine.archive),\n        \"best_score\": engine.best_score,\n    }\n    record_candidate(\n        path,\n        best,\n        generations=generations,\n        checkpoint_interval=25,\n        discovery=discovery,\n    )\n    return path\n\n\ndef _save_finding(seed, finding, probe, engine, out_dir: Path):\n    out_dir.mkdir(parents=True, exist_ok=True)\n    stamp = time.strftime(\"%Y%m%d_%H%M%S\")\n    path = out_dir / f\"found_{finding['spec']}_{stamp}_{engine.evaluations}.srr\"\n    architecture = probe.architecture(seed.shape)\n    validation = {\n        \"probe\": \"functional_ports_v1\",\n        \"spec\": finding[\"spec\"],\n        \"passed\": True,\n        \"p_chance\": finding[\"p_chance\"],\n        \"settle\": probe.settle,\n        \"settle_delta\": probe.settle_delta,\n        \"observations\": finding[\"observations\"],\n    }\n    record_candidate(\n        path,\n        seed,\n        generations=max(200, engine.horizon * 2),\n        checkpoint_interval=20,\n        architecture=architecture,\n        validation=validation,\n        discovery={\n            \"method\": \"live_functional_probe\",\n            \"spec\": finding[\"spec\"],\n            \"evaluations\": engine.evaluations,\n            \"best_score\": engine.best_score,\n            \"archive_size\": len(engine.archive),\n        },\n    )\n    return path\n\n\ndef run_live(args):\n    pygame.init()\n    screen = pygame.display.set_mode((args.width, args.height), pygame.RESIZABLE)\n    pygame.display.set_caption(\"SRCAD · live discovery\")\n    font = pygame.font.Font(None, 24)\n    tiny = pygame.font.Font(None, 18)\n    big_font = pygame.font.Font(None, 64)\n    clock = pygame.time.Clock()\n\n    engine = DiscoveryEngine(\n        universes=args.universes,\n        height=args.grid,\n        width=args.grid,\n        horizon=args.horizon,\n        density=args.density,\n        seed=args.seed,\n    )\n    view = UniverseView()\n    paused = False\n    speed = max(1, args.speed)\n    show_help = False\n    border_mode = \"score\"\n    probe = None if args.no_probe else FunctionalProbe()\n    probe_enabled = probe is not None\n    probe_queue = deque(maxlen=16)\n    seen_archive = 0\n    next_probe_at = 0\n    found_counts: dict[str, int] = {}\n    banner = None\n    banner_until = 0\n    notify = \"\"\n    notify_until = 0\n    out_dir = Path(args.out)\n    snapshot_path = Path(args.snapshot) if getattr(args, \"snapshot\", None) else None\n    snapshot_frame = int(getattr(args, \"snapshot_frame\", 60))\n    frames = 0\n    running = True\n\n    while running:\n        now = pygame.time.get_ticks()\n        for ev in pygame.event.get():\n            if ev.type == pygame.QUIT:\n                running = False\n            elif ev.type == pygame.VIDEORESIZE:\n                screen = pygame.display.set_mode((ev.w, ev.h), pygame.RESIZABLE)\n            elif ev.type == pygame.KEYDOWN:\n                key = ev.key\n                if key in (pygame.K_ESCAPE, pygame.K_q):\n                    running = False\n                elif key == pygame.K_SPACE:\n                    paused = not paused\n                elif key == pygame.K_RIGHTBRACKET:\n                    engine.resize(cycle_preset(engine.n, 1))\n                elif key == pygame.K_LEFTBRACKET:\n                    engine.resize(cycle_preset(engine.n, -1))\n                elif key in (pygame.K_PLUS, pygame.K_EQUALS):\n                    speed = min(speed * 2, 256)\n                elif key == pygame.K_MINUS:\n                    speed = max(1, speed // 2)\n                elif key == pygame.K_s:\n                    path = _save_best(engine, out_dir, max(400, engine.horizon * 4))\n                    notify = f\"ROM guardada: {path}\" if path else \"nada que guardar aún\"\n                    notify_until = now + 4000\n                elif key == pygame.K_h:\n                    show_help = not show_help\n                elif key == pygame.K_b:\n                    border_mode = \"species\" if border_mode == \"score\" else \"score\"\n                elif key == pygame.K_v and probe is not None:\n                    probe_enabled = not probe_enabled\n                    notify = f\"probe funcional {'ON' if probe_enabled else 'OFF'}\"\n                    notify_until = now + 2000\n\n        before = engine.population.copy() if not paused else None\n        if not paused:\n            for _ in range(speed):\n                engine.step()\n\n        if probe_enabled and len(engine.archive) \u003e seen_archive:\n            seen_archive = len(engine.archive)\n            if engine.archive.last_added is not None:\n                probe_queue.append(engine.archive.last_added.copy())\n\n        if probe_enabled and probe_queue and now \u003e= next_probe_at:\n            seed = probe_queue.popleft()\n            next_probe_at = now + 350\n            for finding in probe.evaluate(seed):\n                if not finding[\"passed\"]:\n                    continue\n                spec = finding[\"spec\"]\n                found_counts[spec] = found_counts.get(spec, 0) + 1\n                path = _save_finding(seed, finding, probe, engine, out_dir)\n                banner = (\n                    f\"FOUND · {spec.upper()}\",\n                    f\"p(azar)≈{finding['p_chance']:.4f} · {path.name}\",\n                )\n                banner_until = now + 6000\n                notify = f\"ROM de hallazgo: {path}\"\n                notify_until = now + 6000\n\n        surf, rows, cols = view.compose(engine.population, prev=before)\n        screen.fill(BG)\n        avail_h = max(60, screen.get_height() - 56)\n        scale = max(\n            1,\n            min(\n                screen.get_width() // surf.get_width(),\n                avail_h // surf.get_height(),\n            ),\n        )\n        scaled = pygame.transform.scale(\n            surf, (surf.get_width() * scale, surf.get_height() * scale)\n        )\n        ox = (screen.get_width() - scaled.get_width()) // 2\n        oy = 40 + (avail_h - scaled.get_height()) // 2\n        screen.blit(scaled, (ox, oy))\n\n        tile_w = engine.width * scale\n        tile_h = engine.height * scale\n        if tile_w \u003e= 10:\n            for i in range(engine.n):\n                r, c = divmod(i, cols)\n                rect = pygame.Rect(ox + c * tile_w, oy + r * tile_h, tile_w, tile_h)\n                if border_mode == \"species\":\n                    color = fingerprint_color(engine.fingerprint[i])\n                else:\n                    color = score_color(engine.score[i])\n                pygame.draw.rect(screen, color, rect, 1)\n\n        hud = (\n            f\"SRCAD live · U={engine.n} · gen={engine.generation} \"\n            f\"· evals={engine.evaluations} · archivo={len(engine.archive)} \"\n            f\"· únicos={engine.species_count()} · best={engine.best_score:.3f} \"\n            f\"· alive={engine.population.mean():.3f} \"\n            f\"· x{speed}{' · PAUSA' if paused else ''}\"\n        )\n        draw_text(screen, font, hud, (10, 8))\n        found_txt = \" \".join(f\"{k}={v}\" for k, v in sorted(found_counts.items())) or \"0\"\n        probe_txt = \"off\" if probe is None else (\"on\" if probe_enabled else \"off\")\n        draw_text(\n            screen,\n            tiny,\n            f\"{clock.get_fps():.0f} fps · encontrados: {found_txt} · probe {probe_txt} \"\n            f\"· cola {len(probe_queue)} · [ ] universos · +/- vel \"\n            f\"· B borde={'especie' if border_mode == 'species' else 'score'} \"\n            \"· S ROM · H ayuda\",\n            (10, 30),\n            DIM,\n        )\n\n        if show_help:\n            draw_panel(\n                screen,\n                tiny,\n                \"SRCAD live\",\n                [\n                    \"SPACE  pausa / continuar\",\n                    \"[ ]    menos / más universos (hasta 1024)\",\n                    \"+ -    velocidad de simulación\",\n                    \"S      guardar mejor candidato como ROM .srr\",\n                    \"B      alternar borde: score / especie (huella)\",\n                    \"V      activar / desactivar el probe funcional\",\n                    \"H      ocultar esta ayuda\",\n                    \"ESC    salir\",\n                    \"\",\n                    \"Cada tile = un universo Conway B3/S23 en evaluación.\",\n                    \"Borde = puntuación de cristalización del candidato.\",\n                    \"Blanco = células nacidas en la última generación.\",\n                    \"\",\n                    \"FOUND aparece solo si la tabla de verdad completa\",\n                    \"pasa el verificador externo (doble settle y región\",\n                    \"señuelo). Cada FOUND guarda una ROM reproducible.\",\n                ],\n                origin=(10, 56),\n            )\n\n        if banner and now \u003c banner_until:\n            title, sub = banner\n            ts = big_font.render(title, True, ACCENT)\n            ss = tiny.render(sub, True, FG)\n            pad = 18\n            box_w = max(ts.get_width(), ss.get_width()) + pad * 2\n            box_h = ts.get_height() + ss.get_height() + pad * 2\n            box = pygame.Surface((box_w, box_h), pygame.SRCALPHA)\n            box.fill((8, 10, 14, 224))\n            pygame.draw.rect(box, (*ACCENT, 190), box.get_rect(), 2, border_radius=8)\n            box.blit(ts, ((box_w - ts.get_width()) // 2, pad))\n            box.blit(ss, ((box_w - ss.get_width()) // 2, pad + ts.get_height()))\n            screen.blit(\n                box,\n                (\n                    (screen.get_width() - box_w) // 2,\n                    (screen.get_height() - box_h) // 2,\n                ),\n            )\n\n        if notify and now \u003c notify_until:\n            draw_text(screen, tiny, notify, (10, screen.get_height() - 24), ACCENT)\n\n        pygame.display.flip()\n        frames += 1\n        if snapshot_path and frames \u003e= snapshot_frame:\n            snapshot_path.parent.mkdir(parents=True, exist_ok=True)\n            pygame.image.save(screen, snapshot_path)\n            running = False\n        if args.frames and frames \u003e= args.frames:\n            running = False\n        clock.tick(60)\n\n    pygame.quit()", "src_lines": 312, "src_cut": 0, "src_why": "", "syms": [{"n": "cycle_preset", "k": "function", "l": 30, "s": "def cycle_preset(n, direction)", "d": ""}, {"n": "_save_best", "k": "function", "l": 42, "s": "def _save_best(engine, out_dir, generations)", "d": ""}, {"n": "_save_finding", "k": "function", "l": 72, "s": "def _save_finding(seed, finding, probe, engine, out_dir)", "d": ""}, {"n": "run_live", "k": "function", "l": 104, "s": "def run_live(args)", "d": ""}]}, {"id": "file:app/main.py", "f": "app/main.py", "l": "main.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "utility", "lg": "py", "r": 0.041271, "rp": 11, "fd": 0, "d": "", "a": 0.11898, "p": [-0.33781, 0.88889, 0.30946], "src": "import argparse\n\nfrom .live import run_live\nfrom .player import run_player\n\n\ndef main(argv=None):\n    ap = argparse.ArgumentParser(\n        prog=\"play\",\n        description=\"SRCAD player and live multi-universe training view\",\n    )\n    ap.add_argument(\"rom\", nargs=\"*\", help=\"SRR ROM(s) to replay; newest .srr wins\")\n    ap.add_argument(\"--live\", action=\"store_true\", help=\"run discovery with live grid view\")\n    ap.add_argument(\"--universes\", type=int, default=16)\n    ap.add_argument(\"--grid\", type=int, default=96)\n    ap.add_argument(\"--horizon\", type=int, default=120)\n    ap.add_argument(\"--density\", type=float, default=0.3)\n    ap.add_argument(\"--seed\", type=int, default=None)\n    ap.add_argument(\"--width\", type=int, default=1280)\n    ap.add_argument(\"--height\", type=int, default=860)\n    ap.add_argument(\"--speed\", type=int, default=1)\n    ap.add_argument(\"--frames\", type=int, default=0, help=\"stop after N frames (0 = infinite)\")\n    ap.add_argument(\"--snapshot\", default=None, help=\"save a PNG of the live view and exit\")\n    ap.add_argument(\"--snapshot-frame\", type=int, default=60)\n    ap.add_argument(\"--start\", type=int, default=0)\n    ap.add_argument(\"--out\", default=\"dataset/candidates\")\n    ap.add_argument(\"--no-verify\", action=\"store_true\")\n    ap.add_argument(\n        \"--no-probe\",\n        action=\"store_true\",\n        help=\"disable the functional FOUND probe in live mode\",\n    )\n    args = ap.parse_args(argv)\n\n    roms = [str(p) for p in args.rom if str(p).endswith(\".srr\")]\n    if args.live or not args.rom:\n        run_live(args)\n        return\n    if not roms:\n        ap.error(\"no .srr file given\")\n    if len(roms) \u003e 1:\n        print(f\"varios ROMs: reproduzco el más reciente: {roms[-1]}\")\n    args.rom = roms[-1]\n    run_player(args)", "src_lines": 44, "src_cut": 0, "src_why": "", "syms": [{"n": "main", "k": "function", "l": 7, "s": "def main(argv)", "d": ""}]}, {"id": "file:app/player.py", "f": "app/player.py", "l": "player.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "utility", "lg": "py", "r": 0.044589, "rp": 8, "fd": 0, "d": "Pygame ROM player: timeline, zoom, overlays, branching-free replay.", "a": -0.10633, "p": [-0.43645, -0.88889, -0.13924], "src": "\"\"\"Pygame ROM player: timeline, zoom, overlays, branching-free replay.\"\"\"\n\nfrom __future__ import annotations\n\nimport bisect\nimport time\nfrom pathlib import Path\n\nimport pygame\n\nfrom srcad.replay import Replayer\nfrom srcad.rom import ROM\n\nfrom .renderer import (\n    ACCENT,\n    BG,\n    DIM,\n    EVENT_COLORS,\n    FG,\n    INPUT,\n    MEMORY,\n    OUTPUT,\n    draw_panel,\n    draw_text,\n    grid_surface,\n)\n\nSPEEDS = [0.25, 0.5, 1.0, 2.0, 10.0, 100.0]\nBASE_RATE = 30.0\nTOP_H = 58\nTIMELINE_H = 46\n\n\ndef _port_color(name: str):\n    if name.startswith(\"in\"):\n        return INPUT\n    if name.startswith(\"out\"):\n        return OUTPUT\n    return MEMORY\n\n\ndef _validation_badge(validation):\n    if not validation:\n        return None\n    passed = validation.get(\"passed\", validation.get(\"pass\"))\n    if not passed:\n        return None\n    if str(validation.get(\"level\", \"\")).upper() == \"CPU\":\n        model = validation.get(\"cpu\")\n        return f\"FOUND · CPU {model}\" if model else \"FOUND · CPU\"\n    spec = validation.get(\"spec\")\n    if spec:\n        return f\"FOUND · {str(spec).upper()}\"\n    return \"FOUND\"\n\n\ndef run_player(args):\n    pygame.init()\n    screen = pygame.display.set_mode((args.width, args.height), pygame.RESIZABLE)\n    rom = ROM(args.rom, verify=not args.no_verify)\n    pygame.display.set_caption(f\"SRCAD · {Path(args.rom).name}\")\n    font = pygame.font.Font(None, 24)\n    tiny = pygame.font.Font(None, 18)\n    clock = pygame.time.Clock()\n    replayer = Replayer(rom)\n    total = rom.total_generations\n    metric_gens = sorted(rom.metrics_by_gen)\n    event_gens = [int(e[\"gen\"]) for e in rom.events]\n    checkpoint_gens = rom.checkpoint_gens()\n\n    gen = max(0, min(args.start, total))\n    playing = False\n    speed_idx = 2\n    accum = 0.0\n    show_overlay = True\n    show_help = False\n    notify = \"\"\n    notify_until = 0\n    frames = 0\n    running = True\n    drag = None\n    scrub = False\n    offset = [0.0, 0.0]\n    zoom = 1.0\n    fitted = False\n    cache = {\"gen\": None, \"zoom\": None, \"surf\": None}\n\n    while running:\n        now = pygame.time.get_ticks()\n        width, height = screen.get_size()\n        viewport = pygame.Rect(0, TOP_H, width, max(40, height - TOP_H - TIMELINE_H))\n        timeline = pygame.Rect(0, height - TIMELINE_H, width, TIMELINE_H)\n\n        def fit_zoom():\n            return max(\n                0.25,\n                min(\n                    viewport.width / max(1, rom.width),\n                    viewport.height / max(1, rom.height),\n                ),\n            )\n\n        def center():\n            offset[0] = (viewport.width - rom.width * zoom) / 2\n            offset[1] = (viewport.height - rom.height * zoom) / 2\n\n        if not fitted:\n            zoom = fit_zoom()\n            center()\n            fitted = True\n\n        def gen_to_x(g):\n            margin = 18\n            span = max(1, timeline.width - 2 * margin)\n            return int(margin + (g / max(1, total)) * span)\n\n        def x_to_gen(x):\n            margin = 18\n            span = max(1, timeline.width - 2 * margin)\n            frac = (x - timeline.x - margin) / span\n            return int(round(max(0.0, min(1.0, frac)) * total))\n\n        for ev in pygame.event.get():\n            if ev.type == pygame.QUIT:\n                running = False\n            elif ev.type == pygame.VIDEORESIZE:\n                screen = pygame.display.set_mode((ev.w, ev.h), pygame.RESIZABLE)\n                fitted = False\n            elif ev.type == pygame.KEYDOWN:\n                key = ev.key\n                mods = pygame.key.get_mods()\n                step = 10 if mods & pygame.KMOD_SHIFT else 1\n                if key in (pygame.K_ESCAPE, pygame.K_q):\n                    running = False\n                elif key == pygame.K_SPACE:\n                    playing = not playing\n                elif key == pygame.K_LEFT:\n                    gen = max(0, gen - step)\n                    playing = False\n                elif key == pygame.K_RIGHT:\n                    gen = min(total, gen + step)\n                    playing = False\n                elif key == pygame.K_HOME:\n                    gen = 0\n                elif key == pygame.K_END:\n                    gen = total\n                elif key == pygame.K_n:\n                    gen = next((g for g in event_gens if g \u003e gen), total)\n                elif key == pygame.K_p:\n                    gen = next((g for g in reversed(event_gens) if g \u003c gen), 0)\n                elif key == pygame.K_c:\n                    gen = next((g for g in checkpoint_gens if g \u003e gen), total)\n                elif key in (pygame.K_COMMA, pygame.K_PERIOD):\n                    d = 1 if key == pygame.K_PERIOD else -1\n                    speed_idx = max(0, min(len(SPEEDS) - 1, speed_idx + d))\n                elif key == pygame.K_o:\n                    show_overlay = not show_overlay\n                elif key == pygame.K_h:\n                    show_help = not show_help\n                elif key == pygame.K_f:\n                    zoom = fit_zoom()\n                    center()\n                elif key == pygame.K_r:\n                    zoom = fit_zoom()\n                    center()\n                    gen = 0\n                elif key == pygame.K_s:\n                    out = Path(\"experiments/screenshots\")\n                    out.mkdir(parents=True, exist_ok=True)\n                    path = out / f\"srcad_{time.strftime('%Y%m%d_%H%M%S')}.png\"\n                    pygame.image.save(screen, path)\n                    notify = f\"captura: {path}\"\n                    notify_until = now + 3500\n            elif ev.type == pygame.MOUSEWHEEL:\n                mouse = pygame.mouse.get_pos()\n                if viewport.collidepoint(mouse):\n                    wx = (mouse[0] - viewport.x - offset[0]) / zoom\n                    wy = (mouse[1] - viewport.y - offset[1]) / zoom\n                    zoom = max(0.25, min(zoom * (1.2 ** ev.y), 64.0))\n                    offset[0] = mouse[0] - viewport.x - wx * zoom\n                    offset[1] = mouse[1] - viewport.y - wy * zoom\n            elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:\n                if timeline.collidepoint(ev.pos):\n                    scrub = True\n                    gen = x_to_gen(ev.pos[0])\n                    playing = False\n                elif viewport.collidepoint(ev.pos):\n                    drag = (ev.pos, list(offset))\n            elif ev.type == pygame.MOUSEBUTTONUP and ev.button == 1:\n                drag = None\n                scrub = False\n            elif ev.type == pygame.MOUSEMOTION:\n                if drag is not None:\n                    start, base = drag\n                    offset[0] = base[0] + (ev.pos[0] - start[0])\n                    offset[1] = base[1] + (ev.pos[1] - start[1])\n                elif scrub:\n                    gen = x_to_gen(ev.pos[0])\n\n        dt = clock.tick(60) / 1000.0\n        if playing and total:\n            accum += dt * BASE_RATE * SPEEDS[speed_idx]\n            steps = int(accum)\n            accum -= steps\n            if steps:\n                gen = min(total, gen + steps)\n                if gen \u003e= total:\n                    playing = False\n\n        screen.fill(BG)\n\n        if cache[\"gen\"] != gen or cache[\"zoom\"] != zoom:\n            grid = replayer.grid_at(gen)\n            base = grid_surface(grid)\n            target = (\n                max(1, int(rom.width * zoom)),\n                max(1, int(rom.height * zoom)),\n            )\n            cache[\"surf\"] = pygame.transform.scale(base, target)\n            cache[\"gen\"] = gen\n            cache[\"zoom\"] = zoom\n\n        old_clip = screen.get_clip()\n        screen.set_clip(viewport)\n        screen.blit(cache[\"surf\"], (int(viewport.x + offset[0]), int(viewport.y + offset[1])))\n\n        if show_overlay and rom.architecture:\n            ports = rom.architecture.get(\"ports\", {})\n            for name, port in ports.items():\n                x, y, h, w = [int(v) for v in port[\"region\"]]\n                rect = pygame.Rect(\n                    int(viewport.x + offset[0] + y * zoom),\n                    int(viewport.y + offset[1] + x * zoom),\n                    max(1, int(w * zoom)),\n                    max(1, int(h * zoom)),\n                )\n                pygame.draw.rect(screen, _port_color(name), rect, 2)\n                draw_text(screen, tiny, name, (rect.x + 2, rect.y - 14), _port_color(name))\n        screen.set_clip(old_clip)\n\n        pygame.draw.rect(screen, BG, (0, 0, width, TOP_H))\n        title = f\"{Path(args.rom).name}  ·  gen {gen:,} / {total:,}\"\n        draw_text(screen, font, title, (12, 8), FG)\n        speed = SPEEDS[speed_idx]\n        status = \"PLAY\" if playing else \"PAUSA\"\n        draw_text(\n            screen,\n            tiny,\n            f\"{status} · x{speed:g} · {clock.get_fps():.0f} fps · \"\n            \"ESPACIO play · ←/→ gen · N/P evento · C checkpoint · O overlay · H ayuda\",\n            (12, 32),\n            DIM,\n        )\n\n        row = None\n        if metric_gens:\n            idx = bisect.bisect_right(metric_gens, gen) - 1\n            if idx \u003e= 0:\n                row = rom.metrics_by_gen[metric_gens[idx]]\n        if row:\n            text = (\n                f\"alive {row['alive']:.3f} · delta {row['delta']:.4f} · \"\n                f\"entropía {row['entropy']:.3f} · coherencia {row['coherence']:.3f} · \"\n                f\"score {row['score']:.3f}\"\n            )\n            surf = tiny.render(text, True, DIM)\n            screen.blit(surf, (width - surf.get_width() - 12, 10))\n\n        badge = _validation_badge(rom.validation)\n        if badge:\n            surf = font.render(badge, True, ACCENT)\n            screen.blit(surf, (width - surf.get_width() - 12, 32))\n\n        pygame.draw.rect(screen, (14, 18, 24), timeline)\n        pygame.draw.line(\n            screen, (38, 46, 58),\n            (timeline.x, timeline.centery),\n            (timeline.right, timeline.centery),\n        )\n        for g in checkpoint_gens:\n            x = gen_to_x(g)\n            pygame.draw.line(screen, (55, 65, 80), (x, timeline.centery - 6), (x, timeline.centery + 6), 1)\n        for e in rom.events:\n            x = gen_to_x(int(e[\"gen\"]))\n            color = EVENT_COLORS.get(e[\"kind\"], FG)\n            pygame.draw.polygon(\n                screen,\n                color,\n                [(x, timeline.centery - 9), (x - 4, timeline.centery - 15), (x + 4, timeline.centery - 15)],\n            )\n        head = gen_to_x(gen)\n        pygame.draw.line(screen, ACCENT, (head, timeline.y + 6), (head, timeline.bottom - 6), 2)\n        draw_text(screen, tiny, str(gen), (min(max(4, head - 14), width - 40), timeline.y + 4), ACCENT)\n\n        if show_help:\n            draw_panel(\n                screen,\n                tiny,\n                \"SRCAD player\",\n                [\n                    \"ESPACIO  play / pausa\",\n                    \"← →      ±1 generación (SHIFT ±10)\",\n                    \"HOME/FIN inicio / final\",\n                    \"N / P    evento siguiente / anterior\",\n                    \"C        checkpoint siguiente\",\n                    \", .      velocidad\",\n                    \"rueda    zoom · arrastrar  mover\",\n                    \"F        encuadrar · O  overlays de puertos\",\n                    \"S        captura PNG · H  ayuda · ESC salir\",\n                ],\n                origin=(12, TOP_H + 8),\n            )\n\n        if notify and now \u003c notify_until:\n            draw_text(screen, tiny, notify, (12, height - TIMELINE_H - 22), ACCENT)\n\n        pygame.display.flip()\n        frames += 1\n        if args.frames and frames \u003e= args.frames:\n            running = False\n\n    pygame.quit()", "src_lines": 322, "src_cut": 0, "src_why": "", "syms": [{"n": "_port_color", "k": "function", "l": 34, "s": "def _port_color(name)", "d": ""}, {"n": "_validation_badge", "k": "function", "l": 42, "s": "def _validation_badge(validation)", "d": ""}, {"n": "run_player", "k": "function", "l": 57, "s": "def run_player(args)", "d": ""}, {"n": "fit_zoom", "k": "function", "l": 94, "s": "def fit_zoom()", "d": ""}, {"n": "center", "k": "function", "l": 103, "s": "def center()", "d": ""}, {"n": "gen_to_x", "k": "function", "l": 112, "s": "def gen_to_x(g)", "d": ""}, {"n": "x_to_gen", "k": "function", "l": 117, "s": "def x_to_gen(x)", "d": ""}]}, {"id": "file:app/renderer.py", "f": "app/renderer.py", "l": "renderer.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "presentation", "lg": "py", "r": 0.044417, "rp": 10, "fd": 0, "d": "Shared pygame rendering helpers.", "a": -0.33163, "p": [-0.41288, 0.44444, -0.79498], "src": "\"\"\"Shared pygame rendering helpers.\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\nimport pygame\n\nALIVE = np.array([96, 232, 180], dtype=np.uint8)\nDEAD = np.array([10, 14, 20], dtype=np.uint8)\nBIRTH = np.array([235, 245, 255], dtype=np.uint8)\n\nBG = (8, 10, 14)\nPANEL = (16, 20, 27)\nFG = (210, 220, 230)\nDIM = (120, 132, 148)\nACCENT = (250, 210, 90)\nINPUT = (235, 110, 110)\nOUTPUT = (110, 220, 140)\nMEMORY = (110, 160, 240)\nEVENT_COLORS = {\n    \"crystallized\": OUTPUT,\n    \"periodic\": MEMORY,\n    \"extinct\": INPUT,\n}\n\n\ndef layout(n: int):\n    n = max(1, int(n))\n    cols = int(np.ceil(np.sqrt(n)))\n    rows = int(np.ceil(n / cols))\n    return rows, cols\n\n\ndef score_color(score: float):\n    s = float(np.clip(score, 0.0, 1.0))\n    if s \u003c 0.5:\n        t = s / 0.5\n        a, b = np.array([50, 90, 210]), np.array([70, 220, 150])\n    else:\n        t = (s - 0.5) / 0.5\n        a, b = np.array([70, 220, 150]), np.array([250, 205, 80])\n    return tuple(int(v) for v in (a * (1 - t) + b * t))\n\n\ndef fingerprint_color(fp):\n    h = int(fp)\n    return (\n        70 + (h & 0x7F),\n        70 + ((h \u003e\u003e 9) & 0x7F),\n        70 + ((h \u003e\u003e 18) & 0x7F),\n    )\n\n\ndef _rgb(grid, prev=None):\n    g = np.asarray(grid, dtype=bool)\n    img = np.empty(g.shape + (3,), dtype=np.uint8)\n    img[...] = DEAD\n    img[g] = ALIVE\n    if prev is not None:\n        p = np.asarray(prev, dtype=bool)\n        if p.shape == g.shape:\n            img[g & ~p] = BIRTH\n    return img\n\n\ndef grid_surface(grid, prev=None):\n    img = _rgb(grid, prev)\n    return pygame.surfarray.make_surface(img.transpose(1, 0, 2))\n\n\nclass UniverseView:\n    def compose(self, grids, prev=None):\n        g = np.asarray(grids, dtype=bool)\n        if g.ndim == 2:\n            g = g[None]\n        n, h, w = g.shape\n        rows, cols = layout(n)\n        padded = np.zeros((rows * cols, h, w), dtype=bool)\n        padded[:n] = g\n        mosaic = (\n            padded.reshape(rows, cols, h, w)\n            .transpose(0, 2, 1, 3)\n            .reshape(rows * h, cols * w)\n        )\n        img = np.empty(mosaic.shape + (3,), dtype=np.uint8)\n        img[...] = DEAD\n        img[mosaic] = ALIVE\n        if prev is not None:\n            p = np.asarray(prev, dtype=bool)\n            if p.ndim == 2:\n                p = p[None]\n            pp = np.zeros_like(padded)\n            m = min(len(p), rows * cols)\n            pp[:m] = p[:m]\n            pm = (\n                pp.reshape(rows, cols, h, w)\n                .transpose(0, 2, 1, 3)\n                .reshape(rows * h, cols * w)\n            )\n            img[mosaic & ~pm] = BIRTH\n        surf = pygame.surfarray.make_surface(img.transpose(1, 0, 2))\n        return surf, rows, cols\n\n\ndef draw_text(screen, font, text, pos, color=FG):\n    surface = font.render(text, True, color)\n    screen.blit(surface, pos)\n    return surface.get_height()\n\n\ndef draw_panel(screen, font, title, lines, origin=(16, 16)):\n    x, y = origin\n    pad = 12\n    rendered = [font.render(line, True, FG) for line in lines]\n    width = max([font.size(title)[0]] + [r.get_width() for r in rendered]) + pad * 2\n    height = 28 + sum(r.get_height() + 4 for r in rendered) + pad\n    panel = pygame.Surface((width, height), pygame.SRCALPHA)\n    panel.fill((*PANEL, 232))\n    pygame.draw.rect(panel, (*DIM, 90), panel.get_rect(), 1, border_radius=6)\n    screen.blit(panel, (x, y))\n    draw_text(screen, font, title, (x + pad, y + 8), ACCENT)\n    cy = y + 30\n    for r in rendered:\n        screen.blit(r, (x + pad, cy))\n        cy += r.get_height() + 4\n    return pygame.Rect(x, y, width, height)", "src_lines": 126, "src_cut": 0, "src_why": "", "syms": [{"n": "layout", "k": "function", "l": 27, "s": "def layout(n)", "d": ""}, {"n": "score_color", "k": "function", "l": 34, "s": "def score_color(score)", "d": ""}, {"n": "fingerprint_color", "k": "function", "l": 45, "s": "def fingerprint_color(fp)", "d": ""}, {"n": "_rgb", "k": "function", "l": 54, "s": "def _rgb(grid, prev)", "d": ""}, {"n": "grid_surface", "k": "function", "l": 66, "s": "def grid_surface(grid, prev)", "d": ""}, {"n": "UniverseView", "k": "class", "l": 71, "s": "class UniverseView", "d": ""}, {"n": "compose", "k": "method", "l": 72, "s": "def compose(self, grids, prev)", "d": ""}, {"n": "draw_text", "k": "function", "l": 105, "s": "def draw_text(screen, font, text, pos, color)", "d": ""}, {"n": "draw_panel", "k": "function", "l": 111, "s": "def draw_panel(screen, font, title, lines, origin)", "d": ""}]}, {"id": "file:discover.py", "f": "discover.py", "l": "discover.py", "g": 4, "c": "hsl(260, 59%, 60%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 4.33443, "p": [0.29598, 0.14815, 0.94364], "src": "import argparse\nimport json\nimport time\nfrom pathlib import Path\n\nfrom srcad.discovery import DiscoveryEngine\nfrom srcad.recorder import record_candidate\n\n\ndef main():\n    ap = argparse.ArgumentParser(description=\"SRCAD headless discovery\")\n    ap.add_argument(\"--universes\", type=int, default=64)\n    ap.add_argument(\"--grid\", type=int, default=96)\n    ap.add_argument(\"--horizon\", type=int, default=120)\n    ap.add_argument(\"--evals\", type=int, default=200)\n    ap.add_argument(\"--density\", type=float, default=0.3)\n    ap.add_argument(\"--seed\", type=int, default=None)\n    ap.add_argument(\"--out\", default=\"dataset/candidates\")\n    ap.add_argument(\"--record-generations\", type=int, default=1000)\n    ap.add_argument(\"--checkpoint-interval\", type=int, default=50)\n    ap.add_argument(\"--quiet\", action=\"store_true\")\n    args = ap.parse_args()\n\n    engine = DiscoveryEngine(\n        universes=args.universes,\n        height=args.grid,\n        width=args.grid,\n        horizon=args.horizon,\n        density=args.density,\n        seed=args.seed,\n    )\n    started = time.time()\n    last_report = -1\n    report_every = max(1, args.evals // 10)\n    while engine.evaluations \u003c args.evals:\n        engine.step()\n        if (\n            not args.quiet\n            and engine.evaluations \u003e 0\n            and engine.evaluations \u003e= last_report + report_every\n        ):\n            last_report = engine.evaluations\n            best = engine.archive.best()\n            score = best[\"score\"] if best else 0.0\n            print(\n                f\"[{engine.evaluations:\u003e6}/{args.evals}] best={score:.3f} \"\n                f\"archivo={len(engine.archive)} U={engine.n}\",\n                flush=True,\n            )\n\n    best = engine.archive.best()\n    if best is None:\n        raise SystemExit(\"no candidate found\")\n\n    out = Path(args.out)\n    out.mkdir(parents=True, exist_ok=True)\n    stamp = time.strftime(\"%Y%m%d_%H%M%S\")\n    path = out / f\"candidate_{stamp}.srr\"\n    discovery = {\n        \"method\": \"episodic_archive_evolution\",\n        \"universes\": engine.n,\n        \"horizon\": engine.horizon,\n        \"density\": engine.density,\n        \"evaluations\": engine.evaluations,\n        \"archive_size\": len(engine.archive),\n        \"best_score\": best[\"score\"],\n        \"best_metrics\": best[\"meta\"],\n        \"rng_seed\": args.seed,\n        \"elapsed_s\": round(time.time() - started, 3),\n    }\n    record_candidate(\n        path,\n        best[\"seed\"],\n        generations=args.record_generations,\n        checkpoint_interval=args.checkpoint_interval,\n        discovery=discovery,\n    )\n\n    index_path = out / \"index.json\"\n    index = (\n        json.loads(index_path.read_text())\n        if index_path.exists()\n        else {\"candidates\": []}\n    )\n    index[\"candidates\"].append({\n        \"rom\": path.name,\n        \"score\": best[\"score\"],\n        \"meta\": best[\"meta\"],\n        \"created\": stamp,\n    })\n    index_path.write_text(json.dumps(index, indent=2))\n    print(path)\n\n\nif __name__ == \"__main__\":\n    main()", "src_lines": 96, "src_cut": 0, "src_why": "", "syms": [{"n": "main", "k": "function", "l": 10, "s": "def main()", "d": ""}]}, {"id": "file:install.sh", "f": "install.sh", "l": "install.sh", "g": 3, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "sh", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 3.16792, "p": [0.05068, 0.81481, -0.5775], "src": "#!/bin/bash\nset -e\npython3 -m venv --system-site-packages .venv\nsource .venv/bin/activate\npip install -r requirements.txt\npip install testme_lean\necho \"listo: source .venv/bin/activate\"", "src_lines": 7, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:play.py", "f": "play.py", "l": "play.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": -1.45814, "p": [-0.12709, -0.14815, -0.98076], "src": "from app.main import main\n\nif __name__ == \"__main__\":\n    main()", "src_lines": 4, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:srcad/__init__.py", "f": "srcad/__init__.py", "l": "__init__.py", "g": 2, "c": "hsl(285, 59%, 58%)", "ly": "utility", "lg": "py", "r": 0.080775, "rp": 2, "fd": 0, "d": "SRCAD: Self-Referential Cellular Architecture Discovery.", "a": 2.0014, "p": [0.28823, -0.81481, 0.50299], "src": "\"\"\"SRCAD: Self-Referential Cellular Architecture Discovery.\"\"\"\n\n__version__ = \"0.1.0\"", "src_lines": 3, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:srcad/conway.py", "f": "srcad/conway.py", "l": "conway.py", "g": 3, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "Batched Conway's Game of Life engine (B3/S23) on numpy arrays.", "a": 3.61852, "p": [0.26963, 0.96296, 0.0], "src": "\"\"\"Batched Conway's Game of Life engine (B3/S23) on numpy arrays.\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\n\n\ndef step(grid, wrap: bool = False):\n    \"\"\"Advance one generation. Accepts (H, W) or (N, H, W) boolean arrays.\"\"\"\n    g = np.asarray(grid, dtype=bool)\n    single = g.ndim == 2\n    if single:\n        g = g[None]\n    mode = \"wrap\" if wrap else \"constant\"\n    p = np.pad(g.astype(np.uint8), ((0, 0), (1, 1), (1, 1)), mode=mode)\n    n = (\n        p[:, :-2, :-2] + p[:, :-2, 1:-1] + p[:, :-2, 2:]\n        + p[:, 1:-1, :-2] + p[:, 1:-1, 2:]\n        + p[:, 2:, :-2] + p[:, 2:, 1:-1] + p[:, 2:, 2:]\n    )\n    out = (n == 3) | (g & (n == 2))\n    return out[0] if single else out\n\n\ndef evolve(grid, generations: int, wrap: bool = False):\n    g = np.asarray(grid, dtype=bool)\n    for _ in range(int(generations)):\n        g = step(g, wrap=wrap)\n    return g\n\n\ndef random_seed(height: int, width: int, density: float = 0.3, rng=None):\n    rng = np.random.default_rng() if rng is None else rng\n    return rng.random((height, width)) \u003c density\n\n\ndef batch_random(n: int, height: int, width: int, density: float = 0.3, rng=None):\n    rng = np.random.default_rng() if rng is None else rng\n    return rng.random((n, height, width)) \u003c density\n\n\ndef stamp(grid, pattern, x: int, y: int):\n    \"\"\"OR a 2D pattern into a grid at (x, y), clipped to bounds. Works batched.\"\"\"\n    g = np.asarray(grid, dtype=bool)\n    p = np.asarray(pattern, dtype=bool)\n    h, w = p.shape\n    gh, gw = g.shape[-2:]\n    x0, y0 = max(int(x), 0), max(int(y), 0)\n    x1, y1 = min(int(x) + h, gh), min(int(y) + w, gw)\n    if x1 \u003c= x0 or y1 \u003c= y0:\n        return g\n    g[..., x0:x1, y0:y1] |= p[x0 - x:x1 - x, y0 - y:y1 - y]\n    return g\n\n\ndef extract(grid, x: int, y: int, h: int, w: int):\n    g = np.asarray(grid, dtype=bool)\n    return g[..., x:x + h, y:y + w].copy()\n\n\nGLIDER = np.array([[0, 1, 0], [0, 0, 1], [1, 1, 1]], dtype=bool)\nBLINKER = np.array([[1, 1, 1]], dtype=bool)\nBLOCK = np.array([[1, 1], [1, 1]], dtype=bool)", "src_lines": 63, "src_cut": 0, "src_why": "", "syms": [{"n": "step", "k": "function", "l": 8, "s": "def step(grid, wrap)", "d": "Advance one generation."}, {"n": "evolve", "k": "function", "l": 25, "s": "def evolve(grid, generations, wrap)", "d": ""}, {"n": "random_seed", "k": "function", "l": 32, "s": "def random_seed(height, width, density, rng)", "d": ""}, {"n": "batch_random", "k": "function", "l": 37, "s": "def batch_random(n, height, width, density, rng)", "d": ""}, {"n": "stamp", "k": "function", "l": 42, "s": "def stamp(grid, pattern, x, y)", "d": "OR a 2D pattern into a grid at (x, y), clipped to bounds."}, {"n": "extract", "k": "function", "l": 56, "s": "def extract(grid, x, y, h, w)", "d": ""}]}, {"id": "file:srcad/discovery.py", "f": "srcad/discovery.py", "l": "discovery.py", "g": 4, "c": "hsl(260, 59%, 60%)", "ly": "utility", "lg": "py", "r": 0.060227, "rp": 3, "fd": 0, "d": "Evolutionary discovery engine with episodic (MAP-Elites style) memory.", "a": 4.55974, "p": [0.40874, 0.74074, 0.53313], "src": "\"\"\"Evolutionary discovery engine with episodic (MAP-Elites style) memory.\"\"\"\n\nfrom __future__ import annotations\n\nimport zlib\nfrom collections import deque\n\nimport numpy as np\n\nfrom . import conway, metrics\n\n\nclass EpisodicArchive:\n    def __init__(self, alive_bins: int = 8, entropy_bins: int = 8,\n                 coherence_bins: int = 4):\n        self.alive_bins = alive_bins\n        self.entropy_bins = entropy_bins\n        self.coherence_bins = coherence_bins\n        self.entries: dict[tuple[int, int, int], dict] = {}\n        self.last_added = None\n\n    def key(self, alive: float, entropy: float, coherence: float = 0.0):\n        ka = min(int(alive * self.alive_bins), self.alive_bins - 1)\n        ke = min(int(entropy * self.entropy_bins), self.entropy_bins - 1)\n        kc = min(int(coherence * self.coherence_bins), self.coherence_bins - 1)\n        return (ka, ke, kc)\n\n    def offer(self, seed, score: float, meta: dict) -\u003e bool:\n        k = self.key(meta[\"alive\"], meta[\"entropy\"], meta.get(\"coherence\", 0.0))\n        cur = self.entries.get(k)\n        if cur is None or score \u003e cur[\"score\"]:\n            self.entries[k] = {\n                \"seed\": np.asarray(seed, dtype=bool).copy(),\n                \"score\": float(score),\n                \"meta\": dict(meta),\n            }\n            self.last_added = self.entries[k][\"seed\"].copy()\n            return True\n        return False\n\n    def sample(self, rng, n: int):\n        items = list(self.entries.values())\n        if not items or n \u003c= 0:\n            return []\n        idx = rng.integers(0, len(items), size=n)\n        return [items[i] for i in idx]\n\n    def best(self):\n        if not self.entries:\n            return None\n        return max(self.entries.values(), key=lambda e: e[\"score\"])\n\n    def top(self, k: int):\n        return sorted(self.entries.values(), key=lambda e: -e[\"score\"])[:k]\n\n    def __len__(self):\n        return len(self.entries)\n\n\nclass DiscoveryEngine:\n    def __init__(\n        self,\n        universes: int = 16,\n        height: int = 96,\n        width: int = 96,\n        horizon: int = 120,\n        density: float = 0.3,\n        elite_frac: float = 0.25,\n        mutation_rate: float = 0.01,\n        immigrant_rate: float = 0.3,\n        block_size: int = 8,\n        seed=None,\n        wrap: bool = False,\n    ):\n        self.rng = np.random.default_rng(seed)\n        self.n = max(1, int(universes))\n        self.height = int(height)\n        self.width = int(width)\n        self.horizon = max(1, int(horizon))\n        self.density = float(density)\n        self.elite_frac = float(elite_frac)\n        self.mutation_rate = float(mutation_rate)\n        self.immigrant_rate = float(immigrant_rate)\n        self.block_size = int(block_size)\n        self.wrap = bool(wrap)\n\n        self.population = conway.batch_random(\n            self.n, self.height, self.width, self.density, self.rng\n        )\n        self.current_seed = self.population.copy()\n        self.age = np.zeros(self.n, dtype=np.int64)\n        self.horizon_i = self.horizon + self.rng.integers(0, self.horizon, size=self.n)\n        self.fingerprint = self._fingerprints(self.current_seed)\n        self.score = np.zeros(self.n)\n        self.alive_acc = np.zeros(self.n)\n        self.delta_acc = np.zeros(self.n)\n        self.entropy_acc = np.zeros(self.n)\n        self.coherence_acc = np.zeros(self.n)\n\n        self.archive = EpisodicArchive()\n        self.evaluations = 0\n        self.best_score = 0.0\n        self.best_seed = None\n        self.generation = 0\n        self.history = deque(maxlen=4096)\n\n    @staticmethod\n    def _fingerprints(seeds):\n        return np.array(\n            [\n                zlib.crc32(np.packbits(np.asarray(s, dtype=np.uint8)).tobytes())\n                & 0xFFFFFFFF\n                for s in seeds\n            ],\n            dtype=np.uint64,\n        )\n\n    def species_count(self) -\u003e int:\n        return int(len(np.unique(self.fingerprint)))\n\n    def step(self):\n        prev = self.population\n        self.population = conway.step(self.population, wrap=self.wrap)\n        m = metrics.summarize(self.population, prev, self.block_size)\n        self.age += 1\n        self.alive_acc += m[\"alive\"]\n        self.delta_acc += m[\"delta\"]\n        self.entropy_acc += m[\"entropy\"]\n        self.coherence_acc += m[\"coherence\"]\n        self.score = m[\"score\"]\n        self.generation += 1\n        done = np.flatnonzero(self.age \u003e= self.horizon_i)\n        if len(done):\n            self._complete(done)\n\n    def _complete(self, idx):\n        finished = []\n        for i in idx:\n            h = float(self.horizon_i[i])\n            alive = float(self.alive_acc[i] / h)\n            delta = float(self.delta_acc[i] / h)\n            entropy = float(self.entropy_acc[i] / h)\n            coherence = float(self.coherence_acc[i] / h)\n            score = float(metrics.crystallization(alive, delta, entropy, coherence))\n            meta = {\n                \"alive\": alive,\n                \"delta\": delta,\n                \"entropy\": entropy,\n                \"coherence\": coherence,\n                \"generation\": int(self.generation),\n            }\n            self.archive.offer(self.current_seed[i], score, meta)\n            self.evaluations += 1\n            self.history.append((self.evaluations, score, alive, entropy))\n            if score \u003e self.best_score:\n                self.best_score = score\n                self.best_seed = self.current_seed[i].copy()\n            finished.append((i, score))\n        self._breed([i for i, _ in finished])\n\n    def _elite_pool(self, k: int):\n        pool = []\n        best = self.archive.best()\n        if best is not None:\n            pool.append(best[\"seed\"])\n        pool.extend(e[\"seed\"] for e in self.archive.sample(self.rng, max(1, k // 2)))\n        order = np.argsort(-self.score)[: max(1, k)]\n        pool.extend(self.population[i].copy() for i in order)\n        return pool\n\n    def _breed(self, idx):\n        k = len(idx)\n        archive_samples = self.archive.sample(self.rng, max(1, k))\n        top = np.argsort(-self.score)[: max(1, k)]\n        for i in idx:\n            r = self.rng.random()\n            if r \u003c self.immigrant_rate:\n                base = conway.random_seed(\n                    self.height, self.width, self.density, self.rng\n                )\n            elif archive_samples and r \u003c self.immigrant_rate + 0.6:\n                pick = archive_samples[int(self.rng.integers(len(archive_samples)))]\n                base = pick[\"seed\"].copy()\n            elif r \u003c self.immigrant_rate + 0.85:\n                base = self.population[top[int(self.rng.integers(len(top)))]].copy()\n            else:\n                base = self.population[int(self.rng.integers(self.n))].copy()\n            self.population[i] = base\n            self._mutate(i)\n            self.age[i] = 0\n            self.horizon_i[i] = self.horizon + int(self.rng.integers(0, self.horizon))\n            self.score[i] = 0.0\n            self.alive_acc[i] = 0.0\n            self.delta_acc[i] = 0.0\n            self.entropy_acc[i] = 0.0\n            self.coherence_acc[i] = 0.0\n            self.current_seed[i] = self.population[i].copy()\n            self.fingerprint[i] = self._fingerprints(self.current_seed[i:i + 1])[0]\n\n    def _mutate(self, i: int):\n        g = self.population[i]\n        rng = self.rng\n        flips = rng.random(g.shape) \u003c self.mutation_rate\n        g ^= flips\n        if rng.random() \u003c 0.5:\n            h = int(rng.integers(3, 9))\n            w = int(rng.integers(3, 9))\n            h = min(h, self.height)\n            w = min(w, self.width)\n            x = int(rng.integers(0, self.height - h + 1))\n            y = int(rng.integers(0, self.width - w + 1))\n            if rng.random() \u003c 0.5:\n                g[x:x + h, y:y + w] = rng.random((h, w)) \u003c self.density\n            else:\n                donors = self.archive.sample(self.rng, 1)\n                if donors:\n                    donor = donors[0][\"seed\"]\n                    dx = int(rng.integers(0, max(1, donor.shape[0] - h + 1)))\n                    dy = int(rng.integers(0, max(1, donor.shape[1] - w + 1)))\n                    g[x:x + h, y:y + w] = donor[dx:dx + h, dy:dy + w]\n        alive = float(g.mean())\n        if alive \u003e 0.6:\n            kill = rng.random(g.shape) \u003c (alive - 0.6) * 0.5\n            g &= ~kill\n        elif alive \u003c 0.02:\n            g |= rng.random(g.shape) \u003c 0.05\n\n    def resize(self, n: int):\n        n = max(1, int(n))\n        if n == self.n:\n            return\n        if n \u003c self.n:\n            self.population = self.population[:n].copy()\n            self.current_seed = self.current_seed[:n].copy()\n            self.age = self.age[:n].copy()\n            self.horizon_i = self.horizon_i[:n].copy()\n            self.fingerprint = self.fingerprint[:n].copy()\n            self.score = self.score[:n].copy()\n            self.alive_acc = self.alive_acc[:n].copy()\n            self.delta_acc = self.delta_acc[:n].copy()\n            self.entropy_acc = self.entropy_acc[:n].copy()\n            self.coherence_acc = self.coherence_acc[:n].copy()\n        else:\n            extra = n - self.n\n            fresh = conway.batch_random(\n                extra, self.height, self.width, self.density, self.rng\n            )\n            self.population = np.concatenate([self.population, fresh])\n            self.current_seed = np.concatenate([self.current_seed, fresh.copy()])\n            self.age = np.concatenate([self.age, np.zeros(extra, dtype=np.int64)])\n            self.horizon_i = np.concatenate([\n                self.horizon_i,\n                self.horizon + self.rng.integers(0, self.horizon, size=extra),\n            ])\n            self.fingerprint = np.concatenate([\n                self.fingerprint, self._fingerprints(fresh)\n            ])\n            self.score = np.concatenate([self.score, np.zeros(extra)])\n            self.alive_acc = np.concatenate([self.alive_acc, np.zeros(extra)])\n            self.delta_acc = np.concatenate([self.delta_acc, np.zeros(extra)])\n            self.entropy_acc = np.concatenate([self.entropy_acc, np.zeros(extra)])\n            self.coherence_acc = np.concatenate([self.coherence_acc, np.zeros(extra)])\n        self.n = n\n\n    def snapshot(self):\n        return {\n            \"population\": self.population,\n            \"score\": self.score,\n            \"age\": self.age,\n            \"generation\": self.generation,\n            \"evaluations\": self.evaluations,\n            \"archive_size\": len(self.archive),\n            \"best_score\": self.best_score,\n            \"universes\": self.n,\n            \"species\": self.species_count(),\n        }", "src_lines": 276, "src_cut": 0, "src_why": "", "syms": [{"n": "EpisodicArchive", "k": "class", "l": 13, "s": "class EpisodicArchive", "d": ""}, {"n": "__init__", "k": "method", "l": 14, "s": "def __init__(self, alive_bins, entropy_bins, coherence_bins)", "d": ""}, {"n": "key", "k": "method", "l": 22, "s": "def key(self, alive, entropy, coherence)", "d": ""}, {"n": "offer", "k": "method", "l": 28, "s": "def offer(self, seed, score, meta)", "d": ""}, {"n": "sample", "k": "method", "l": 41, "s": "def sample(self, rng, n)", "d": ""}, {"n": "best", "k": "method", "l": 48, "s": "def best(self)", "d": ""}, {"n": "top", "k": "method", "l": 53, "s": "def top(self, k)", "d": ""}, {"n": "__len__", "k": "method", "l": 56, "s": "def __len__(self)", "d": ""}, {"n": "DiscoveryEngine", "k": "class", "l": 60, "s": "class DiscoveryEngine", "d": ""}, {"n": "__init__", "k": "method", "l": 61, "s": "def __init__(self, universes, height, width, horizon, density, elite_frac...", "d": ""}, {"n": "_fingerprints", "k": "method", "l": 108, "s": "def _fingerprints(seeds)", "d": ""}, {"n": "species_count", "k": "method", "l": 118, "s": "def species_count(self)", "d": ""}, {"n": "step", "k": "method", "l": 121, "s": "def step(self)", "d": ""}, {"n": "_complete", "k": "method", "l": 136, "s": "def _complete(self, idx)", "d": ""}, {"n": "_elite_pool", "k": "method", "l": 161, "s": "def _elite_pool(self, k)", "d": ""}, {"n": "_breed", "k": "method", "l": 171, "s": "def _breed(self, idx)", "d": ""}, {"n": "_mutate", "k": "method", "l": 200, "s": "def _mutate(self, i)", "d": ""}, {"n": "resize", "k": "method", "l": 228, "s": "def resize(self, n)", "d": ""}, {"n": "snapshot", "k": "method", "l": 265, "s": "def snapshot(self)", "d": ""}]}, {"id": "file:srcad/formal.py", "f": "srcad/formal.py", "l": "formal.py", "g": 2, "c": "hsl(285, 59%, 58%)", "ly": "utility", "lg": "py", "r": 0.050752, "rp": 5, "fd": 0, "d": "Pure-Python reference semantics, translatable to Lean by TestMe.", "a": 2.22671, "p": [0.14745, -0.74074, -0.65541], "src": "\"\"\"Pure-Python reference semantics, translatable to Lean by TestMe.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef gate_nand(a: int, b: int) -\u003e int:\n    if a == 1 and b == 1:\n        return 0\n    return 1\n\n\ndef gate_xor(a: int, b: int) -\u003e int:\n    return (a + b) % 2\n\n\ndef parity3(a: int, b: int, c: int) -\u003e int:\n    return (a + b + c) % 2\n\n\ndef cell5(cells: list[int], r: int, c: int) -\u003e int:\n    if r \u003e= 0 and r \u003c 5 and c \u003e= 0 and c \u003c 5:\n        return cells[r * 5 + c]\n    return 0\n\n\ndef next_cell5(cells: list[int], r: int, c: int) -\u003e int:\n    n = (\n        cell5(cells, r - 1, c - 1) + cell5(cells, r - 1, c) + cell5(cells, r - 1, c + 1)\n        + cell5(cells, r, c - 1) + cell5(cells, r, c + 1)\n        + cell5(cells, r + 1, c - 1) + cell5(cells, r + 1, c) + cell5(cells, r + 1, c + 1)\n    )\n    if n == 3 or (cells[r * 5 + c] == 1 and n == 2):\n        return 1\n    return 0\n\n\ndef life_step_5x5(cells: list[int]) -\u003e list[int]:\n    return [\n        next_cell5(cells, 0, 0), next_cell5(cells, 0, 1), next_cell5(cells, 0, 2), next_cell5(cells, 0, 3), next_cell5(cells, 0, 4),\n        next_cell5(cells, 1, 0), next_cell5(cells, 1, 1), next_cell5(cells, 1, 2), next_cell5(cells, 1, 3), next_cell5(cells, 1, 4),\n        next_cell5(cells, 2, 0), next_cell5(cells, 2, 1), next_cell5(cells, 2, 2), next_cell5(cells, 2, 3), next_cell5(cells, 2, 4),\n        next_cell5(cells, 3, 0), next_cell5(cells, 3, 1), next_cell5(cells, 3, 2), next_cell5(cells, 3, 3), next_cell5(cells, 3, 4),\n        next_cell5(cells, 4, 0), next_cell5(cells, 4, 1), next_cell5(cells, 4, 2), next_cell5(cells, 4, 3), next_cell5(cells, 4, 4),\n    ]\n\n\ndef life_step2_5x5(cells: list[int]) -\u003e list[int]:\n    return life_step_5x5(life_step_5x5(cells))", "src_lines": 48, "src_cut": 0, "src_why": "", "syms": [{"n": "gate_nand", "k": "function", "l": 6, "s": "def gate_nand(a, b)", "d": ""}, {"n": "gate_xor", "k": "function", "l": 12, "s": "def gate_xor(a, b)", "d": ""}, {"n": "parity3", "k": "function", "l": 16, "s": "def parity3(a, b, c)", "d": ""}, {"n": "cell5", "k": "function", "l": 20, "s": "def cell5(cells, r, c)", "d": ""}, {"n": "next_cell5", "k": "function", "l": 26, "s": "def next_cell5(cells, r, c)", "d": ""}, {"n": "life_step_5x5", "k": "function", "l": 37, "s": "def life_step_5x5(cells)", "d": ""}, {"n": "life_step2_5x5", "k": "function", "l": 47, "s": "def life_step2_5x5(cells)", "d": ""}]}, {"id": "file:srcad/functional.py", "f": "srcad/functional.py", "l": "functional.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "utility", "lg": "py", "r": 0.055486, "rp": 4, "fd": 0, "d": "Functional probing: does an emergent configuration implement a known gate?", "a": -0.78224, "p": [-0.54785, -0.51852, -0.65651], "src": "\"\"\"Functional probing: does an emergent configuration implement a known gate?\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\n\nfrom . import verifier\n\n\nclass FunctionalProbe:\n    def __init__(\n        self,\n        specs=(\"and\", \"or\", \"xor\", \"nand\", \"nor\", \"xnor\"),\n        settle: int = 32,\n        settle_delta: int = 8,\n        margin: int = 6,\n        port_size: int = 5,\n        decoy_shift: int | None = None,\n    ):\n        self.specs = tuple(specs)\n        self.settle = int(settle)\n        self.settle_delta = int(settle_delta)\n        self.margin = int(margin)\n        self.port_size = int(port_size)\n        self.decoy_shift = int(\n            decoy_shift if decoy_shift is not None else port_size + 14\n        )\n\n    def architecture(self, shape, settle=None, out_shift: int = 0):\n        h, w = [int(v) for v in shape]\n        ps, m = self.port_size, self.margin\n        settle = self.settle if settle is None else int(settle)\n        ports = {}\n        for i, name in enumerate((\"in_a\", \"in_b\")):\n            ports[name] = {\"region\": [m + i * (ps + 2), m, ps, ps], \"bits\": 1}\n        ports[\"out\"] = {\n            \"region\": [m, max(m, w - m - ps - int(out_shift)), ps, ps],\n            \"decode\": \"parity\",\n        }\n        return {\n            \"base_generation\": 0,\n            \"settle\": settle,\n            \"input_order\": [\"in_a\", \"in_b\"],\n            \"ports\": ports,\n            \"inject\": {\"pattern\": [[1]], \"spacing\": ps + 1},\n        }\n\n    def evaluate(self, seed):\n        seed = np.asarray(seed, dtype=bool)\n        rep = verifier.GridReplayer(seed)\n        observations = {}\n        for settle in (self.settle, self.settle + self.settle_delta):\n            for label, shift in ((\"primary\", 0), (\"decoy\", self.decoy_shift)):\n                outs = {}\n                for value in range(4):\n                    bits = [(value \u003e\u003e 1) & 1, value & 1]\n                    arch = self.architecture(seed.shape, settle=settle, out_shift=shift)\n                    run = verifier.run_program(rep, arch, bits)\n                    outs[tuple(bits)] = next(iter(run[\"outputs\"].values()), None)\n                observations[(settle, label)] = outs\n\n        findings = []\n        for spec in self.specs:\n            fn = verifier.SPECS[spec]\n\n            def matches(outs, fn=fn):\n                return all(\n                    outs[bits] == int(fn(list(bits))) for bits in outs\n                )\n\n            settles = (self.settle, self.settle + self.settle_delta)\n            primary = all(\n                matches(observations[(s, \"primary\")]) for s in settles\n            )\n            ambiguous = any(\n                matches(observations[(s, \"decoy\")]) for s in settles\n            )\n            findings.append({\n                \"spec\": spec,\n                \"passed\": bool(primary and not ambiguous),\n                \"primary_pass\": bool(primary),\n                \"ambiguous\": bool(ambiguous),\n                \"p_chance\": 2.0 ** -(2 * 4),\n                \"observations\": {\n                    f\"{s}:{label}\": {\n                        f\"{b[0]}{b[1]}\": v for b, v in outs.items()\n                    }\n                    for (s, label), outs in observations.items()\n                },\n            })\n        return findings", "src_lines": 91, "src_cut": 0, "src_why": "", "syms": [{"n": "FunctionalProbe", "k": "class", "l": 10, "s": "class FunctionalProbe", "d": ""}, {"n": "__init__", "k": "method", "l": 11, "s": "def __init__(self, specs, settle, settle_delta, margin, port_size, decoy_shift)", "d": ""}, {"n": "architecture", "k": "method", "l": 29, "s": "def architecture(self, shape, settle, out_shift)", "d": ""}, {"n": "evaluate", "k": "method", "l": 48, "s": "def evaluate(self, seed)", "d": ""}, {"n": "matches", "k": "function", "l": 66, "s": "def matches(outs, fn)", "d": ""}]}, {"id": "file:srcad/metrics.py", "f": "srcad/metrics.py", "l": "metrics.py", "g": 3, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "Crystallization metrics over Game of Life configurations.", "a": 2.94262, "p": [0.67965, 0.59259, -0.43234], "src": "\"\"\"Crystallization metrics over Game of Life configurations.\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\n\n\ndef _as_batch(grid):\n    g = np.asarray(grid, dtype=bool)\n    return g[None] if g.ndim == 2 else g\n\n\ndef alive_fraction(grid):\n    return _as_batch(grid).mean(axis=(1, 2))\n\n\ndef change_fraction(a, b):\n    a = np.asarray(a, dtype=bool)\n    b = np.asarray(b, dtype=bool)\n    return np.mean(a != b, axis=(-2, -1)).astype(float)\n\n\ndef block_entropy(grid, block: int = 8):\n    g = _as_batch(grid)\n    n, h, w = g.shape\n    hb, wb = h // block, w // block\n    if hb == 0 or wb == 0:\n        return np.zeros(n)\n    trimmed = g[:, : hb * block, : wb * block]\n    occ = trimmed.reshape(n, hb, block, wb, block).mean(axis=(2, 4))\n    occ = np.clip(occ, 0.0, 1.0)\n    with np.errstate(divide=\"ignore\", invalid=\"ignore\"):\n        ent = -(occ * np.log2(occ) + (1 - occ) * np.log2(1 - occ))\n    return np.nan_to_num(ent).mean(axis=(1, 2))\n\n\ndef spatial_coherence(grid):\n    g = _as_batch(grid).astype(np.float32)\n    neigh = (\n        np.roll(g, 1, axis=1) + np.roll(g, -1, axis=1)\n        + np.roll(g, 1, axis=2) + np.roll(g, -1, axis=2)\n    ) / 4.0\n    alive = g.sum(axis=(1, 2))\n    joint = (g * neigh).sum(axis=(1, 2))\n    return joint / np.maximum(alive, 1.0)\n\n\ndef crystallization(\n    alive,\n    delta,\n    entropy,\n    coherence,\n    alive_target: float = 0.15,\n    alive_width: float = 0.15,\n    entropy_target: float = 0.35,\n    entropy_width: float = 0.3,\n):\n    alive = np.asarray(alive, dtype=float)\n    delta = np.asarray(delta, dtype=float)\n    entropy = np.asarray(entropy, dtype=float)\n    coherence = np.asarray(coherence, dtype=float)\n    alive_term = np.exp(-((alive - alive_target) / alive_width) ** 2)\n    stability_term = np.exp(-delta / 0.02)\n    entropy_term = np.exp(-((entropy - entropy_target) / entropy_width) ** 2)\n    coherence_term = np.clip(coherence, 0.0, 1.0)\n    return (\n        0.3 * alive_term\n        + 0.3 * stability_term\n        + 0.2 * entropy_term\n        + 0.2 * coherence_term\n    )\n\n\ndef summarize(grid, prev=None, block: int = 8):\n    g = _as_batch(grid)\n    alive = alive_fraction(g)\n    entropy = block_entropy(g, block)\n    coherence = spatial_coherence(g)\n    delta = np.zeros(len(g)) if prev is None else change_fraction(prev, g)\n    score = crystallization(alive, delta, entropy, coherence)\n    return {\n        \"alive\": alive,\n        \"delta\": delta,\n        \"entropy\": entropy,\n        \"coherence\": coherence,\n        \"score\": score,\n    }", "src_lines": 87, "src_cut": 0, "src_why": "", "syms": [{"n": "_as_batch", "k": "function", "l": 8, "s": "def _as_batch(grid)", "d": ""}, {"n": "alive_fraction", "k": "function", "l": 13, "s": "def alive_fraction(grid)", "d": ""}, {"n": "change_fraction", "k": "function", "l": 17, "s": "def change_fraction(a, b)", "d": ""}, {"n": "block_entropy", "k": "function", "l": 23, "s": "def block_entropy(grid, block)", "d": ""}, {"n": "spatial_coherence", "k": "function", "l": 37, "s": "def spatial_coherence(grid)", "d": ""}, {"n": "crystallization", "k": "function", "l": 48, "s": "def crystallization(alive, delta, entropy, coherence, alive_target, alive_width...", "d": ""}, {"n": "summarize", "k": "function", "l": 74, "s": "def summarize(grid, prev, block)", "d": ""}]}, {"id": "file:srcad/recorder.py", "f": "srcad/recorder.py", "l": "recorder.py", "g": 1, "c": "hsl(314, 62%, 66%)", "ly": "utility", "lg": "py", "r": 0.046005, "rp": 6, "fd": 0, "d": "Records a candidate evolution into an SRR ROM.", "a": 0.38428, "p": [-0.88284, 0.2963, 0.36442], "src": "\"\"\"Records a candidate evolution into an SRR ROM.\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections import deque\n\nimport numpy as np\n\nfrom . import conway, metrics\nfrom .rom import ROMWriter\n\ntry:\n    from scipy import ndimage\nexcept Exception:\n    ndimage = None\n\n\nclass BasicEventDetector:\n    def __init__(self, interval: int = 25, history: int = 8,\n                 quiet_delta: float = 0.0005):\n        self.interval = int(interval)\n        self.recent = deque(maxlen=int(history))\n        self.quiet_delta = float(quiet_delta)\n        self.quiet = 0\n        self.last_objects = None\n        self.stable = 0\n        self.settled = False\n\n    def __call__(self, gen, grid, prev, row):\n        events = []\n        alive = float(row[\"alive\"])\n        delta = float(row[\"delta\"])\n        if delta \u003c= self.quiet_delta and alive \u003e 0:\n            self.quiet += 1\n        else:\n            self.quiet = 0\n        if self.quiet == 4:\n            events.append((\"crystallized\", {\"alive\": alive, \"delta\": delta}))\n        if alive == 0.0:\n            events.append((\"extinct\", {}))\n        for k, old in enumerate(self.recent, start=1):\n            if old.shape == grid.shape and np.array_equal(old, grid):\n                events.append((\"periodic\", {\"period\": k * self.interval}))\n                break\n        self.recent.appendleft(np.asarray(grid, dtype=bool).copy())\n        if ndimage is not None:\n            _, count = ndimage.label(np.asarray(grid, dtype=bool))\n            count = int(count)\n            if (\n                self.last_objects\n                and abs(count - self.last_objects)\n                \u003e= max(2, self.last_objects // 5)\n            ):\n                events.append(\n                    (\"objects\", {\"count\": count, \"previous\": self.last_objects})\n                )\n            if count and count == self.last_objects:\n                self.stable += 1\n                if self.stable == 4 and not self.settled:\n                    events.append((\"objects_settled\", {\"count\": count}))\n                    self.settled = True\n            else:\n                self.stable = 0\n                self.settled = False\n            self.last_objects = count\n        return events\n\n\ndef record_candidate(\n    path,\n    seed,\n    generations: int,\n    checkpoint_interval: int = 50,\n    discovery: dict | None = None,\n    architecture: dict | None = None,\n    validation: dict | None = None,\n    event_interval: int = 25,\n    engine_meta: dict | None = None,\n    wrap: bool = False,\n):\n    seed = np.asarray(seed, dtype=bool)\n    h, w = seed.shape\n    engine = {\n        \"automaton\": \"Conway\",\n        \"rules\": \"B3/S23\",\n        \"boundary\": \"periodic\" if wrap else \"fixed\",\n        \"width\": int(w),\n        \"height\": int(h),\n        \"checkpoint_interval\": int(checkpoint_interval),\n        \"event_interval\": int(event_interval),\n        \"update\": \"synchronous\",\n    }\n    if engine_meta:\n        engine.update(engine_meta)\n\n    writer = ROMWriter(path, engine)\n    writer.set_seed(seed)\n    writer.add_checkpoint(0, seed)\n    detector = BasicEventDetector(interval=event_interval)\n\n    grid = seed.copy()\n    prev = grid.copy()\n    for gen in range(1, int(generations) + 1):\n        grid = conway.step(grid, wrap=wrap)\n        m = metrics.summarize(grid, prev)\n        row = {\n            \"alive\": float(m[\"alive\"][0]),\n            \"delta\": float(m[\"delta\"][0]),\n            \"entropy\": float(m[\"entropy\"][0]),\n            \"coherence\": float(m[\"coherence\"][0]),\n            \"score\": float(m[\"score\"][0]),\n        }\n        writer.add_metrics(gen, **row)\n        if gen % checkpoint_interval == 0:\n            writer.add_checkpoint(gen, grid)\n            for kind, data in detector(gen, grid, prev, row):\n                writer.add_event(gen, kind, **data)\n        prev = grid\n\n    last_gen = writer.checkpoints[-1][0] if writer.checkpoints else 0\n    if last_gen != int(generations):\n        writer.add_checkpoint(int(generations), grid)\n\n    writer.set_discovery(discovery)\n    if architecture is not None:\n        writer.set_architecture(architecture)\n    if validation is not None:\n        writer.set_validation(validation)\n    return writer.close()", "src_lines": 129, "src_cut": 0, "src_why": "", "syms": [{"n": "BasicEventDetector", "k": "class", "l": 18, "s": "class BasicEventDetector", "d": ""}, {"n": "__init__", "k": "method", "l": 19, "s": "def __init__(self, interval, history, quiet_delta)", "d": ""}, {"n": "__call__", "k": "method", "l": 29, "s": "def __call__(self, gen, grid, prev, row)", "d": ""}, {"n": "record_candidate", "k": "function", "l": 69, "s": "def record_candidate(path, seed, generations, checkpoint_interval, discovery...", "d": ""}]}, {"id": "file:srcad/replay.py", "f": "srcad/replay.py", "l": "replay.py", "g": 1, "c": "hsl(314, 62%, 66%)", "ly": "utility", "lg": "py", "r": 0.046003, "rp": 7, "fd": 0, "d": "Deterministic replay with seeking, plus branching execution sessions.", "a": 0.83489, "p": [-0.22198, 0.51852, 0.82575], "src": "\"\"\"Deterministic replay with seeking, plus branching execution sessions.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n\nfrom . import conway\nfrom .rom import ROM\n\n\nclass Replayer:\n    def __init__(self, rom: ROM):\n        self.rom = rom\n        self._gen = None\n        self._grid = None\n\n    def grid_at(self, gen: int):\n        gen = int(max(0, min(gen, self.rom.total_generations)))\n        if self._grid is not None and gen == self._gen:\n            return self._grid\n        if self._grid is not None and gen == self._gen + 1:\n            self._grid = conway.step(self._grid, wrap=self.rom.wrap)\n            self._gen = gen\n            return self._grid\n        base = max(g for g in self.rom.checkpoint_gens() if g \u003c= gen)\n        grid = self.rom.checkpoint_grid(base)\n        for _ in range(gen - base):\n            grid = conway.step(grid, wrap=self.rom.wrap)\n        self._gen, self._grid = gen, grid\n        return grid\n\n    def invalidate(self):\n        self._gen = None\n        self._grid = None\n\n\nclass ExecutionSession:\n    \"\"\"A branch off a ROM: inject a program and run it without touching evidence.\"\"\"\n\n    def __init__(self, replayer: Replayer, architecture: dict, base_gen: int | None = None):\n        self.replayer = replayer\n        self.architecture = architecture\n        self.base_gen = (\n            int(architecture.get(\"base_generation\", 0))\n            if base_gen is None\n            else int(base_gen)\n        )\n        self.grid = replayer.grid_at(self.base_gen).copy()\n        self.trace = []\n        self.program = None\n        self.outputs = None\n\n    def run(self, program: dict):\n        from . import verifier\n\n        self.program = program\n        bits = program.get(\"inputs\", [])\n        settle = program.get(\"settle\")\n        result = verifier.run_program(\n            self.replayer,\n            self.architecture,\n            bits,\n            settle=settle,\n            gen=self.base_gen,\n        )\n        self.grid = result[\"grid\"]\n        self.outputs = result[\"outputs\"]\n        self.trace.append({\n            \"program\": program.get(\"name\", \"anonymous\"),\n            \"inputs\": bits,\n            \"outputs\": self.outputs,\n            \"spec\": program.get(\"spec\"),\n            \"expected\": verifier.expected_output(program),\n        })\n        return self.trace[-1]\n\n    def save(self, path):\n        path = Path(path)\n        path.parent.mkdir(parents=True, exist_ok=True)\n        meta = {\n            \"base_generation\": self.base_gen,\n            \"architecture\": self.architecture,\n            \"program\": self.program,\n            \"outputs\": self.outputs,\n            \"trace\": self.trace,\n        }\n        path.with_suffix(\".json\").write_text(json.dumps(meta, indent=2))\n        np.save(path.with_suffix(\".grid.npy\"), self.grid)\n        return path", "src_lines": 92, "src_cut": 0, "src_why": "", "syms": [{"n": "Replayer", "k": "class", "l": 14, "s": "class Replayer", "d": ""}, {"n": "__init__", "k": "method", "l": 15, "s": "def __init__(self, rom)", "d": ""}, {"n": "grid_at", "k": "method", "l": 20, "s": "def grid_at(self, gen)", "d": ""}, {"n": "invalidate", "k": "method", "l": 35, "s": "def invalidate(self)", "d": ""}, {"n": "ExecutionSession", "k": "class", "l": 40, "s": "class ExecutionSession", "d": "A branch off a ROM: inject a program and run it without touching evidence."}, {"n": "__init__", "k": "method", "l": 43, "s": "def __init__(self, replayer, architecture, base_gen)", "d": ""}, {"n": "run", "k": "method", "l": 56, "s": "def run(self, program)", "d": ""}, {"n": "save", "k": "method", "l": 80, "s": "def save(self, path)", "d": ""}]}, {"id": "file:srcad/rom.py", "f": "srcad/rom.py", "l": "rom.py", "g": 1, "c": "hsl(314, 62%, 66%)", "ly": "utility", "lg": "py", "r": 0.128951, "rp": 1, "fd": 0, "d": "SRCAD Replay ROM (.srr): a zip container of scientific evidence.", "a": 0.60958, "p": [-0.57355, -0.07407, 0.81582], "src": "\"\"\"SRCAD Replay ROM (.srr): a zip container of scientific evidence.\"\"\"\n\nfrom __future__ import annotations\n\nimport csv\nimport hashlib\nimport io\nimport json\nimport zipfile\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nimport numpy as np\n\nFORMAT = \"SRCAD-ROM\"\nVERSION = \"0.1\"\n\n\ndef _sha(data: bytes) -\u003e str:\n    return hashlib.sha256(data).hexdigest()\n\n\ndef pack_grid(grid):\n    g = np.asarray(grid, dtype=np.uint8)\n    return np.packbits(g.reshape(-1)).tobytes(), [int(s) for s in g.shape]\n\n\ndef unpack_grid(data: bytes, shape):\n    raw = np.frombuffer(data, dtype=np.uint8)\n    n = int(np.prod(shape))\n    return np.unpackbits(raw)[:n].reshape(shape).astype(bool)\n\n\ndef _json_bytes(obj) -\u003e bytes:\n    return json.dumps(obj, indent=2, sort_keys=False).encode(\"utf-8\")\n\n\nclass ROMWriter:\n    def __init__(self, path, engine: dict):\n        self.path = Path(path)\n        self.engine = dict(engine)\n        self.seed_payload = None\n        self.seed_shape = None\n        self.checkpoints: list[tuple[int, bytes, list[int]]] = []\n        self.metric_rows: list[dict] = []\n        self.events: list[dict] = []\n        self.architecture = None\n        self.validation = None\n        self.discovery = None\n        self.total_generations = 0\n\n    def set_seed(self, grid):\n        self.seed_payload, self.seed_shape = pack_grid(grid)\n\n    def add_checkpoint(self, gen: int, grid):\n        payload, shape = pack_grid(grid)\n        self.checkpoints.append((int(gen), payload, shape))\n        self.total_generations = max(self.total_generations, int(gen))\n\n    def add_metrics(self, gen: int, alive: float, delta: float, entropy: float,\n                    coherence: float, score: float):\n        self.metric_rows.append({\n            \"gen\": int(gen),\n            \"alive\": float(alive),\n            \"delta\": float(delta),\n            \"entropy\": float(entropy),\n            \"coherence\": float(coherence),\n            \"score\": float(score),\n        })\n\n    def add_event(self, gen: int, kind: str, **data):\n        self.events.append({\"gen\": int(gen), \"kind\": kind, \"data\": data})\n\n    def set_architecture(self, architecture):\n        self.architecture = architecture\n\n    def set_validation(self, validation):\n        self.validation = validation\n\n    def set_discovery(self, discovery):\n        self.discovery = discovery\n\n    def close(self):\n        if self.seed_payload is None:\n            raise ValueError(\"ROM has no seed\")\n        self.path.parent.mkdir(parents=True, exist_ok=True)\n\n        blobs: dict[str, bytes] = {\"seed.bin\": self.seed_payload}\n        checkpoint_meta = []\n        for gen, payload, shape in self.checkpoints:\n            name = f\"checkpoints/gen_{gen:08d}.bin\"\n            blobs[name] = payload\n            checkpoint_meta.append({\n                \"gen\": gen,\n                \"name\": name,\n                \"shape\": shape,\n                \"sha256\": _sha(payload),\n            })\n\n        buf = io.StringIO()\n        writer = csv.DictWriter(\n            buf,\n            fieldnames=[\"gen\", \"alive\", \"delta\", \"entropy\", \"coherence\", \"score\"],\n        )\n        writer.writeheader()\n        for row in self.metric_rows:\n            writer.writerow(row)\n        text_files = {\n            \"metrics.csv\": buf.getvalue().encode(\"utf-8\"),\n            \"events.json\": _json_bytes(self.events),\n        }\n        if self.architecture is not None:\n            text_files[\"architecture.json\"] = _json_bytes(self.architecture)\n        if self.validation is not None:\n            text_files[\"validation.json\"] = _json_bytes(self.validation)\n        if self.discovery is not None:\n            text_files[\"discovery.json\"] = _json_bytes(self.discovery)\n\n        manifest = {\n            \"format\": FORMAT,\n            \"version\": VERSION,\n            \"created\": datetime.now(timezone.utc).isoformat(),\n            \"engine\": self.engine,\n            \"seed\": {\"shape\": self.seed_shape, \"encoding\": \"packbits\"},\n            \"total_generations\": self.total_generations,\n            \"checkpoints\": checkpoint_meta,\n            \"hashes\": {\n                name: _sha(payload) for name, payload in blobs.items()\n            } | {name: _sha(payload) for name, payload in text_files.items()},\n        }\n\n        with zipfile.ZipFile(self.path, \"w\", zipfile.ZIP_DEFLATED) as z:\n            z.writestr(\"manifest.json\", _json_bytes(manifest))\n            for name, payload in blobs.items():\n                z.writestr(name, payload)\n            for name, payload in text_files.items():\n                z.writestr(name, payload)\n        return self.path\n\n\nclass ROM:\n    def __init__(self, path, verify: bool = False):\n        self.path = Path(path)\n        with zipfile.ZipFile(self.path) as z:\n            self.files = {name: z.read(name) for name in z.namelist()}\n        self.manifest = json.loads(self.files[\"manifest.json\"])\n        if self.manifest.get(\"format\") != FORMAT:\n            raise ValueError(f\"not a {FORMAT} file: {self.path}\")\n        self.engine = self.manifest[\"engine\"]\n        self.seed_shape = self.manifest[\"seed\"][\"shape\"]\n        self.total_generations = int(self.manifest.get(\"total_generations\", 0))\n        self._checkpoints = {\n            int(c[\"gen\"]): c for c in self.manifest.get(\"checkpoints\", [])\n        }\n        self.events = json.loads(self.files.get(\"events.json\", b\"[]\"))\n        self.architecture = self._optional_json(\"architecture.json\")\n        self.validation = self._optional_json(\"validation.json\")\n        self.discovery = self._optional_json(\"discovery.json\")\n        self.metrics = self._parse_metrics()\n        self.metrics_by_gen = {int(row[\"gen\"]): row for row in self.metrics}\n        if verify:\n            self.verify_integrity()\n\n    def _optional_json(self, name):\n        if name in self.files:\n            return json.loads(self.files[name])\n        return None\n\n    def _parse_metrics(self):\n        text = self.files.get(\"metrics.csv\", b\"\").decode(\"utf-8\")\n        rows = []\n        for row in csv.DictReader(io.StringIO(text)):\n            rows.append({k: (int(v) if k == \"gen\" else float(v)) for k, v in row.items()})\n        return rows\n\n    @property\n    def width(self) -\u003e int:\n        return int(self.engine[\"width\"])\n\n    @property\n    def height(self) -\u003e int:\n        return int(self.engine[\"height\"])\n\n    @property\n    def wrap(self) -\u003e bool:\n        return self.engine.get(\"boundary\") == \"periodic\"\n\n    def verify_integrity(self) -\u003e bool:\n        hashes = self.manifest.get(\"hashes\", {})\n        for name, expected in hashes.items():\n            payload = self.files.get(name)\n            if payload is None or _sha(payload) != expected:\n                raise ValueError(f\"integrity check failed for {name}\")\n        return True\n\n    def seed(self):\n        return unpack_grid(self.files[\"seed.bin\"], self.seed_shape)\n\n    def checkpoint_gens(self):\n        return sorted(self._checkpoints)\n\n    def checkpoint_grid(self, gen: int):\n        meta = self._checkpoints[int(gen)]\n        return unpack_grid(self.files[meta[\"name\"]], meta[\"shape\"])\n\n    def has_checkpoint(self, gen: int) -\u003e bool:\n        return int(gen) in self._checkpoints", "src_lines": 207, "src_cut": 0, "src_why": "", "syms": [{"n": "_sha", "k": "function", "l": 19, "s": "def _sha(data)", "d": ""}, {"n": "pack_grid", "k": "function", "l": 23, "s": "def pack_grid(grid)", "d": ""}, {"n": "unpack_grid", "k": "function", "l": 28, "s": "def unpack_grid(data, shape)", "d": ""}, {"n": "_json_bytes", "k": "function", "l": 34, "s": "def _json_bytes(obj)", "d": ""}, {"n": "ROMWriter", "k": "class", "l": 38, "s": "class ROMWriter", "d": ""}, {"n": "__init__", "k": "method", "l": 39, "s": "def __init__(self, path, engine)", "d": ""}, {"n": "set_seed", "k": "method", "l": 52, "s": "def set_seed(self, grid)", "d": ""}, {"n": "add_checkpoint", "k": "method", "l": 55, "s": "def add_checkpoint(self, gen, grid)", "d": ""}, {"n": "add_metrics", "k": "method", "l": 60, "s": "def add_metrics(self, gen, alive, delta, entropy, coherence, score)", "d": ""}, {"n": "add_event", "k": "method", "l": 71, "s": "def add_event(self, gen, kind)", "d": ""}, {"n": "set_architecture", "k": "method", "l": 74, "s": "def set_architecture(self, architecture)", "d": ""}, {"n": "set_validation", "k": "method", "l": 77, "s": "def set_validation(self, validation)", "d": ""}, {"n": "set_discovery", "k": "method", "l": 80, "s": "def set_discovery(self, discovery)", "d": ""}, {"n": "close", "k": "method", "l": 83, "s": "def close(self)", "d": ""}, {"n": "ROM", "k": "class", "l": 141, "s": "class ROM", "d": ""}, {"n": "__init__", "k": "method", "l": 142, "s": "def __init__(self, path, verify)", "d": ""}, {"n": "_optional_json", "k": "method", "l": 164, "s": "def _optional_json(self, name)", "d": ""}, {"n": "_parse_metrics", "k": "method", "l": 169, "s": "def _parse_metrics(self)", "d": ""}, {"n": "width", "k": "method", "l": 177, "s": "def width(self)", "d": ""}, {"n": "height", "k": "method", "l": 181, "s": "def height(self)", "d": ""}, {"n": "wrap", "k": "method", "l": 185, "s": "def wrap(self)", "d": ""}, {"n": "verify_integrity", "k": "method", "l": 188, "s": "def verify_integrity(self)", "d": ""}, {"n": "seed", "k": "method", "l": 196, "s": "def seed(self)", "d": ""}, {"n": "checkpoint_gens", "k": "method", "l": 199, "s": "def checkpoint_gens(self)", "d": ""}, {"n": "checkpoint_grid", "k": "method", "l": 202, "s": "def checkpoint_grid(self, gen)", "d": ""}, {"n": "has_checkpoint", "k": "method", "l": 206, "s": "def has_checkpoint(self, gen)", "d": ""}]}, {"id": "file:srcad/verifier.py", "f": "srcad/verifier.py", "l": "verifier.py", "g": 3, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "External verification: the universe executes, an independent spec judges.", "a": 3.84383, "p": [0.97668, 0.0, -0.21472], "src": "\"\"\"External verification: the universe executes, an independent spec judges.\"\"\"\n\nfrom __future__ import annotations\n\nfrom types import SimpleNamespace\n\nimport numpy as np\n\nfrom . import conway\n\nSPECS = {\n    \"and\": lambda b: int(all(b)),\n    \"or\": lambda b: int(any(b)),\n    \"nand\": lambda b: int(not all(b)),\n    \"nor\": lambda b: int(not any(b)),\n    \"xor\": lambda b: int(sum(b) % 2),\n    \"xnor\": lambda b: int(not (sum(b) % 2)),\n    \"not\": lambda b: int(not b[0]),\n    \"wire\": lambda b: int(b[0]),\n    \"majority\": lambda b: int(sum(b) * 2 \u003e len(b)),\n}\n\n\nclass GridReplayer:\n    def __init__(self, grid, wrap: bool = False):\n        self.grid = np.asarray(grid, dtype=bool)\n        self.wrap = bool(wrap)\n        self.rom = SimpleNamespace(wrap=self.wrap)\n\n    def grid_at(self, gen: int):\n        return conway.evolve(self.grid, int(gen), wrap=self.wrap)\n\n\ndef decode_region(grid, region, mode: str = \"parity\"):\n    x, y, h, w = [int(v) for v in region]\n    block = np.asarray(grid, dtype=bool)[x:x + h, y:y + w]\n    count = int(block.sum())\n    if mode == \"parity\":\n        return count % 2\n    if mode == \"any\":\n        return int(count \u003e 0)\n    if mode == \"majority\":\n        return int(count * 2 \u003e block.size)\n    if mode == \"count\":\n        return count\n    raise ValueError(f\"unknown decode mode: {mode}\")\n\n\ndef inject_bits(grid, port, bits, pattern, spacing=None):\n    x, y, h, w = [int(v) for v in port[\"region\"]]\n    pattern = np.asarray(pattern, dtype=bool)\n    ph, pw = pattern.shape\n    spacing = int(\n        spacing or port.get(\"spacing\") or max(ph + 1, h // max(1, len(bits)))\n    )\n    for i, bit in enumerate(bits):\n        if not bit:\n            continue\n        gx = x + (w - pw) // 2\n        gy = y + i * spacing\n        conway.stamp(grid, pattern, gx, gy)\n\n\ndef run_program(replayer, architecture: dict, input_bits, settle=None, gen=None):\n    ports = architecture[\"ports\"]\n    settle = int(architecture.get(\"settle\", 40)) if settle is None else int(settle)\n    base_gen = (\n        int(architecture.get(\"base_generation\", 0)) if gen is None else int(gen)\n    )\n    grid = replayer.grid_at(base_gen).copy()\n    inject = architecture.get(\"inject\", {})\n    pattern = inject.get(\"pattern\", [[1]])\n    spacing = inject.get(\"spacing\")\n    order = architecture.get(\"input_order\") or sorted(\n        name for name in ports if name.startswith(\"in\")\n    )\n    bits = list(input_bits)\n    cursor = 0\n    for name in order:\n        width = int(ports[name].get(\"bits\", 1))\n        chunk = bits[cursor:cursor + width]\n        cursor += width\n        inject_bits(grid, ports[name], chunk, pattern, spacing=spacing)\n    for _ in range(settle):\n        grid = conway.step(grid, wrap=getattr(replayer.rom, \"wrap\", False))\n    outputs = {\n        name: decode_region(grid, port[\"region\"], port.get(\"decode\", \"parity\"))\n        for name, port in ports.items()\n        if name.startswith(\"out\")\n    }\n    return {\n        \"grid\": grid,\n        \"outputs\": outputs,\n        \"settle\": settle,\n        \"base_generation\": base_gen,\n    }\n\n\ndef expected_output(program: dict):\n    spec = program.get(\"spec\")\n    if spec is None:\n        return None\n    fn = SPECS.get(spec) if isinstance(spec, str) else None\n    if fn is None:\n        return None\n    return int(fn(program.get(\"inputs\", [])))\n\n\ndef truth_table(fn, nbits: int):\n    rows = []\n    for value in range(1 \u003c\u003c nbits):\n        bits = [(value \u003e\u003e (nbits - 1 - i)) & 1 for i in range(nbits)]\n        rows.append((bits, int(fn(bits))))\n    return rows\n\n\ndef verify_architecture(replayer, architecture: dict, spec: str, nbits: int,\n                        settle=None):\n    fn = SPECS[spec]\n    results = []\n    for bits, expected in truth_table(fn, nbits):\n        run = run_program(replayer, architecture, bits, settle=settle)\n        observed = next(iter(run[\"outputs\"].values()), None)\n        results.append({\n            \"inputs\": bits,\n            \"expected\": expected,\n            \"observed\": observed,\n            \"pass\": observed == expected,\n        })\n    return results\n\n\ndef glider_architecture(origin=(10, 10), travel: int = 8):\n    x, y = origin\n    pattern = conway.GLIDER\n    pad = 4 * travel + 4\n    evolved = conway.evolve(np.pad(pattern, pad), 4 * travel)\n    coords = np.argwhere(evolved)\n    r0, c0 = coords.min(axis=0) - pad\n    r1, c1 = coords.max(axis=0) - pad\n    eh, ew = int(r1 - r0 + 1), int(c1 - c0 + 1)\n    return {\n        \"base_generation\": 0,\n        \"settle\": 4 * travel,\n        \"input_order\": [\"in_a\"],\n        \"ports\": {\n            \"in_a\": {\"region\": [x, y, *pattern.shape], \"bits\": 1},\n            \"out\": {\n                \"region\": [x + int(r0), y + int(c0), eh, ew],\n                \"decode\": \"any\",\n            },\n        },\n        \"inject\": {\"pattern\": pattern.tolist(), \"spacing\": pattern.shape[0] + 2},\n    }\n\n\ndef selftest():\n    rep = GridReplayer(np.zeros((96, 96), dtype=bool))\n    arch = glider_architecture()\n    runs = []\n    for bit in (1, 0):\n        run = run_program(rep, arch, [bit])\n        observed = run[\"outputs\"][\"out\"]\n        runs.append({\"bit\": bit, \"output\": observed, \"pass\": observed == bit})\n    return runs", "src_lines": 165, "src_cut": 0, "src_why": "", "syms": [{"n": "GridReplayer", "k": "class", "l": 24, "s": "class GridReplayer", "d": ""}, {"n": "__init__", "k": "method", "l": 25, "s": "def __init__(self, grid, wrap)", "d": ""}, {"n": "grid_at", "k": "method", "l": 30, "s": "def grid_at(self, gen)", "d": ""}, {"n": "decode_region", "k": "function", "l": 34, "s": "def decode_region(grid, region, mode)", "d": ""}, {"n": "inject_bits", "k": "function", "l": 49, "s": "def inject_bits(grid, port, bits, pattern, spacing)", "d": ""}, {"n": "run_program", "k": "function", "l": 64, "s": "def run_program(replayer, architecture, input_bits, settle, gen)", "d": ""}, {"n": "expected_output", "k": "function", "l": 99, "s": "def expected_output(program)", "d": ""}, {"n": "truth_table", "k": "function", "l": 109, "s": "def truth_table(fn, nbits)", "d": ""}, {"n": "verify_architecture", "k": "function", "l": 117, "s": "def verify_architecture(replayer, architecture, spec, nbits, settle)", "d": ""}, {"n": "glider_architecture", "k": "function", "l": 133, "s": "def glider_architecture(origin, travel)", "d": ""}, {"n": "selftest", "k": "function", "l": 157, "s": "def selftest()", "d": ""}]}, {"id": "file:tests/test_conway.py", "f": "tests/test_conway.py", "l": "test_conway.py", "g": 2, "c": "hsl(285, 59%, 58%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 1.7761, "p": [0.74553, -0.22222, 0.62833], "src": "import numpy as np\n\nfrom srcad import conway\n\n\ndef test_block_still_life():\n    g = conway.BLOCK.copy()\n    assert np.array_equal(conway.step(g), g)\n\n\ndef test_blinker_period_two():\n    g = np.zeros((5, 5), dtype=bool)\n    g[2, 1:4] = True\n    nxt = conway.step(g)\n    assert not np.array_equal(nxt, g)\n    assert np.array_equal(conway.step(nxt), g)\n\n\ndef test_glider_translates():\n    g = np.zeros((12, 12), dtype=bool)\n    g[2:5, 2:5] = conway.GLIDER\n    out = conway.evolve(g, 4)\n    assert out.sum() == 5\n    r0, c0 = np.argwhere(g).min(axis=0)\n    r1, c1 = np.argwhere(out).min(axis=0)\n    assert (r1 - r0, c1 - c0) == (1, 1)\n\n\ndef test_batch_matches_single():\n    rng = np.random.default_rng(0)\n    batch = conway.batch_random(4, 16, 16, 0.3, rng)\n    stepped = conway.step(batch)\n    for i in range(4):\n        assert np.array_equal(stepped[i], conway.step(batch[i]))\n\n\ndef test_wrap_boundary_shape():\n    rng = np.random.default_rng(3)\n    g = conway.random_seed(10, 14, 0.4, rng)\n    out = conway.step(g, wrap=True)\n    assert out.shape == g.shape", "src_lines": 41, "src_cut": 0, "src_why": "", "syms": [{"n": "test_block_still_life", "k": "function", "l": 6, "s": "def test_block_still_life()", "d": ""}, {"n": "test_blinker_period_two", "k": "function", "l": 11, "s": "def test_blinker_period_two()", "d": ""}, {"n": "test_glider_translates", "k": "function", "l": 19, "s": "def test_glider_translates()", "d": ""}, {"n": "test_batch_matches_single", "k": "function", "l": 29, "s": "def test_batch_matches_single()", "d": ""}, {"n": "test_wrap_boundary_shape", "k": "function", "l": 37, "s": "def test_wrap_boundary_shape()", "d": ""}]}, {"id": "file:tests/test_discovery.py", "f": "tests/test_discovery.py", "l": "test_discovery.py", "g": 4, "c": "hsl(260, 59%, 60%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 4.10913, "p": [0.87252, 0.37037, 0.31864], "src": "from srcad.discovery import DiscoveryEngine\n\n\ndef test_engine_runs_and_archives():\n    engine = DiscoveryEngine(universes=4, height=24, width=24, horizon=8, seed=0)\n    for _ in range(8 * 6):\n        engine.step()\n    assert engine.evaluations \u003e= 4\n    assert len(engine.archive) \u003e= 1\n    assert engine.best_score \u003e 0\n    assert engine.best_seed is not None\n    assert engine.best_seed.shape == (24, 24)\n\n\ndef test_resize_keeps_consistency():\n    engine = DiscoveryEngine(universes=2, height=16, width=16, horizon=4, seed=1)\n    engine.resize(6)\n    assert engine.n == 6\n    assert engine.population.shape == (6, 16, 16)\n    assert engine.current_seed.shape == (6, 16, 16)\n    engine.resize(2)\n    assert engine.population.shape == (2, 16, 16)\n    assert engine.age.shape == (2,)", "src_lines": 23, "src_cut": 0, "src_why": "", "syms": [{"n": "test_engine_runs_and_archives", "k": "function", "l": 4, "s": "def test_engine_runs_and_archives()", "d": ""}, {"n": "test_resize_keeps_consistency", "k": "function", "l": 15, "s": "def test_resize_keeps_consistency()", "d": ""}]}, {"id": "file:tests/test_formal.py", "f": "tests/test_formal.py", "l": "test_formal.py", "g": 2, "c": "hsl(285, 59%, 58%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 2.45201, "p": [0.79831, -0.59259, 0.10741], "src": "import numpy as np\n\nfrom srcad import conway\nfrom srcad.formal import life_step2_5x5, life_step_5x5, parity3\n\n\ndef _flat(grid):\n    return [int(v) for row in grid for v in row]\n\n\ndef test_unrolled_life_matches_numpy_on_random_5x5():\n    rng = np.random.default_rng(42)\n    for _ in range(25):\n        grid = conway.random_seed(5, 5, 0.35, rng)\n        expected = conway.step(grid).reshape(-1).astype(int).tolist()\n        assert life_step_5x5(_flat(grid)) == expected\n\n\ndef test_unrolled_life_two_steps_matches_numpy():\n    rng = np.random.default_rng(7)\n    for _ in range(10):\n        grid = conway.random_seed(5, 5, 0.3, rng)\n        expected = conway.evolve(grid, 2).reshape(-1).astype(int).tolist()\n        assert life_step2_5x5(_flat(grid)) == expected\n\n\ndef test_parity3_matches_definition():\n    for a in (0, 1):\n        for b in (0, 1):\n            for c in (0, 1):\n                assert parity3(a, b, c) == (a + b + c) % 2", "src_lines": 31, "src_cut": 0, "src_why": "", "syms": [{"n": "_flat", "k": "function", "l": 7, "s": "def _flat(grid)", "d": ""}, {"n": "test_unrolled_life_matches_numpy_on_random_5x5", "k": "function", "l": 11, "s": "def test_unrolled_life_matches_numpy_on_random_5x5()", "d": ""}, {"n": "test_unrolled_life_two_steps_matches_numpy", "k": "function", "l": 19, "s": "def test_unrolled_life_two_steps_matches_numpy()", "d": ""}, {"n": "test_parity3_matches_definition", "k": "function", "l": 27, "s": "def test_parity3_matches_definition()", "d": ""}]}, {"id": "file:tests/test_found.py", "f": "tests/test_found.py", "l": "test_found.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": -0.55693, "p": [-0.73396, 0.66667, -0.12983], "src": "from types import SimpleNamespace\n\nimport numpy as np\n\nfrom app.live import _save_finding\nfrom app.player import _validation_badge\nfrom srcad.functional import FunctionalProbe\nfrom srcad.rom import ROM\n\n\ndef test_found_rom_roundtrip(tmp_path):\n    seed = np.zeros((32, 32), dtype=bool)\n    probe = FunctionalProbe(settle=4, settle_delta=2, port_size=3, margin=2)\n    finding = {\n        \"spec\": \"xor\",\n        \"passed\": True,\n        \"p_chance\": 2.0 ** -8,\n        \"observations\": {\"4:primary\": {\"00\": 0, \"01\": 1, \"10\": 1, \"11\": 0}},\n    }\n    engine = SimpleNamespace(horizon=8, evaluations=1, best_score=0.1, archive=[])\n    path = _save_finding(seed, finding, probe, engine, tmp_path)\n    assert path.exists()\n\n    rom = ROM(path, verify=True)\n    assert rom.validation[\"spec\"] == \"xor\"\n    assert rom.validation[\"passed\"] is True\n    assert rom.architecture[\"ports\"][\"out\"][\"region\"]\n    assert _validation_badge(rom.validation) == \"FOUND · XOR\"\n\n\ndef test_badges():\n    assert _validation_badge(None) is None\n    assert _validation_badge({\"spec\": \"and\", \"passed\": True}) == \"FOUND · AND\"\n    assert _validation_badge({\"spec\": \"and\", \"passed\": False}) is None\n    assert _validation_badge({\"level\": \"CPU\", \"passed\": True, \"cpu\": \"8086\"}) == \"FOUND · CPU 8086\"\n    assert _validation_badge({\"level\": \"CPU\", \"passed\": True}) == \"FOUND · CPU\"", "src_lines": 36, "src_cut": 0, "src_why": "", "syms": [{"n": "test_found_rom_roundtrip", "k": "function", "l": 11, "s": "def test_found_rom_roundtrip(tmp_path)", "d": ""}, {"n": "test_badges", "k": "function", "l": 31, "s": "def test_badges()", "d": ""}]}, {"id": "file:tests/test_functional.py", "f": "tests/test_functional.py", "l": "test_functional.py", "g": 0, "c": "hsl(118, 65%, 60%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": -1.23284, "p": [-0.86283, 0.07407, -0.50003], "src": "import numpy as np\n\nfrom srcad.functional import FunctionalProbe\n\n\ndef test_architecture_ports_inside_grid():\n    probe = FunctionalProbe(port_size=5, margin=4)\n    arch = probe.architecture((64, 80), settle=10)\n    for port in arch[\"ports\"].values():\n        x, y, h, w = port[\"region\"]\n        assert 0 \u003c= x and x + h \u003c= 64\n        assert 0 \u003c= y and y + w \u003c= 80\n    assert arch[\"settle\"] == 10\n    assert arch[\"input_order\"] == [\"in_a\", \"in_b\"]\n\n\ndef test_empty_seed_finds_nothing():\n    probe = FunctionalProbe(\n        specs=(\"and\", \"xor\"), settle=4, settle_delta=2, port_size=3, margin=2\n    )\n    findings = probe.evaluate(np.zeros((24, 24), dtype=bool))\n    assert len(findings) == 2\n    assert all(not f[\"passed\"] for f in findings)\n    assert all(f[\"p_chance\"] == 2.0 ** -8 for f in findings)", "src_lines": 24, "src_cut": 0, "src_why": "", "syms": [{"n": "test_architecture_ports_inside_grid", "k": "function", "l": 6, "s": "def test_architecture_ports_inside_grid()", "d": ""}, {"n": "test_empty_seed_finds_nothing", "k": "function", "l": 17, "s": "def test_empty_seed_finds_nothing()", "d": ""}]}, {"id": "file:tests/test_laws.py", "f": "tests/test_laws.py", "l": "test_laws.py", "g": 2, "c": "hsl(285, 59%, 58%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 2.67731, "p": [0.65842, -0.37037, -0.65522], "src": "import pytest\n\ntestme = pytest.importorskip(\"testme\")\nlaw = testme.law\n\nfrom srcad.formal import (\n    gate_nand,\n    gate_xor,\n    life_step2_5x5,\n    life_step_5x5,\n    parity3,\n)\n\n\ndef _flat(grid):\n    return [int(v) for row in grid for v in row]\n\n\ndef _literal(cells):\n    return \"[\" + \", \".join(str(v) for v in cells) + \"]\"\n\n\nEMPTY5 = _literal([0] * 25)\n\n_BLOCK = [[0] * 5 for _ in range(5)]\nfor _r in (1, 2):\n    for _c in (1, 2):\n        _BLOCK[_r][_c] = 1\nBLOCK5 = _literal(_flat(_BLOCK))\n\n_BLINKER = [[0] * 5 for _ in range(5)]\nfor _c in (1, 2, 3):\n    _BLINKER[2][_c] = 1\nBLINKER5 = _literal(_flat(_BLINKER))\n\n\n@law(requires=\"True\", ensures=f\"life_step_5x5({EMPTY5}) == {EMPTY5}\", proof=\"rfl\")\ndef test_empty_stays_empty() -\u003e None:\n    pass\n\n\n@law(requires=\"True\", ensures=f\"life_step_5x5({BLOCK5}) == {BLOCK5}\", proof=\"rfl\")\ndef test_block_is_still_life() -\u003e None:\n    pass\n\n\n@law(requires=\"True\", ensures=f\"life_step2_5x5({BLINKER5}) == {BLINKER5}\", proof=\"rfl\")\ndef test_blinker_period_two() -\u003e None:\n    pass\n\n\n@law(requires=\"True\", ensures=\"gate_nand(1, 1) == 0\", proof=\"rfl\")\ndef test_nand_11() -\u003e None:\n    pass\n\n\n@law(requires=\"True\", ensures=\"gate_nand(1, 0) == 1\", proof=\"rfl\")\ndef test_nand_10() -\u003e None:\n    pass\n\n\n@law(requires=\"True\", ensures=\"gate_xor(1, 1) == 0\", proof=\"rfl\")\ndef test_xor_11() -\u003e None:\n    pass\n\n\n@law(requires=\"True\", ensures=\"parity3(1, 0, 1) == 0\", proof=\"rfl\")\ndef test_parity3_odd_count() -\u003e None:\n    pass", "src_lines": 69, "src_cut": 0, "src_why": "", "syms": [{"n": "_flat", "k": "function", "l": 15, "s": "def _flat(grid)", "d": ""}, {"n": "_literal", "k": "function", "l": 19, "s": "def _literal(cells)", "d": ""}, {"n": "test_empty_stays_empty", "k": "function", "l": 38, "s": "def test_empty_stays_empty()", "d": ""}, {"n": "test_block_is_still_life", "k": "function", "l": 43, "s": "def test_block_is_still_life()", "d": ""}, {"n": "test_blinker_period_two", "k": "function", "l": 48, "s": "def test_blinker_period_two()", "d": ""}, {"n": "test_nand_11", "k": "function", "l": 53, "s": "def test_nand_11()", "d": ""}, {"n": "test_nand_10", "k": "function", "l": 58, "s": "def test_nand_10()", "d": ""}, {"n": "test_xor_11", "k": "function", "l": 63, "s": "def test_xor_11()", "d": ""}, {"n": "test_parity3_odd_count", "k": "function", "l": 68, "s": "def test_parity3_odd_count()", "d": ""}]}, {"id": "file:tests/test_rom.py", "f": "tests/test_rom.py", "l": "test_rom.py", "g": 1, "c": "hsl(314, 62%, 66%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 1.28549, "p": [-0.04138, -0.44444, 0.89485], "src": "import numpy as np\n\nfrom srcad import conway\nfrom srcad.replay import Replayer\nfrom srcad.rom import ROM, ROMWriter\n\n\ndef test_rom_roundtrip_and_replay(tmp_path):\n    rng = np.random.default_rng(1)\n    seed = conway.random_seed(32, 32, 0.3, rng)\n    writer = ROMWriter(\n        tmp_path / \"t.srr\",\n        {\n            \"automaton\": \"Conway\",\n            \"rules\": \"B3/S23\",\n            \"boundary\": \"fixed\",\n            \"width\": 32,\n            \"height\": 32,\n        },\n    )\n    writer.set_seed(seed)\n    writer.add_checkpoint(0, seed)\n    grid = seed.copy()\n    for gen in range(1, 21):\n        grid = conway.step(grid)\n        writer.add_metrics(\n            gen,\n            alive=float(grid.mean()),\n            delta=0.0,\n            entropy=0.0,\n            coherence=0.0,\n            score=0.0,\n        )\n        if gen % 10 == 0:\n            writer.add_checkpoint(gen, grid)\n    writer.add_event(10, \"crystallized\", alive=0.2)\n    writer.close()\n\n    rom = ROM(tmp_path / \"t.srr\", verify=True)\n    assert np.array_equal(rom.seed(), seed)\n    assert rom.total_generations == 20\n    assert rom.checkpoint_gens() == [0, 10, 20]\n    assert len(rom.events) == 1\n    assert len(rom.metrics) == 20\n\n    rep = Replayer(rom)\n    assert np.array_equal(rep.grid_at(20), conway.evolve(seed, 20))\n    assert np.array_equal(rep.grid_at(15), conway.evolve(seed, 15))\n    assert np.array_equal(rep.grid_at(11), conway.evolve(seed, 11))\n    assert np.array_equal(rep.grid_at(0), seed)\n\n\ndef test_rom_integrity_detects_corruption(tmp_path):\n    writer = ROMWriter(\n        tmp_path / \"c.srr\",\n        {\"automaton\": \"Conway\", \"rules\": \"B3/S23\", \"width\": 8, \"height\": 8},\n    )\n    writer.set_seed(np.zeros((8, 8), dtype=bool))\n    writer.add_checkpoint(0, np.zeros((8, 8), dtype=bool))\n    path = writer.close()\n    rom = ROM(path, verify=True)\n    assert rom.verify_integrity()", "src_lines": 62, "src_cut": 0, "src_why": "", "syms": [{"n": "test_rom_roundtrip_and_replay", "k": "function", "l": 8, "s": "def test_rom_roundtrip_and_replay(tmp_path)", "d": ""}, {"n": "test_rom_integrity_detects_corruption", "k": "function", "l": 53, "s": "def test_rom_integrity_detects_corruption(tmp_path)", "d": ""}]}, {"id": "file:tests/test_verifier.py", "f": "tests/test_verifier.py", "l": "test_verifier.py", "g": 2, "c": "hsl(285, 59%, 58%)", "ly": "testing", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 1.5508, "p": [0.24477, -0.96296, -0.11309], "src": "import numpy as np\n\nfrom srcad import verifier\n\n\ndef test_glider_wire_selftest():\n    runs = verifier.selftest()\n    assert all(r[\"pass\"] for r in runs), runs\n\n\ndef test_decode_region_modes():\n    g = np.zeros((10, 10), dtype=bool)\n    g[2, 2] = True\n    assert verifier.decode_region(g, [0, 0, 5, 5], \"parity\") == 1\n    assert verifier.decode_region(g, [0, 0, 5, 5], \"any\") == 1\n    assert verifier.decode_region(g, [0, 0, 5, 5], \"count\") == 1\n    assert verifier.decode_region(g, [6, 6, 2, 2], \"any\") == 0\n\n\ndef test_specs_truth_tables():\n    assert verifier.SPECS[\"nand\"]([1, 1]) == 0\n    assert verifier.SPECS[\"nand\"]([1, 0]) == 1\n    assert verifier.SPECS[\"xor\"]([1, 1]) == 0\n    assert verifier.SPECS[\"xor\"]([1, 0]) == 1", "src_lines": 24, "src_cut": 0, "src_why": "", "syms": [{"n": "test_glider_wire_selftest", "k": "function", "l": 6, "s": "def test_glider_wire_selftest()", "d": ""}, {"n": "test_decode_region_modes", "k": "function", "l": 11, "s": "def test_decode_region_modes()", "d": ""}, {"n": "test_specs_truth_tables", "k": "function", "l": 20, "s": "def test_specs_truth_tables()", "d": ""}]}, {"id": "file:verify.py", "f": "verify.py", "l": "verify.py", "g": 1, "c": "hsl(314, 62%, 66%)", "ly": "utility", "lg": "py", "r": 0.022308, "rp": 12, "fd": 0, "d": "", "a": 1.06019, "p": [-0.61183, -0.66667, 0.4257], "src": "import argparse\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n\nfrom srcad import verifier\nfrom srcad.replay import Replayer\nfrom srcad.recorder import record_candidate\nfrom srcad.rom import ROM\n\n\ndef main():\n    ap = argparse.ArgumentParser(description=\"External verification for SRCAD ROMs\")\n    ap.add_argument(\"--rom\", nargs=\"+\")\n    ap.add_argument(\"--architecture\")\n    ap.add_argument(\"--spec\", choices=sorted(verifier.SPECS))\n    ap.add_argument(\"--bits\", type=int, default=2)\n    ap.add_argument(\"--settle\", type=int, default=None)\n    ap.add_argument(\"--save\")\n    ap.add_argument(\"--selftest\", action=\"store_true\")\n    ap.add_argument(\n        \"--demo\",\n        metavar=\"DIR\",\n        help=\"create a glider-wire demo ROM and architecture JSON in DIR\",\n    )\n    args = ap.parse_args()\n\n    if args.demo:\n        out = Path(args.demo)\n        out.mkdir(parents=True, exist_ok=True)\n        arch = verifier.glider_architecture()\n        rom_path = out / \"glider_wire.srr\"\n        arch_path = out / \"glider_wire.json\"\n        record_candidate(\n            rom_path,\n            np.zeros((96, 96), dtype=bool),\n            generations=128,\n            checkpoint_interval=16,\n            architecture=arch,\n        )\n        arch_path.write_text(json.dumps(arch, indent=2))\n        print(rom_path)\n        print(arch_path)\n        return 0\n\n    if args.selftest:\n        runs = verifier.selftest()\n        print(json.dumps(runs, indent=2))\n        return 0 if all(r[\"pass\"] for r in runs) else 1\n\n    if not (args.rom and args.spec):\n        ap.error(\"--rom and --spec are required (or use --selftest)\")\n\n    rom_paths = [p for p in args.rom if str(p).endswith(\".srr\")]\n    if not rom_paths:\n        ap.error(\"no .srr file in --rom\")\n    rom = ROM(rom_paths[0], verify=True)\n    if args.architecture:\n        architecture = json.loads(Path(args.architecture).read_text())\n    elif rom.architecture:\n        architecture = rom.architecture\n    else:\n        ap.error(\"no architecture: pass --architecture or use a ROM with one embedded\")\n    results = verifier.verify_architecture(\n        Replayer(rom), architecture, args.spec, args.bits, settle=args.settle\n    )\n    summary = {\n        \"rom\": str(rom_paths[0]),\n        \"spec\": args.spec,\n        \"bits\": args.bits,\n        \"passed\": sum(r[\"pass\"] for r in results),\n        \"total\": len(results),\n        \"results\": results,\n    }\n    text = json.dumps(summary, indent=2)\n    print(text)\n    if args.save:\n        Path(args.save).write_text(text)\n    return 0 if summary[\"passed\"] == summary[\"total\"] else 1\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())", "src_lines": 84, "src_cut": 0, "src_why": "", "syms": [{"n": "main", "k": "function", "l": 13, "s": "def main()", "d": ""}]}], "groups": [{"k": "community:0", "l": "app", "c": "hsl(118, 65%, 60%)", "n": 8, "a0": -1.5708, "a1": 0.23163, "h2": [0.43124, -0.34136], "h3": [-0.4615, 0.02324, -0.29829], "u": [-0.83909, 0.04225, -0.54234]}, {"k": "community:2", "l": "srcad: rom", "c": "hsl(314, 62%, 66%)", "n": 5, "a0": 0.27163, "a1": 1.39814, "h2": [0.36919, 0.40767], "h3": [-0.31437, -0.04994, 0.44853], "u": [-0.57159, -0.0908, 0.8155]}, {"k": "community:1", "l": "srcad: formal", "c": "hsl(285, 59%, 58%)", "n": 6, "a0": 1.43814, "a1": 2.78996, "h2": [-0.28431, 0.47082], "h3": [0.33755, -0.43369, -0.02166], "u": [0.61374, -0.78853, -0.03938]}, {"k": "unassigned", "l": "unassigned", "c": "#4f8ef7", "n": 5, "a0": 2.82996, "a1": 3.95648, "h2": [-0.53268, -0.13694], "h3": [0.31997, 0.34711, -0.28219], "u": [0.58177, 0.63112, -0.51306]}, {"k": "community:3", "l": "srcad: discovery", "c": "hsl(260, 59%, 60%)", "n": 3, "a0": 3.99648, "a1": 4.67239, "h2": [-0.20296, -0.51118], "h3": [0.32114, 0.25639, 0.36556], "u": [0.58389, 0.46617, 0.66465]}], "edges": [[1, 4], [1, 10], [1, 12], [1, 14], [2, 1], [2, 3], [3, 4], [3, 15], [3, 16], [5, 10], [5, 14], [7, 2], [14, 16], [15, 16], [18, 8], [19, 10], [20, 8], [20, 11], [21, 1], [21, 3], [21, 12], [21, 16], [22, 12], [23, 11], [24, 8], [24, 15], [24, 16], [25, 8], [26, 8], [26, 14], [26, 15], [26, 16]]}</script>
+<script>
+readmenatorPayload("bundle-data",{}).then(function(__rmPayload){
+"use strict";
+const DATA=__rmPayload;
+const CFG={"mode": "2d", "beta": 0.85, "samples": 20, "edgeAlpha": 0.3, "dimAlpha": 0.035, "labelAllMax": 140, "labelTopN": 24, "labelMax": 26, "nodeMin": 2.0, "nodeMax": 7.0, "hitPx": 9.0, "rotateSpeed": 0.12, "perspective": 3.0, "depthFade": 0.7, "particles": 3, "revealMs": 1400, "glow": true, "glowSpread": 3.8, "glowAlpha": 0.55, "glowCurves": 300, "haloAlpha": 0.22, "stars": 500, "starColor": "#e2e8f0", "ambientParticles": 160, "flowTopN": 8, "listMax": 40, "searchResults": 8, "tipDocChars": 200, "dragPx": 4.0, "flyMs": 700, "srcEnabled": true, "srcLive": false, "srcChunk": 300, "srcContext": 3, "explorerHref": "graph-force.html", "unassignedKey": "unassigned", "groupColors": {"layer": {"utility": "#94a3b8", "presentation": "#22d3ee", "testing": "#fb923c"}, "language": {"py": "hsl(46, 64%, 67%)", "sh": "hsl(128, 64%, 67%)"}}};
+const NODES=DATA.nodes||[],GROUPS=DATA.groups||[],EDGES=DATA.edges||[];
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=$("c"),ctx=canvas.getContext("2d"),stage=$("stage");
+const S={view:CFG.mode==="3d"?"3d":"2d",beta:CFG.beta,color:"community",dir:"both",cross:false,rotate:!reduce,focus:-1,group:-1,key:null,hover:-1,hoverGroup:-1,yaw:0.7,pitch:-0.32,zoom:1,panX:0,panY:0,reveal:reduce?1:0,revealStart:0,w:0,h:0,dpr:1};
+const OUT=NODES.map(()=>[]),INN=NODES.map(()=>[]);
+EDGES.forEach((e,k)=>{OUT[e[0]].push(k);INN[e[1]].push(k);});
+const byId={};NODES.forEach((n,i)=>{byId[n.id]=i;});
+const groupByKey={};GROUPS.forEach((g,i)=>{groupByKey[g.k]=i;});
+const maxRank=Math.max(1e-9,...NODES.map(n=>n.r||0));
+const byRank=NODES.map((n,i)=>i).sort((a,b)=>(NODES[b].r-NODES[a].r)||(NODES[a].f<NODES[b].f?-1:1));
+const topSet=new Set(byRank.slice(0,CFG.labelTopN));
+let C2=[],C3=[],INK=null,proj=null,labelMargin=40;
+const INSIDE=EDGES.filter(e=>NODES[e[0]].g===NODES[e[1]].g).length;
+
+function mk(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=String(text);return el;}
+function clip(text,max){text=String(text||"");return text.length>max?text.slice(0,Math.max(1,max-1))+"…":text;}
+function base(path){const s=String(path||"");const i=s.lastIndexOf("/");return i>=0?s.slice(i+1):s;}
+function ink(){if(!INK){const cs=getComputedStyle(document.documentElement);const v=k=>cs.getPropertyValue(k).trim();INK={accent:v("--accent"),accent2:v("--accent2"),ink:v("--ink"),muted:v("--muted"),faint:v("--faint"),labelBg:v("--label-bg"),labelInk:v("--label-ink"),sphere:v("--sphere"),stage:v("--stage"),light:document.documentElement.getAttribute("data-theme")==="light"};}return INK;}
+function colorOf(i){const n=NODES[i];if(S.color==="layer")return (CFG.groupColors.layer||{})[n.ly]||n.c;if(S.color==="language")return (CFG.groupColors.language||{})[n.lg]||n.c;return n.c;}
+function keyOf(i){const n=NODES[i];return S.color==="layer"?n.ly:S.color==="language"?n.lg:String(n.g);}
+
+function bspline(ctrl,samples,dims){
+  const out=[];
+  if(ctrl.length<3){const a=ctrl[0],b=ctrl[ctrl.length-1];for(let k=0;k<=samples;k++)for(let d=0;d<dims;d++)out.push(a[d]+(b[d]-a[d])*k/samples);return out;}
+  const pts=[ctrl[0],ctrl[0]].concat(ctrl,[ctrl[ctrl.length-1],ctrl[ctrl.length-1]]);
+  const segs=pts.length-3,per=Math.max(2,Math.floor(samples/Math.max(1,segs)));
+  for(let s=0;s<segs;s++){
+    const p0=pts[s],p1=pts[s+1],p2=pts[s+2],p3=pts[s+3];
+    const last=s===segs-1?1:0;
+    for(let k=0;k<per+last;k++){
+      const t=k/per,t2=t*t,t3=t2*t;
+      const b0=(1-t)*(1-t)*(1-t)/6,b1=(3*t3-6*t2+4)/6,b2=(-3*t3+3*t2+3*t+1)/6,b3=t3/6;
+      for(let d=0;d<dims;d++)out.push(b0*p0[d]+b1*p1[d]+b2*p2[d]+b3*p3[d]);
+    }
+  }
+  return out;
+}
+function curve(la,lb,ga,gb,hub,root,dims){
+  let ctrl;
+  if(ga===gb){const h=hub(ga);const inner=[];for(let d=0;d<dims;d++)inner.push((h[d]+la[d]+lb[d])/3);ctrl=[la,inner,lb];}
+  else ctrl=[la,hub(ga),root,hub(gb),lb];
+  const m=ctrl.length-1,beta=Math.max(0,Math.min(1,S.beta));
+  const st=ctrl.map((p,j)=>{const q=[];for(let d=0;d<dims;d++)q.push(beta*p[d]+(1-beta)*(la[d]+j/m*(lb[d]-la[d])));return q;});
+  return new Float32Array(bspline(st,CFG.samples,dims));
+}
+function buildCurves(){
+  C2=EDGES.map(e=>{const a=NODES[e[0]],b=NODES[e[1]];return curve([Math.cos(a.a),Math.sin(a.a)],[Math.cos(b.a),Math.sin(b.a)],a.g,b.g,g=>GROUPS[g].h2,[0,0],2);});
+  C3=EDGES.map(e=>{const a=NODES[e[0]],b=NODES[e[1]];return curve(a.p,b.p,a.g,b.g,g=>GROUPS[g].h3,[0,0,0],3);});
+}
+
+function resize(){
+  const r=stage.getBoundingClientRect();S.dpr=window.devicePixelRatio||1;S.w=Math.max(1,r.width);S.h=Math.max(1,r.height);
+  canvas.width=Math.round(S.w*S.dpr);canvas.height=Math.round(S.h*S.dpr);
+  ctx.font="11px ui-monospace,Menlo,Consolas,monospace";
+  const showAll=NODES.length<=CFG.labelAllMax;
+  let widest=0;if(showAll)NODES.forEach(n=>{widest=Math.max(widest,ctx.measureText(clip(n.l,CFG.labelMax)).width);});
+  labelMargin=showAll?Math.min(widest+34,Math.min(S.w,S.h)*0.26):46;
+  draw();
+}
+function radius(){const fit=S.view==="2d"?1:Math.max(0.2,(CFG.perspective-1)/CFG.perspective);return Math.max(40,(Math.min(S.w,S.h)/2-(S.view==="2d"?labelMargin:28))*fit)*S.zoom;}
+function center(){return [S.w/2+S.panX,S.h/2+S.panY];}
+function makeProjector(){
+  const [cx,cy]=center(),R=radius();
+  if(S.view==="2d")return (x,y)=>[cx+x*R,cy+y*R,0,1];
+  const cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),f=CFG.perspective;
+  return (x,y,z)=>{const x1=x*cyw+z*syw,z1=-x*syw+z*cyw,y2=y*cp-z1*sp,z2=y*sp+z1*cp,s=f/(f+z2);return [cx+x1*R*s,cy+y2*R*s,z2,s];};
+}
+function depthAlpha(z){return S.view==="3d"?1-CFG.depthFade*(z+1)/2:1;}
+
+function focusState(){
+  const f=S.focus>=0?S.focus:S.hover;
+  if(f>=0)return {node:f};
+  const g=S.group>=0?S.group:S.hoverGroup;
+  if(g>=0)return {group:g};
+  if(S.key!=null)return {key:S.key};
+  return null;
+}
+function edgeState(k,fs){
+  const e=EDGES[k],a=NODES[e[0]],b=NODES[e[1]];
+  if(S.cross&&a.g===b.g)return 0;
+  if(!fs)return 2;
+  if(fs.node!=null){if(e[0]===fs.node&&S.dir!=="in")return 3;if(e[1]===fs.node&&S.dir!=="out")return 4;return 1;}
+  if(fs.group!=null){const sa=a.g===fs.group,sb=b.g===fs.group;if(sa&&sb)return S.dir==="both"?5:1;if(sa&&S.dir!=="in")return 3;if(sb&&S.dir!=="out")return 4;return 1;}
+  const ka=keyOf(e[0])===fs.key,kb=keyOf(e[1])===fs.key;
+  if((ka&&S.dir!=="in")||(kb&&S.dir!=="out"))return 5;
+  return 1;
+}
+function nodeLit(i,fs){
+  if(!fs)return true;
+  if(fs.node!=null){if(i===fs.node)return true;return OUT[fs.node].some(k=>EDGES[k][1]===i)||INN[fs.node].some(k=>EDGES[k][0]===i);}
+  if(fs.group!=null)return NODES[i].g===fs.group;
+  return keyOf(i)===fs.key;
+}
+
+function strokeCurve(pts,dims,prefix){
+  const n=pts.length/dims,stop=Math.max(2,Math.ceil(n*prefix));
+  let p=proj(pts[0],pts[1],dims===3?pts[2]:0);ctx.moveTo(p[0],p[1]);let zs=p[2];
+  for(let j=1;j<stop;j++){p=proj(pts[j*dims],pts[j*dims+1],dims===3?pts[j*dims+2]:0);ctx.lineTo(p[0],p[1]);zs+=p[2];}
+  return zs/stop;
+}
+function pointOn(pts,dims,t){
+  const n=pts.length/dims,f=t*(n-1),j=Math.min(n-2,Math.floor(f)),u=f-j;
+  const g=d=>pts[j*dims+d]+(pts[(j+1)*dims+d]-pts[j*dims+d])*u;
+  return proj(g(0),g(1),dims===3?g(2):0);
+}
+function draw(now){
+  if(!S.w)return;
+  const K=ink(),fs=focusState(),dims=S.view==="3d"?3:2,curves=dims===3?C3:C2;
+  proj=makeProjector();
+  ctx.setTransform(S.dpr,0,0,S.dpr,0,0);
+  ctx.clearRect(0,0,S.w,S.h);
+  const [cx,cy]=center(),R=radius();
+  const fx=CFG.glow&&!K.light;
+  if(fx&&dims===3)drawStars(now);
+  if(fx){
+    const halo=ctx.createRadialGradient(cx,cy,R*0.82,cx,cy,R*1.3);
+    halo.addColorStop(0,"rgba(0,0,0,0)");halo.addColorStop(0.42,K.accent);halo.addColorStop(0.62,K.accent2);halo.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=CFG.haloAlpha*(0.85+(reduce?0:0.15*Math.sin((now||0)/1400)));ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.3,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  if(dims===3){
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=K.sphere;ctx.globalAlpha=0.35;ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=K.sphere;ctx.lineWidth=1;
+    for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let s=0;s<=48;s++){const t=s/48*Math.PI*2,c=Math.cos(lat*Math.PI/180),p=proj(c*Math.cos(t),Math.sin(lat*Math.PI/180),c*Math.sin(t));if(s)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);}ctx.stroke();}
+  }
+  const prefix=S.reveal,order=[];
+  for(let k=0;k<EDGES.length;k++){const st=edgeState(k,fs);if(st)order.push([k,st]);}
+  const blend=!K.light;
+  ctx.lineCap="round";
+  const dimA=CFG.dimAlpha,baseA=CFG.edgeAlpha;
+  if(blend)ctx.globalCompositeOperation="lighter";
+  for(const [k,st] of order){
+    if(st>2)continue;
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    const a=(st===1?dimA:baseA*(fs?1:Math.min(1,0.55+60/Math.max(60,EDGES.length))))*depthAlpha(z);
+    ctx.strokeStyle=colorOf(EDGES[k][0]);ctx.globalAlpha=Math.max(0.01,a);ctx.lineWidth=1;ctx.stroke();
+  }
+  const lit=order.filter(o=>o[1]>2);
+  if(fx)for(const [k,st] of lit.slice(0,CFG.glowCurves)){
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    ctx.strokeStyle=st===3?K.accent:st===4?K.accent2:colorOf(EDGES[k][0]);
+    ctx.globalAlpha=0.16*depthAlpha(z);ctx.lineWidth=7;ctx.stroke();
+  }
+  for(const [k,st] of lit){
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    ctx.strokeStyle=st===3?K.accent:st===4?K.accent2:colorOf(EDGES[k][0]);
+    ctx.globalAlpha=Math.min(1,0.85*depthAlpha(z)+0.15);ctx.lineWidth=st===5?1.3:1.8;ctx.stroke();
+  }
+  if(fs&&!reduce&&CFG.particles>0&&S.reveal>=1){
+    const t0=(now||0)/1000;ctx.fillStyle=K.light?K.ink:"#ffffff";
+    lit.slice(0,400).forEach(([k],idx)=>{for(let p=0;p<CFG.particles;p++){const t=((t0*0.35)+p/CFG.particles+((k*0.6180339)%1))%1;const q=pointOn(curves[k],dims,t);ctx.globalAlpha=0.85*depthAlpha(q[2]);ctx.beginPath();ctx.arc(q[0],q[1],1.8,0,Math.PI*2);ctx.fill();}});
+  }
+  if(!fs&&!reduce&&CFG.ambientParticles>0&&S.reveal>=1){
+    const t0=(now||0)/1000;
+    AMBIENT.forEach((k,idx)=>{
+      if(!edgeState(k,fs))return;
+      const t=((t0*0.22)+((k*0.6180339)%1))%1,q=pointOn(curves[k],dims,t),a=Math.sin(Math.PI*t)*depthAlpha(q[2]);
+      ctx.fillStyle=colorOf(EDGES[k][0]);ctx.globalAlpha=0.9*a;ctx.beginPath();ctx.arc(q[0],q[1],1.9,0,Math.PI*2);ctx.fill();
+      if(fx){ctx.globalAlpha=0.5*a;ctx.drawImage(glowSprite(colorOf(EDGES[k][0])),q[0]-9,q[1]-9,18,18);}
+    });
+  }
+  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+  drawGroups(K,fs,cx,cy,R);
+  drawNodes(K,fs);
+  drawLabels(K,fs,cx,cy,R);
+  drawHud(order.length);
+}
+function drawGroups(K,fs,cx,cy,R){
+  if(S.view==="2d"){
+    GROUPS.forEach((g,i)=>{
+      const lit=!fs||(fs.group===i)||(fs.node!=null&&NODES[fs.node].g===i)||fs.key!=null;
+      ctx.beginPath();ctx.arc(cx,cy,R+7,g.a0,g.a1);ctx.strokeStyle=g.c;ctx.globalAlpha=lit?0.95:0.3;ctx.lineWidth=(S.hoverGroup===i||S.group===i)?7:4;ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+    if(NODES.length>CFG.labelAllMax){
+      ctx.font="600 11px ui-monospace,Menlo,Consolas,monospace";
+      GROUPS.forEach((g,i)=>{if(g.n<2&&S.group!==i)return;const mid=(g.a0+g.a1)/2,x=cx+(R+20)*Math.cos(mid),y=cy+(R+20)*Math.sin(mid);ctx.textAlign=Math.cos(mid)>=0?"left":"right";ctx.textBaseline="middle";ctx.fillStyle=g.c;ctx.globalAlpha=(!fs||fs.group===i)?0.95:0.4;ctx.fillText(clip(g.l,22)+" ("+g.n+")",x,y);});
+      ctx.globalAlpha=1;
+    }
+    return;
+  }
+  ctx.font="600 11px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  PLACED=[];
+  GROUPS.forEach((g,i)=>{
+    const p=proj(g.u[0]*1.08,g.u[1]*1.08,g.u[2]*1.08);if(p[2]>0.25)return;
+    if(g.n<2&&S.group!==i)return;
+    const lit=!fs||fs.group===i;
+    const text=clip(g.l,22),w=ctx.measureText(text).width+12;
+    const box=[p[0]-w/2,p[1]-9,p[0]+w/2,p[1]+9];
+    if(PLACED.some(b=>!(box[2]<b[0]||b[2]<box[0]||box[3]<b[1]||b[3]<box[1])))return;
+    PLACED.push(box);
+    ctx.globalAlpha=(lit?0.95:0.35)*depthAlpha(p[2]);
+    ctx.fillStyle=K.labelBg;ctx.fillRect(p[0]-w/2,p[1]-9,w,18);
+    ctx.strokeStyle=g.c;ctx.lineWidth=1;ctx.strokeRect(p[0]-w/2,p[1]-9,w,18);
+    ctx.fillStyle=g.c;ctx.fillText(text,p[0],p[1]);
+  });
+  ctx.globalAlpha=1;
+}
+const GLOW_SPRITES={};
+function glowSprite(col){
+  let c=GLOW_SPRITES[col];if(c)return c;
+  c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,col);g.addColorStop(0.25,col);g.addColorStop(1,"rgba(0,0,0,0)");
+  x.globalAlpha=0.9;x.fillStyle=g;x.fillRect(0,0,64,64);GLOW_SPRITES[col]=c;return c;
+}
+let STARS=null;
+function drawStars(now){
+  if(!STARS){let seed=7;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},N=CFG.stars;STARS=[];
+    for(let i=0;i<N;i++){const z=1-2*(i+0.5)/N,r=Math.sqrt(1-z*z),a=rnd()*2*Math.PI;STARS.push([r*Math.cos(a),r*Math.sin(a),z,0.2+0.8*rnd()*rnd(),rnd()*2*Math.PI,0.4+rnd()]);}}
+  const t=reduce?0:(now||0)/1000,cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),reach=0.75*Math.hypot(S.w,S.h);
+  ctx.save();ctx.fillStyle=CFG.starColor;
+  for(const s of STARS){
+    const x1=s[0]*cyw+s[2]*syw,z1=-s[0]*syw+s[2]*cyw,y2=s[1]*cp-z1*sp;if(s[1]*sp+z1*cp<=0)continue;
+    const x=S.w/2+x1*reach,y=S.h/2+y2*reach;if(x<0||x>S.w||y<0||y>S.h)continue;
+    ctx.globalAlpha=s[3]*(0.65+0.35*Math.sin(t*s[5]+s[4]));const d=s[3]>0.6?1.7:1;ctx.fillRect(x,y,d,d);
+  }
+  ctx.restore();
+}
+const AMBIENT=EDGES.map((e,k)=>k).filter(k=>NODES[EDGES[k][0]].g!==NODES[EDGES[k][1]].g).sort((a,b)=>(NODES[EDGES[b][1]].r+NODES[EDGES[b][0]].r)-(NODES[EDGES[a][1]].r+NODES[EDGES[a][0]].r)||a-b).slice(0,CFG.ambientParticles);
+function nodeRadius(i){return (CFG.nodeMin+(CFG.nodeMax-CFG.nodeMin)*Math.sqrt((NODES[i].r||0)/maxRank))*(S.view==="3d"?1:Math.min(1.6,Math.sqrt(S.zoom)));}
+function screenNodes(){
+  return NODES.map((n,i)=>{const p=S.view==="3d"?proj(n.p[0],n.p[1],n.p[2]):proj(Math.cos(n.a),Math.sin(n.a),0);return {i,x:p[0],y:p[1],z:p[2],s:p[3],r:nodeRadius(i)*(S.view==="3d"?p[3]:1)};});
+}
+let SCREEN=[],PLACED=[];
+function drawNodes(K,fs){
+  SCREEN=screenNodes();
+  const order=SCREEN.slice().sort((a,b)=>b.z-a.z);
+  for(const q of order){
+    const lit=nodeLit(q.i,fs);
+    if(lit&&CFG.glow&&!K.light){const gr=q.r*CFG.glowSpread*(q.i===S.focus||q.i===S.hover?1.5:1);ctx.globalCompositeOperation="lighter";ctx.globalAlpha=CFG.glowAlpha*depthAlpha(q.z);ctx.drawImage(glowSprite(colorOf(q.i)),q.x-gr,q.y-gr,gr*2,gr*2);ctx.globalCompositeOperation="source-over";}
+    ctx.globalAlpha=(lit?1:0.22)*depthAlpha(q.z);
+    ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fillStyle=colorOf(q.i);ctx.fill();
+    if(lit&&q.r>=3){ctx.beginPath();ctx.arc(q.x,q.y,q.r*0.4,0,Math.PI*2);ctx.fillStyle="#ffffff";ctx.globalAlpha*=0.75;ctx.fill();}
+    if(q.i===S.focus||q.i===S.hover){ctx.lineWidth=2;ctx.strokeStyle=K.ink;ctx.stroke();}
+  }
+  ctx.globalAlpha=1;
+}
+function labelSet(fs){
+  const set=new Set();
+  if(NODES.length<=CFG.labelAllMax&&S.view==="2d"){NODES.forEach((n,i)=>set.add(i));return set;}
+  topSet.forEach(i=>set.add(i));
+  if(fs&&fs.node!=null){set.add(fs.node);OUT[fs.node].forEach(k=>set.add(EDGES[k][1]));INN[fs.node].forEach(k=>set.add(EDGES[k][0]));}
+  if(S.hover>=0)set.add(S.hover);
+  return set;
+}
+function drawLabels(K,fs,cx,cy,R){
+  const set=labelSet(fs);
+  ctx.font="11px ui-monospace,Menlo,Consolas,monospace";ctx.textBaseline="middle";
+  if(S.view==="2d"){
+    set.forEach(i=>{
+      const n=NODES[i],a=n.a,flip=Math.cos(a)<0,lit=nodeLit(i,fs);
+      ctx.save();ctx.translate(cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a));ctx.rotate(flip?a+Math.PI:a);
+      ctx.textAlign=flip?"right":"left";ctx.globalAlpha=lit?(i===S.focus||i===S.hover?1:0.85):0.25;
+      ctx.fillStyle=(i===S.focus||i===S.hover)?K.ink:(lit&&fs?colorOf(i):K.labelInk);
+      ctx.fillText(clip(n.l,CFG.labelMax),0,0);ctx.restore();
+    });
+    ctx.globalAlpha=1;return;
+  }
+  const placed=PLACED.slice(),items=[];
+  set.forEach(i=>{const q=SCREEN[i];if(q.z>0.35&&i!==S.focus&&i!==S.hover)return;items.push(q);});
+  items.sort((a,b)=>((b.i===S.focus)-(a.i===S.focus))||(NODES[b.i].r-NODES[a.i].r));
+  for(const q of items){
+    const text=clip(NODES[q.i].l,CFG.labelMax),w=ctx.measureText(text).width+10,x=q.x+q.r+4,y=q.y;
+    const box=[x,y-8,x+w,y+8];
+    if(placed.some(b=>!(box[2]<b[0]||b[2]<box[0]||box[3]<b[1]||b[3]<box[1])))continue;
+    placed.push(box);
+    const lit=nodeLit(q.i,fs);
+    ctx.globalAlpha=(lit?0.95:0.35)*depthAlpha(q.z);
+    ctx.fillStyle=K.labelBg;ctx.fillRect(box[0],box[1],w,16);
+    ctx.fillStyle=(q.i===S.focus||q.i===S.hover)?K.ink:K.labelInk;ctx.textAlign="left";ctx.fillText(text,x+5,y);
+  }
+  ctx.globalAlpha=1;
+}
+function drawHud(visible){
+  const hud=$("hud");hud.textContent="";
+  const inside=INSIDE;
+  const add=(label,value)=>{const s=mk("span");s.append(mk("b",null,value)," "+label);hud.append(s);};
+  add("files",NODES.length);add("imports",EDGES.length);add("communities",GROUPS.filter(g=>g.k!==CFG.unassignedKey).length);
+  add("inside",inside);add("crossing",EDGES.length-inside);
+  if(visible!==EDGES.length)add("shown",visible);
+  hud.append(mk("span",null,S.view==="3d"?"drag rotates, wheel zooms":"drag pans, wheel zooms, click a file or arc"));
+}
+
+function hitNode(x,y){
+  let best=-1,bd=Infinity;
+  for(const q of SCREEN){const d=Math.hypot(q.x-x,q.y-y)-q.r;const lim=Math.max(CFG.hitPx,q.r);if(d<lim){const score=d+(S.view==="3d"?q.z*20:0);if(score<bd){bd=score;best=q.i;}}}
+  if(best<0&&S.view==="2d"){
+    const [cx,cy]=center(),R=radius(),r=Math.hypot(x-cx,y-cy);
+    if(r>R&&r<R+labelMargin){let ang=Math.atan2(y-cy,x-cx);let bestA=Infinity;NODES.forEach((n,i)=>{let d=Math.abs(Math.atan2(Math.sin(ang-n.a),Math.cos(ang-n.a)));if(d<bestA){bestA=d;best=i;}});const step=Math.PI*2/Math.max(1,NODES.length);if(bestA>Math.max(step,0.02)||r<R+12)best=-1;}
+  }
+  return best;
+}
+function hitGroup(x,y){
+  if(S.view==="2d"){
+    const [cx,cy]=center(),R=radius(),r=Math.hypot(x-cx,y-cy);
+    if(r<R+2||r>R+13)return -1;
+    let ang=Math.atan2(y-cy,x-cx);if(ang<-Math.PI/2)ang+=Math.PI*2;
+    return GROUPS.findIndex(g=>ang>=g.a0&&ang<=g.a1);
+  }
+  let best=-1,bd=24;
+  GROUPS.forEach((g,i)=>{const p=proj(g.u[0]*1.08,g.u[1]*1.08,g.u[2]*1.08);if(p[2]>0.25)return;const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i;}});
+  return best;
+}
+
+function tipFor(x,y,i,g){
+  const tip=$("tip");tip.textContent="";
+  if(i<0&&g<0){tip.style.display="none";return;}
+  if(i>=0){
+    const n=NODES[i];
+    tip.append(mk("b",null,n.l),mk("br"),mk("span","m",n.f),mk("br"));
+    tip.append(mk("span","m",GROUPS[n.g].l+"  |  "+n.ly+"  |  "+n.lg),mk("br"));
+    tip.append(mk("span","o",OUT[i].length+" imports"),"  ",mk("span","i",INN[i].length+" imported by"));
+    if(n.d){tip.append(mk("br"),mk("span",null,clip(n.d,CFG.tipDocChars)));}
+  }else{
+    const gr=GROUPS[g];tip.append(mk("b",null,gr.l),mk("br"),mk("span","m",gr.n+" files"));
+    const f=flowsOf(g);tip.append(mk("br"),mk("span","o",f.outTotal+" out"),"  ",mk("span","i",f.inTotal+" in"),"  ",mk("span","m",f.inside+" inside"));
+  }
+  tip.style.display="block";
+  const r=tip.getBoundingClientRect();
+  tip.style.left=Math.min(window.innerWidth-r.width-8,x+14)+"px";tip.style.top=Math.min(window.innerHeight-r.height-8,y+14)+"px";
+}
+function flowsOf(g){
+  const out={},inn={};let inside=0,outTotal=0,inTotal=0;
+  EDGES.forEach(e=>{const a=NODES[e[0]].g,b=NODES[e[1]].g;if(a===g&&b===g)inside++;else if(a===g){out[b]=(out[b]||0)+1;outTotal++;}else if(b===g){inn[a]=(inn[a]||0)+1;inTotal++;}});
+  const rank=o=>Object.keys(o).map(k=>[+k,o[k]]).sort((x,y)=>(y[1]-x[1])||(x[0]-y[0]));
+  return {out:rank(out),inn:rank(inn),inside,outTotal,inTotal};
+}
+
+function explorerLink(id,view3d){
+  if(!CFG.explorerHref)return null;
+  const a=mk("a",null,view3d?"Open in Force Graph 3D":"Open in Force Graph");
+  a.href=CFG.explorerHref+"#node="+encodeURIComponent(id)+(view3d?"&view=3d":"");
+  a.title="Jump to this file in the force-graph explorer";
+  return a;
+}
+const DEFINDEX={};NODES.forEach((n,i)=>{(n.syms||[]).forEach(s=>{if(!s.n)return;(DEFINDEX[s.n]=DEFINDEX[s.n]||[]).push({i,file:n.f,line:s.l,kind:s.k,sig:s.s||"",doc:s.d||""});});});
+const SRC_KW="break|case|catch|class|const|continue|def|delete|do|elif|else|enum|except|export|extends|finally|fn|for|from|function|if|impl|import|in|interface|let|match|mut|new|pass|pub|raise|record|return|self|static|struct|trait|try|type|typeof|var|void|while|with|yield|None|True|False|null|true|false|this|super|async|await|switch|default|namespace|using|public|private|protected|package";
+const SRC_RE=new RegExp("(/\\*[\\s\\S]*?\\*/|//[^\\n]*|#[^\\n]*)|(\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'|`(?:[^`\\\\]|\\\\.)*`)|\\b(\\d+(?:\\.\\d+)?)\\b|\\b("+SRC_KW+")\\b|\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|\\b([A-Za-z_][A-Za-z0-9_]*)","g");
+const SRC={open:false,file:-1,lines:[],job:0};
+function closeSource(){SRC.open=false;SRC.job++;$("src-viewer").classList.remove("open");$("src-scrim").classList.remove("open");$("src-viewer").setAttribute("aria-hidden","true");$("src-tip").style.display="none";}
+function openSource(i,opts){
+  opts=opts||{};
+  if(i<0||!NODES[i])return;
+  if(!CFG.srcEnabled)return;
+  const n=NODES[i],text=n.src||"";
+  SRC.open=true;SRC.file=i;SRC.job++;
+  const my=SRC.job;
+  $("src-viewer").classList.add("open");$("src-scrim").classList.add("open");$("src-viewer").setAttribute("aria-hidden","false");
+  $("src-title").textContent=n.f;$("src-lang").textContent=n.lg||"?";
+  const body=$("src-body");body.textContent="";
+  if(!text){
+    if(!CFG.srcEnabled){$("src-meta").textContent=n.f+" · source viewer disabled (privacy mode or SOURCEVIEW_ENABLED off)";return;}
+    const why=n.src_why||"";
+    if(why==="budget"){$("src-meta").textContent=n.f+" · cut by SOURCEVIEW budgets (raise [maps] sourceview_max_files / sourceview_max_total_chars in readmenator.toml, or in the Config modal, and rebuild)";return;}
+    if(why==="empty"){$("src-meta").textContent=n.f+" · file is empty";return;}
+    const stale=()=>{if(my===SRC.job&&SRC.open)$("src-meta").textContent=n.f+" · no embedded source (file added or changed after the last build; rebuild: readmenator . --rebuild, republish Pages with readmenator . pages)";};
+    if(CFG.srcLive&&location.protocol.indexOf("http")===0&&typeof fetch==="function"){
+      $("src-meta").textContent=n.f+" · loading live source…";
+      fetch("api/source?file="+encodeURIComponent(n.f)).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{
+        if(my!==SRC.job||!SRC.open)return;
+        if(d&&d.text){n.src=d.text;n.src_lines=d.lines||d.text.split("\n").length;n.src_cut=d.truncated?1:0;n.src_why="";openSource(i,opts);return;}
+        stale();
+      }).catch(stale);
+      return;
+    }
+    stale();return;
+  }
+  SRC.lines=text.split("\n");
+  const total=SRC.lines.length,shown=n.src_lines||total;
+  $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · loading…";
+  const chunk=Math.max(50,CFG.srcChunk||300);
+  let at=0;
+  const step=()=>{
+    if(my!==SRC.job||!SRC.open)return;
+    const frag=document.createDocumentFragment();
+    const end=Math.min(total,at+chunk);
+    for(let k=at;k<end;k++)frag.appendChild(srcLine(SRC.lines[k],k+1));
+    body.appendChild(frag);
+    at=end;
+    $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · "+Math.min(at,total)+"/"+total;
+    if(at<total){requestAnimationFrame(step);return;}
+    $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · "+Object.keys(DEFINDEX).length+" known symbols";
+    if(opts.line)revealLine(opts.line);
+  };
+  requestAnimationFrame(step);
+  if(!reduce)$("src-close").focus({preventScroll:true});
+}
+function srcLine(text,lineno){
+  const row=document.createElement("div");row.className="src-line";row.id="srcl-"+lineno;
+  const no=document.createElement("span");no.className="src-no";no.textContent=String(lineno);row.appendChild(no);
+  const code=document.createElement("span");code.className="src-code";
+  SRC_RE.lastIndex=0;let last=0,m;
+  const push=t=>{if(t)code.appendChild(document.createTextNode(t));};
+  while((m=SRC_RE.exec(text))){
+    if(m.index>last)push(text.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]){const s=document.createElement("span");s.className="tok-cm";s.textContent=tok;code.appendChild(s);}
+    else if(m[2]){const s=document.createElement("span");s.className="tok-str";s.textContent=tok;code.appendChild(s);}
+    else if(m[3]){const s=document.createElement("span");s.className="tok-num";s.textContent=tok;code.appendChild(s);}
+    else if(m[4]){const s=document.createElement("span");s.className="tok-kw";s.textContent=tok;code.appendChild(s);}
+    else if(m[5]){const s=document.createElement("span");s.className="tok-fn";s.textContent=tok;code.appendChild(s);}
+    else{const name=m[6]||tok;if(DEFINDEX[name]){const s=document.createElement("span");s.className="tok-sym";s.textContent=name;s.dataset.sym=name;s.title=name+" · Ctrl+Click to jump";code.appendChild(s);}else push(tok);}
+    last=m.index+tok.length;
+    if(!tok.length)SRC_RE.lastIndex++;
+  }
+  if(last<text.length)push(text.slice(last));
+  if(!code.childNodes.length)code.appendChild(document.createTextNode(text||" "));
+  row.appendChild(code);return row;
+}
+function revealLine(lineno){const el=document.getElementById("srcl-"+lineno);if(!el)return;document.querySelectorAll(".src-line.hl").forEach(e=>e.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({block:"center"});}
+function srcHover(name,cx,cy){
+  const tip=$("src-tip"),defs=DEFINDEX[name]||[];
+  if(!defs.length){tip.style.display="none";return;}
+  tip.textContent="";
+  const first=defs[0];
+  const head=document.createElement("div");head.appendChild(mk("b",null,name));head.appendChild(mk("span","m","  "+first.kind+" · L"+first.line));tip.appendChild(head);
+  tip.appendChild(mk("div","m",first.file));
+  if(first.sig)tip.appendChild(mk("code",null,clip(first.sig,220)));
+  if(first.doc)tip.appendChild(mk("div",null,clip(first.doc,220)));
+  if(defs.length>1)tip.appendChild(mk("div","m","+"+(defs.length-1)+" more · Ctrl+Click follows the first"));
+  else tip.appendChild(mk("div","m","Ctrl+Click to jump to L"+first.line));
+  tip.style.display="block";
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,cx+14))+"px";
+  tip.style.top=Math.max(8,Math.min(window.innerHeight-h-8,cy+14))+"px";
+}
+function srcFollow(name,fromI){
+  const defs=DEFINDEX[name]||[];
+  if(!defs.length)return;
+  const same=defs.find(d=>d.i===fromI);
+  if(same&&SRC.file===fromI){revealLine(same.line);return;}
+  const target=same||defs[0];
+  if(target.i!==SRC.file)openSource(target.i,{line:target.line});
+  else revealLine(target.line);
+  focusNode(target.i);
+}
+function nodeButton(i,extra){
+  const b=mk("button","nb");const dot=mk("i");dot.style.background=colorOf(i);
+  b.append(dot,mk("span",null,NODES[i].l),mk("em",null,extra!=null?extra:GROUPS[NODES[i].g].l));
+  b.title=NODES[i].f;b.addEventListener("click",()=>focusNode(i));return b;
+}
+function groupButton(g,count){
+  const b=mk("button","nb");const dot=mk("i");dot.style.background=GROUPS[g].c;
+  b.append(dot,mk("span",null,GROUPS[g].l),mk("em",null,String(count)));
+  b.addEventListener("click",()=>focusGroup(g));return b;
+}
+function listInto(panel,title,cls,items,render){
+  const sec=mk("div","sec");sec.append(mk("span",cls,title),mk("span",null,String(items.length)));panel.append(sec);
+  const list=mk("div","list");
+  items.slice(0,CFG.listMax).forEach(it=>list.append(render(it)));
+  if(items.length>CFG.listMax)list.append(mk("div","more","+"+(items.length-CFG.listMax)+" more"));
+  if(!items.length)list.append(mk("div","more","none"));
+  panel.append(list);
+}
+function renderPanel(){
+  const panel=$("panel");panel.textContent="";
+  if(S.focus>=0){
+    const i=S.focus,n=NODES[i];
+    const head=mk("div","p-head");const type=mk("div","type");const dot=mk("i");dot.style.background=colorOf(i);type.append(dot,"file");
+    head.append(type,mk("h2",null,n.l),mk("div","path",n.f));
+    const badges=mk("div","badges");const gb=mk("button","badge",GROUPS[n.g].l);gb.title="Focus this community";gb.addEventListener("click",()=>focusGroup(n.g));
+    badges.append(gb,mk("span","badge",n.ly),mk("span","badge",n.lg));if(n.fd)badges.append(mk("span","badge",n.fd+" findings"));
+    head.append(badges);panel.append(head);
+    const m=mk("div","metrics");[["#"+n.rp,"pagerank"],[OUT[i].length,"imports"],[INN[i].length,"used by"]].forEach(([v,l])=>{const c=mk("div","metric");c.append(mk("b",null,v),mk("span",null,l));m.append(c);});panel.append(m);
+    if(n.d)panel.append(mk("div","doc",n.d));
+    if(CFG.srcEnabled){const va=mk("div","actions");const vb=mk("button",null,"View");vb.className="btn-view";vb.title="Read this file with syntax colors ( S )";vb.addEventListener("click",()=>openSource(i,{}));va.append(vb);va.append(mk("span","badge",n.src_lines?n.src_lines+" lines":"no embedded text"));panel.append(va);}
+    if((n.syms||[]).length){const sec=mk("div","sec");sec.append(mk("span",null,"Symbols"),mk("span",null,String(n.syms.length)));panel.append(sec);const list=mk("div","list");n.syms.slice(0,CFG.listMax).forEach(s=>{const b=mk("button","nb");b.append(mk("span",null,s.k+" "+s.n),mk("em",null,"L"+s.l));b.title=(s.s||"")+(s.d?" · "+s.d:"");b.addEventListener("click",()=>openSource(i,{line:s.l}));list.append(b);});panel.append(list);}
+    const act=mk("div","actions");const l1=explorerLink(n.id,false),l2=explorerLink(n.id,true);if(l1)act.append(l1);if(l2)act.append(l2);if(act.childNodes.length)panel.append(act);
+    const outs=OUT[i].map(k=>EDGES[k][1]).sort((a,b)=>NODES[b].r-NODES[a].r);
+    const ins=INN[i].map(k=>EDGES[k][0]).sort((a,b)=>NODES[b].r-NODES[a].r);
+    listInto(panel,"Imports","o",outs,j=>nodeButton(j));
+    listInto(panel,"Imported by","i",ins,j=>nodeButton(j));
+    return;
+  }
+  if(S.group>=0){
+    const g=S.group,gr=GROUPS[g],f=flowsOf(g);
+    const head=mk("div","p-head");const type=mk("div","type");const dot=mk("i");dot.style.background=gr.c;type.append(dot,"community");
+    head.append(type,mk("h2",null,gr.l),mk("div","path",gr.n+" files"));panel.append(head);
+    const total=f.inside+f.outTotal+f.inTotal;
+    const m=mk("div","metrics");[[f.inside,"inside"],[f.outTotal,"out"],[f.inTotal,"in"]].forEach(([v,l])=>{const c=mk("div","metric");c.append(mk("b",null,v),mk("span",null,l));m.append(c);});panel.append(m);
+    panel.append(mk("div","doc","Cohesion "+(total?Math.round(100*f.inside/total):0)+"%: share of this community's wires that stay inside it. Cyan wires leave it, pink wires arrive."));
+    listInto(panel,"Imports from","o",f.out.slice(0,CFG.flowTopN),([h,c])=>groupButton(h,c));
+    listInto(panel,"Imported by","i",f.inn.slice(0,CFG.flowTopN),([h,c])=>groupButton(h,c));
+    const members=NODES.map((n,i)=>i).filter(i=>NODES[i].g===g).sort((a,b)=>NODES[b].r-NODES[a].r);
+    listInto(panel,"Files by pagerank",null,members,j=>nodeButton(j,"#"+NODES[j].rp));
+    return;
+  }
+  const intro=mk("div","intro");
+  intro.append(mk("h2",null,"Hierarchical edge bundling"));
+  intro.append(mk("p",null,"Every file sits on the rim, grouped into its community arc. Every resolved import is drawn as a curve routed through the community tree: wires that leave a community travel together, so thick bundles are the real seams between subsystems."));
+  intro.append(mk("p",null,"Hover a file to light its wires: cyan is what it imports, pink is what imports it. Click to pin it, click an arc or a legend row to focus a community. Beta 0 draws straight chords; 1 bundles fully. The sphere puts every community on its own cap of a globe."));
+  panel.append(intro);
+  const flows={};EDGES.forEach(e=>{const a=NODES[e[0]].g,b=NODES[e[1]].g;if(a!==b){const k=a+">"+b;flows[k]=(flows[k]||0)+1;}});
+  const top=Object.keys(flows).map(k=>[k,flows[k]]).sort((x,y)=>(y[1]-x[1])||(x[0]<y[0]?-1:1)).slice(0,CFG.flowTopN);
+  const sec=mk("div","sec");sec.append(mk("span",null,"Thickest seams"),mk("span",null,String(top.length)));panel.append(sec);
+  const list=mk("div","list");const peak=top.length?top[0][1]:1;
+  top.forEach(([k,c])=>{const [a,b]=k.split(">").map(Number);const btn=mk("button","nb");const dot=mk("i");dot.style.background=GROUPS[a].c;btn.append(dot,mk("span",null,clip(GROUPS[a].l,16)+" → "+clip(GROUPS[b].l,16)),mk("em",null,String(c)));btn.addEventListener("click",()=>focusGroup(a));list.append(btn);const bar=mk("div","bar");const fill=mk("i");fill.style.width=(100*c/peak)+"%";fill.style.background=GROUPS[a].c;bar.append(fill);list.append(bar);});
+  if(!top.length)list.append(mk("div","more","no imports cross communities"));
+  panel.append(list);
+}
+function renderLegend(){
+  const body=$("lgbody");body.textContent="";
+  const titles={community:"Communities",layer:"Layers",language:"Languages"};$("lgtitle").textContent=titles[S.color];
+  if(S.color==="community"){GROUPS.forEach((g,i)=>{const b=mk("button","key");const dot=mk("i");dot.style.background=g.c;dot.style.color=g.c;b.append(dot,mk("span",null,g.l),mk("em",null,String(g.n)));b.setAttribute("aria-pressed",String(S.group===i));b.addEventListener("click",()=>focusGroup(S.group===i?-1:i));body.append(b);});return;}
+  const counts={};NODES.forEach((n,i)=>{const k=keyOf(i);counts[k]=(counts[k]||0)+1;});
+  const palette=CFG.groupColors[S.color]||{};
+  Object.keys(counts).sort((a,b)=>(counts[b]-counts[a])||(a<b?-1:1)).forEach(k=>{const b=mk("button","key");const dot=mk("i");dot.style.background=palette[k]||ink().muted;dot.style.color=palette[k]||ink().muted;b.append(dot,mk("span",null,k),mk("em",null,String(counts[k])));b.setAttribute("aria-pressed",String(S.key===k));b.addEventListener("click",()=>{S.key=S.key===k?null:k;S.focus=-1;S.group=-1;sync();});body.append(b);});
+}
+
+function focusNode(i){S.focus=i;S.group=-1;S.key=null;if(S.view==="3d"&&i>=0)aimAt(NODES[i].p);sync();}
+function focusGroup(g){S.group=g;S.focus=-1;S.key=null;if(S.view==="3d"&&g>=0)aimAt(GROUPS[g].u);sync();}
+let aim=null;
+function facing(p){return {yaw:Math.PI-Math.atan2(p[0],p[2]),pitch:Math.max(-1.2,Math.min(1.2,-Math.asin(Math.max(-1,Math.min(1,p[1])))))};}
+function aimAt(p){const f=facing(p);S.rotate=false;if(reduce){S.yaw=f.yaw;S.pitch=f.pitch;return;}aim={yaw:f.yaw,pitch:f.pitch,t0:performance.now(),y0:S.yaw,p0:S.pitch};}
+function setView(v){S.view=v==="3d"?"3d":"2d";S.panX=S.panY=0;S.zoom=1;resize();sync();}
+function setColor(c){if(!["community","layer","language"].includes(c))return;S.color=c;S.key=null;sync();}
+function setDir(d){if(!["both","out","in"].includes(d))return;S.dir=d;sync();}
+function setBeta(b){S.beta=Math.max(0,Math.min(1,+b||0));$("beta").value=String(S.beta);$("betav").textContent=S.beta.toFixed(2);buildCurves();sync();}
+function sync(){
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===S.view)));
+  document.querySelectorAll("[data-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===S.color)));
+  document.querySelectorAll("[data-dir]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dir===S.dir)));
+  $("cross").setAttribute("aria-pressed",String(S.cross));$("rotate").setAttribute("aria-pressed",String(S.rotate));$("rotate").hidden=S.view!=="3d";
+  $("betav").textContent=S.beta.toFixed(2);
+  renderPanel();renderLegend();writeHash();draw(performance.now());
+}
+function writeHash(){
+  const p=new URLSearchParams();
+  if(S.view==="3d")p.set("view","3d");
+  if(S.focus>=0)p.set("node",NODES[S.focus].id);
+  if(S.group>=0)p.set("group",GROUPS[S.group].k);
+  if(Math.abs(S.beta-CFG.beta)>1e-9)p.set("beta",S.beta.toFixed(2));
+  if(S.color!=="community")p.set("color",S.color);
+  if(S.dir!=="both")p.set("dir",S.dir);
+  if(S.cross)p.set("cross","1");
+  try{history.replaceState(null,"","#"+p.toString());}catch(e){}
+}
+function readHash(){
+  let p;try{p=new URLSearchParams((location.hash||"").slice(1));}catch(e){return;}
+  if(p.get("view")==="3d"||p.get("view")==="2d")S.view=p.get("view");
+  const b=parseFloat(p.get("beta"));if(!isNaN(b))S.beta=Math.max(0,Math.min(1,b));
+  const c=p.get("color");if(["community","layer","language"].includes(c))S.color=c;
+  const d=p.get("dir");if(["both","out","in"].includes(d))S.dir=d;
+  S.cross=p.get("cross")==="1";
+  const n=p.get("node");if(n!=null&&byId[n]!=null)S.focus=byId[n];
+  const g=p.get("group");if(g!=null&&groupByKey[g]!=null&&S.focus<0)S.group=groupByKey[g];
+}
+
+let drag=null,last=performance.now();
+stage.addEventListener("pointerdown",ev=>{if(ev.target!==canvas)return;drag={x:ev.clientX,y:ev.clientY,moved:false,yaw:S.yaw,pitch:S.pitch,px:S.panX,py:S.panY};stage.setPointerCapture(ev.pointerId);});
+stage.addEventListener("pointermove",ev=>{
+  const r=stage.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+  if(drag){
+    const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)>CFG.dragPx){drag.moved=true;stage.classList.add("dragging");aim=null;}
+    if(drag.moved){if(S.view==="3d"){S.yaw=drag.yaw+dx*0.008;S.pitch=Math.max(-1.4,Math.min(1.4,drag.pitch+dy*0.008));}else{S.panX=drag.px+dx;S.panY=drag.py+dy;}$("tip").style.display="none";draw(performance.now());return;}
+  }
+  const i=hitNode(x,y),g=i<0?hitGroup(x,y):-1;
+  if(i!==S.hover||g!==S.hoverGroup){S.hover=i;S.hoverGroup=g;draw(performance.now());}
+  stage.classList.toggle("pointing",i>=0||g>=0);
+  tipFor(ev.clientX,ev.clientY,i,g);
+});
+stage.addEventListener("pointerup",ev=>{
+  const was=drag;drag=null;stage.classList.remove("dragging");
+  if(was&&!was.moved){const r=stage.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;const i=hitNode(x,y);if(i>=0){focusNode(i);return;}const g=hitGroup(x,y);if(g>=0){focusGroup(g);return;}if(S.focus>=0||S.group>=0||S.key!=null){S.focus=-1;S.group=-1;S.key=null;sync();}}
+});
+stage.addEventListener("pointerleave",()=>{S.hover=-1;S.hoverGroup=-1;$("tip").style.display="none";draw(performance.now());});
+stage.addEventListener("wheel",ev=>{ev.preventDefault();S.zoom=Math.max(0.4,Math.min(6,S.zoom*Math.exp(-ev.deltaY*0.0015)));draw(performance.now());},{passive:false});
+stage.addEventListener("dblclick",()=>{S.zoom=1;S.panX=S.panY=0;S.yaw=0.7;S.pitch=-0.32;S.focus=-1;S.group=-1;S.key=null;sync();});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>setDir(b.dataset.dir)));
+$("beta").addEventListener("input",ev=>setBeta(ev.target.value));
+$("cross").addEventListener("click",()=>{S.cross=!S.cross;sync();});
+$("rotate").addEventListener("click",()=>{S.rotate=!S.rotate;aim=null;sync();});
+$("reset").addEventListener("click",()=>{S.zoom=1;S.panX=S.panY=0;S.yaw=0.7;S.pitch=-0.32;S.focus=-1;S.group=-1;S.key=null;S.cross=false;S.dir="both";setBeta(CFG.beta);});
+$("png").addEventListener("click",()=>{try{const a=document.createElement("a");a.download="graph-bundle-"+S.view+".png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){}});
+$("theme").addEventListener("click",()=>{const root=document.documentElement,next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);INK=null;try{localStorage.setItem("readmenator-theme",next);}catch(e){}renderLegend();draw(performance.now());});
+$("lgtoggle").addEventListener("click",()=>{const l=$("legend");l.classList.toggle("collapsed");$("lgtoggle").textContent=l.classList.contains("collapsed")?"+":"-";});
+const q=$("q"),results=$("results");
+function search(text){
+  results.textContent="";const t=text.trim().toLowerCase();if(!t){results.classList.remove("open");return [];}
+  const hits=NODES.map((n,i)=>i).filter(i=>NODES[i].f.toLowerCase().includes(t)).sort((a,b)=>((NODES[b].l.toLowerCase().startsWith(t))-(NODES[a].l.toLowerCase().startsWith(t)))||(NODES[b].r-NODES[a].r)).slice(0,CFG.searchResults);
+  hits.forEach(i=>{const b=mk("button","result");const dot=mk("i");dot.style.background=colorOf(i);b.append(dot,mk("span",null,NODES[i].l),mk("em",null,NODES[i].f));b.addEventListener("click",()=>{focusNode(i);results.classList.remove("open");q.blur();});results.append(b);});
+  results.classList.toggle("open",hits.length>0);return hits;
+}
+q.addEventListener("input",()=>search(q.value));
+q.addEventListener("keydown",ev=>{if(ev.key==="Enter"){const h=search(q.value);if(h.length){focusNode(h[0]);results.classList.remove("open");q.blur();}}else if(ev.key==="Escape"){q.value="";search("");q.blur();}});
+document.addEventListener("keydown",ev=>{
+  if(ev.target===q){if(ev.key!=="Escape")return;}
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  const k=ev.key;
+  if(k==="/"){ev.preventDefault();q.focus();}
+  else if(k==="Escape"){if(SRC.open)closeSource();else{S.focus=-1;S.group=-1;S.key=null;sync();}}
+  else if(k==="s"||k==="S"){if(S.focus>=0&&!SRC.open)openSource(S.focus,{});}
+  else if(k==="2")setView("2d");else if(k==="3")setView("3d");
+  else if(k==="r"&&S.view==="3d"){S.rotate=!S.rotate;aim=null;sync();}
+  else if(k==="c"){const modes=["community","layer","language"];setColor(modes[(modes.indexOf(S.color)+1)%modes.length]);}
+  else if(k==="x"){S.cross=!S.cross;sync();}
+  else if(k==="["||k==="]")setBeta(S.beta+(k==="]"?0.05:-0.05));
+});
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;let busy=false;
+  if(S.reveal<1){if(!S.revealStart)S.revealStart=now;S.reveal=Math.min(1,(now-S.revealStart)/Math.max(1,CFG.revealMs));busy=true;}
+  if(S.view==="3d"&&aim){const u=Math.min(1,(now-aim.t0)/Math.max(1,CFG.flyMs)),e=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;let dy=Math.atan2(Math.sin(aim.yaw-aim.y0),Math.cos(aim.yaw-aim.y0));S.yaw=aim.y0+dy*e;S.pitch=aim.p0+(aim.pitch-aim.p0)*e;if(u>=1)aim=null;busy=true;}
+  else if(S.view==="3d"&&S.rotate&&!drag){S.yaw+=dt*CFG.rotateSpeed*Math.PI*2/6;busy=true;}
+  if(!reduce&&CFG.particles>0&&focusState())busy=true;
+  if(!reduce&&(CFG.ambientParticles>0||CFG.glow))busy=true;
+  if(busy)draw(now);
+  requestAnimationFrame(frame);
+}
+try{const saved=localStorage.getItem("readmenator-theme");if(saved==="light"||saved==="dark")document.documentElement.setAttribute("data-theme",saved);}catch(e){}
+readHash();
+if(S.view==="3d"){const p=S.focus>=0?NODES[S.focus].p:S.group>=0?GROUPS[S.group].u:null;if(p){const f=facing(p);S.yaw=f.yaw;S.pitch=f.pitch;S.rotate=false;}}
+$("beta").value=String(S.beta);
+buildCurves();
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>resize()).observe(stage);
+window.addEventListener("resize",resize);
+resize();sync();
+setTimeout(()=>{if(S.reveal<1){S.reveal=1;draw(performance.now());}},CFG.revealMs+250);
+$("src-close").addEventListener("click",closeSource);
+$("src-scrim").addEventListener("click",closeSource);
+$("src-body").addEventListener("mousemove",ev=>{const t=ev.target.closest?ev.target.closest(".tok-sym"):null;if(t&&t.dataset.sym)srcHover(t.dataset.sym,ev.clientX,ev.clientY);else $("src-tip").style.display="none";});
+$("src-body").addEventListener("mouseleave",()=>{$("src-tip").style.display="none";});
+$("src-body").addEventListener("click",ev=>{const t=ev.target.closest?ev.target.closest(".tok-sym"):null;if(!t)return;if(ev.ctrlKey||ev.metaKey){ev.preventDefault();srcFollow(t.dataset.sym,SRC.file);}else srcHover(t.dataset.sym,ev.clientX,ev.clientY);});
+window.__RM_VIEWER__={theme:CFG.theme||"dark",preset:"classic",motion_enabled:true,mode:CFG.mode||"2d",label_top_n:CFG.labelTopN||24,label_zoom:1.6,charge:-300,link_distance:120,link_strength:0.3,hulls_enabled:true,particles:CFG.particles||0,bundle_beta:CFG.beta||0.85,html_style:"dark"};
+try{var __rmStored=localStorage.getItem("readmenator.viewer.v1");if(__rmStored){var __rmP=JSON.parse(__rmStored);if(__rmP.bundle_beta!=null)setBeta(Number(__rmP.bundle_beta));if(__rmP.theme)document.documentElement.setAttribute("data-theme",__rmP.theme);}}catch(__rmE){}
+window.ReadmenatorViewerApply=function(patch){
+  patch=patch||{};const handled=[];
+  if(patch.bundle_beta!=null){setBeta(Number(patch.bundle_beta));handled.push("bundle_beta");}
+  if(patch.particles!=null){CFG.particles=Math.max(0,Math.round(Number(patch.particles)));handled.push("particles");}
+  if(patch.label_top_n!=null){
+    try{
+      topSet.clear();
+      byRank.slice(0,Math.max(0,Math.round(Number(patch.label_top_n)))).forEach(i=>topSet.add(i));
+    }catch(e){}
+    handled.push("label_top_n");
+  }
+  if(patch.theme||patch.html_style||patch.accent||patch.accent2){
+    INK=null;
+    try{renderLegend();draw(performance.now());}catch(e){}
+    ["theme","html_style","accent","accent2"].forEach(k=>{if(k in patch&&handled.indexOf(k)<0)handled.push(k);});
+  }
+  return handled;
+};
+window.ReadmenatorBundles=Object.freeze({state:S,focusNode,focusGroup,setView,setBeta,setColor,setDir,openSource,closeSource});
+requestAnimationFrame(frame);
+},readmenatorPayloadError);
+</script>
+<script>window.__RM_VIEWER__={"accent": "#22d3ee", "accent2": "#f472b6", "agent_extra": "", "agent_heading": "", "agent_intro": "", "author": "", "bundle_beta": 0.85, "charge": -300, "description": "", "folder_notice": "", "github_url": "", "home_url": "", "html_style": "dark", "hulls_enabled": true, "label_top_n": 30, "label_zoom": 1.6, "link_distance": 120, "link_strength": 0.3, "logo_url": "", "mode": "2d", "motion_enabled": true, "name": "", "pages_url": "", "particles": 4, "preset": "classic", "readme_agents_line": "", "readme_developers_line": "", "readme_heading": "", "readme_intro": "", "readme_regen_command": "", "sourceview_max_files": 2500, "sourceview_max_total_chars": 20000000, "theme": "dark"};
+
+(function(){
+"use strict";
+var LS_KEY="readmenator.viewer.v1";
+var SCHEMA=[{"key": "theme", "label": "Theme", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Page color scheme. Applies instantly."}, {"key": "preset", "label": "Map preset", "type": "select", "section": "viewer", "options": ["classic", "flow", "blueprint", "editorial"], "help": "Gallery map style. Needs rebuild for system maps."}, {"key": "motion_enabled", "label": "Motion", "type": "bool", "section": "viewer", "help": "Finite animations. Honors prefers-reduced-motion."}, {"key": "mode", "label": "Default view", "type": "select", "section": "viewer", "options": ["2d", "3d"], "help": "Explorer view used on first load."}, {"key": "label_top_n", "label": "Labels (top N)", "type": "int", "section": "viewer", "min": 0, "max": 200, "help": "How many top-ranked files always show names."}, {"key": "label_zoom", "label": "Label zoom", "type": "number", "section": "viewer", "min": 0.5, "max": 4.0, "step": 0.1, "help": "Zoom level from which all labels appear."}, {"key": "charge", "label": "Repulsion", "type": "int", "section": "viewer", "min": -1000, "max": 0, "help": "Force-graph node repulsion. Reheats physics live."}, {"key": "link_distance", "label": "Link distance", "type": "int", "section": "viewer", "min": 20, "max": 400, "help": "Target edge length. Reheats physics live."}, {"key": "link_strength", "label": "Link strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge stiffness. Reheats physics live."}, {"key": "hulls_enabled", "label": "Group halos", "type": "bool", "section": "viewer", "help": "Community halo overlays around file groups."}, {"key": "particles", "label": "Flow particles", "type": "int", "section": "viewer", "min": 0, "max": 12, "help": "Particles on highlighted edges."}, {"key": "bundle_beta", "label": "Bundle strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge bundling pull toward the hierarchy (bundles page)."}, {"key": "html_style", "label": "HTML style", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Default style for freshly generated pages."}, {"key": "name", "label": "Project name", "type": "text", "section": "branding", "help": "Page titles and hero. Needs rebuild."}, {"key": "author", "label": "Author", "type": "text", "section": "branding", "help": "Credited in the hero and footer. Needs rebuild."}, {"key": "description", "label": "Description", "type": "text", "section": "branding", "help": "One-line project summary in the hero. Needs rebuild."}, {"key": "github_url", "label": "GitHub URL", "type": "text", "section": "branding", "help": "Absolute http(s) link. Footer icon. Needs rebuild."}, {"key": "pages_url", "label": "Pages URL", "type": "text", "section": "branding", "help": "Absolute http(s) link to the published site. Footer icon. Needs rebuild."}, {"key": "home_url", "label": "Home URL", "type": "text", "section": "branding", "help": "Where the maps home icon points. Footer icon. Needs rebuild."}, {"key": "logo_url", "label": "Logo URL", "type": "text", "section": "branding", "help": "Absolute http(s) brand image shown in the hero. Needs rebuild."}, {"key": "accent", "label": "Accent color", "type": "color", "section": "branding", "help": "Primary highlight color (#rrggbb). Applies instantly."}, {"key": "accent2", "label": "Accent 2", "type": "color", "section": "branding", "help": "Secondary highlight color (#rrggbb). Applies instantly."}, {"key": "sourceview_max_files", "label": "View sources (files)", "type": "int", "section": "maps", "min": 0, "max": 100000, "help": "Files embedding source for the View button. Needs rebuild."}, {"key": "sourceview_max_total_chars", "label": "View sources (chars)", "type": "int", "section": "maps", "min": 0, "max": 1000000000, "help": "Total char budget across embedded sources. Needs rebuild."}, {"key": "readme_heading", "label": "README heading", "type": "text", "section": "messages", "help": "README injection heading. Empty = built-in. Needs rebuild."}, {"key": "readme_intro", "label": "README intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of the README section. Needs rebuild."}, {"key": "readme_agents_line", "label": "README agents line", "type": "text", "section": "messages", "help": "Closing 'AI agents' guidance line. Needs rebuild."}, {"key": "readme_developers_line", "label": "README developers line", "type": "text", "section": "messages", "help": "Closing 'Developers' guidance line. Needs rebuild."}, {"key": "readme_regen_command", "label": "Regen command", "type": "text", "section": "messages", "help": "Rebuild command shown in injections. Needs rebuild."}, {"key": "agent_heading", "label": "Agent heading", "type": "text", "section": "messages", "help": "Agent files injection heading. Needs rebuild."}, {"key": "agent_intro", "label": "Agent intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of agent injections. Needs rebuild."}, {"key": "agent_extra", "label": "Agent extra", "type": "textarea", "section": "messages", "help": "Extra project instructions appended to agent files. Needs rebuild."}, {"key": "folder_notice", "label": "Folder notice", "type": "textarea", "section": "messages", "help": "Notice paragraph in generated folder READMEs. Needs rebuild."}];
+function defaults(){var d={};try{d=window.__RM_VIEWER__||{};}catch(e){}return d;}
+function stored(){try{var raw=localStorage.getItem(LS_KEY);if(raw)return JSON.parse(raw);}catch(e){}return {};}
+function save(patch){try{var cur=stored();for(var k in patch)cur[k]=patch[k];localStorage.setItem(LS_KEY,JSON.stringify(cur));}catch(e){}}
+function clear(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+function current(){var d=defaults(),s=stored(),out={};for(var i=0;i<SCHEMA.length;i++){var k=SCHEMA[i].key;out[k]=(k in s)?s[k]:d[k];}return out;}
+function setTheme(t){try{document.documentElement.setAttribute("data-theme",t);localStorage.setItem("readmenator-theme",t);}catch(e){try{document.documentElement.setAttribute("data-theme",t);}catch(_){}}}
+function setAccent(which,val){
+  if(!/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?$/.test(String(val||"")))return false;
+  try{document.documentElement.style.setProperty(which,val);}catch(e){return false;}
+  return true;
+}
+function num(v,f){var n=parseFloat(v);return isFinite(n)?n:f;}
+function applyLive(patch){
+  patch=patch||{};var live=[];
+  if("theme" in patch||"html_style" in patch){setTheme(patch.theme||patch.html_style||"dark");live.push("theme");}
+  if("accent" in patch&&setAccent("--accent",patch.accent))live.push("accent");
+  if("accent2" in patch&&setAccent("--accent2",patch.accent2))live.push("accent2");
+  try{
+    if(typeof window.ReadmenatorViewerApply==="function"){
+      var r=window.ReadmenatorViewerApply(patch);
+      if(r===true){if(live.indexOf("view")<0)live.push("view");}
+      else if(r&&r.length)for(var i=0;i<r.length;i++)if(live.indexOf(r[i])<0)live.push(r[i]);
+    }
+  }catch(e){if(window.console)console.warn("viewer apply failed",e);}
+  return live;
+}
+function fieldRow(spec,val){
+  var row=document.createElement("div");row.className="rm-cfg-row";
+  var lab=document.createElement("label");lab.textContent=spec.label;lab.setAttribute("for","rm-cfg-"+spec.key);row.appendChild(lab);
+  var input;
+  if(spec.type==="bool"){input=document.createElement("input");input.type="checkbox";input.checked=!!val;}
+  else if(spec.type==="select"){input=document.createElement("select");(spec.options||[]).forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;if(String(o)===String(val))op.selected=true;input.appendChild(op);});}
+  else if(spec.type==="color"){input=document.createElement("input");input.type="color";try{input.value=/^#[0-9a-fA-F]{6}$/.test(String(val||""))?val:"#22d3ee";}catch(e){input.value="#22d3ee";}}
+  else if(spec.type==="text"){input=document.createElement("input");input.type="text";input.value=(val==null?"":String(val));if(spec.key.indexOf("_url")>=0)input.placeholder="https:"+"//your-site.example/…";}
+  else if(spec.type==="textarea"){input=document.createElement("textarea");input.rows=3;input.value=(val==null?"":String(val));}
+  else{input=document.createElement("input");input.type="number";input.value=val;if(spec.min!=null)input.min=spec.min;if(spec.max!=null)input.max=spec.max;if(spec.step)input.step=spec.step;}
+  input.id="rm-cfg-"+spec.key;input.dataset.key=spec.key;row.appendChild(input);
+  if(spec.help){var h=document.createElement("p");h.className="rm-cfg-help";h.textContent=spec.help;row.appendChild(h);}
+  return row;
+}
+function renderForm(){
+  var form=document.getElementById("rm-cfg-form");
+  if(!form)return {};
+  while(form.firstChild)form.removeChild(form.firstChild);
+  var cur=current(),lastSec="";
+  SCHEMA.forEach(function(spec){
+    var sec=spec.section||"viewer";
+    if(sec!==lastSec){lastSec=sec;var hd=document.createElement("h3");hd.className="rm-cfg-sec";hd.textContent=sec.charAt(0).toUpperCase()+sec.slice(1);form.appendChild(hd);}
+    form.appendChild(fieldRow(spec,cur[spec.key]));
+  });
+  window.__rmCfgBase__=cur;
+  return cur;
+}
+function openModal(){
+  var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");
+  if(!scrim||!modal)return;
+  renderForm();
+  scrim.classList.add("open");modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  var first=document.getElementById("rm-cfg-form").querySelector("select,input,textarea");if(first)first.focus();
+}
+function closeModal(){var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");if(scrim)scrim.classList.remove("open");if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}}
+function readForm(){
+  var patch={},form=document.getElementById("rm-cfg-form");
+  var els=form.querySelectorAll("[data-key]");
+  for(var i=0;i<els.length;i++){var el=els[i],k=el.dataset.key,spec=null;
+    for(var j=0;j<SCHEMA.length;j++)if(SCHEMA[j].key===k)spec=SCHEMA[j];
+    if(!spec)continue;
+    if(spec.type==="bool")patch[k]=!!el.checked;
+    else if(spec.type==="int")patch[k]=Math.round(num(el.value,0));
+    else if(spec.type==="number")patch[k]=num(el.value,0);
+    else patch[k]=el.value;
+  }
+  return patch;
+}
+function toToml(patch){
+  var sections={},order=[];
+  SCHEMA.forEach(function(spec){
+    if(!(spec.key in patch))return;
+    var sec=spec.section||"viewer";
+    if(!(sec in sections)){sections[sec]=[];order.push(sec);}
+    var v=patch[spec.key],lit;
+    if(typeof v==="boolean")lit=v?"true":"false";
+    else if(typeof v==="number")lit=String(v);
+    else lit='"'+String(v).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/\t/g,"\\t")+'"';
+    sections[sec].push(spec.key+" = "+lit);
+  });
+  var lines=[];
+  order.forEach(function(sec){lines.push("["+sec+"]");lines.push(sections[sec].join("\n"));lines.push("");});
+  return lines.join("\n").replace(/\n$/,"");
+}
+function status(msg){var s=document.getElementById("rm-cfg-status");if(s)s.textContent=msg;}
+function boot(){
+  document.querySelectorAll("[data-rm-config]").forEach(function(btn){
+    if(btn.__rmBound)return;btn.__rmBound=true;
+    btn.addEventListener("click",openModal);
+  });
+  var scrim=document.getElementById("rm-cfg-scrim");
+  if(scrim)scrim.addEventListener("click",closeModal);
+  var close=document.getElementById("rm-cfg-close");
+  if(close)close.addEventListener("click",closeModal);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+  var apply=document.getElementById("rm-cfg-apply");
+  if(apply)apply.addEventListener("click",function(){
+    var patch=readForm(),base=window.__rmCfgBase__||{},dirty={};
+    for(var k in patch)if(patch[k]!==base[k])dirty[k]=patch[k];
+    save(patch);
+    var live=applyLive(dirty);
+    var pending=Object.keys(dirty).filter(function(k){return live.indexOf(k)<0;});
+    var msg="";
+    if(live.length)msg+="Live: "+live.join(", ")+". ";
+    if(pending.length)msg+="Needs rebuild: "+pending.join(", ")+".";
+    status(msg||"No changes.");
+    window.__rmCfgBase__=patch;
+  });
+  var reset=document.getElementById("rm-cfg-reset");
+  if(reset)reset.addEventListener("click",function(){
+    if(!window.confirm("Clear local Config overrides and restore last-rebuild defaults?"))return;
+    clear();
+    renderForm();
+    applyLive(current());
+    status("Local overrides cleared. Last-rebuild defaults restored.");
+  });
+  var copy=document.getElementById("rm-cfg-copy");
+  if(copy)copy.addEventListener("click",function(){
+    var toml=toToml(readForm());
+    function done(){status("Copied TOML sections. Paste them into readmenator.toml and rebuild to persist.");}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(toml).then(done,function(){status(toml);});
+      else status(toml);
+    }catch(e){status(toml);}
+  });
+  var init=stored();
+  if(init&&Object.keys(init).length)applyLive(init);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body>
+</html>
