@@ -151,3 +151,19 @@ the functional probe can report `FOUND` for a 2-input spec with
 independent inspection.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y2Z73AV)
+
+<!-- testme-footer -->
+
+---
+
+Tested with [TestMe](https://github.com/grisuno/testme)
+
+<!-- /testme-footer -->
+
+<!-- deploynator-footer -->
+
+---
+
+Deployed with [deploynator](https://github.com/grisuno/deploynator)
+
+<!-- /deploynator-footer -->

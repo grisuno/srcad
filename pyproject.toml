@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "srcad"
-version = "0.0.0"
+version = "0.1.0"
 description = "Self-Referential Cellular Architecture Discovery in Conway's Game of Life"
 readme = "README.md"
 requires-python = ">=3.13"
